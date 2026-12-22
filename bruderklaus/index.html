@@ -38,7 +38,6 @@
   <section class="wrap">
     <div class="video">
       <video id="bkvid" src="../media/bruderklaus_en.mp4" poster="../media/bruderklaus_en_poster.jpg" controls playsinline preload="metadata" width="1280" height="720"></video>
-      <iframe id="bkfilm" hidden data-src="https://www.youtube-nocookie.com/embed/lzF1z6Gq03E" title="Bruder Klaus, MAE Studio (español)" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -117,15 +116,6 @@
 
 <script src="../js/i18n.js?v=12"></script>
 <script>
-{
-  const f = document.getElementById("bkfilm"), v = document.getElementById("bkvid");
-  const pick = () => {
-    const es = window.MAE.lang === "es";
-    v.hidden = es; f.hidden = !es;
-    if (es) { v.pause(); if (!f.src) f.src = f.dataset.src; }
-  };
-  pick(); document.addEventListener("mae:lang", pick);
-}
 {
   const dlg = document.querySelector("dialog.film"), v = dlg.querySelector("video");
   const canHover = matchMedia("(hover:hover)").matches;
