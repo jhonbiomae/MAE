@@ -138,3 +138,23 @@ a{color:inherit}
 
 .credit{margin:-12px 0 22px;font-size:15px}
 .credit span{color:var(--graphite)}
+
+/* products: poster plays its film, sizes from postcard to large */
+.play{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.play img{width:100%;aspect-ratio:4/5}
+.badge{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);font:500 14px/1 var(--text);padding:11px 14px}
+.tri{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.play:hover .badge{background:var(--paper);color:var(--ink);outline:1px solid var(--ink)}
+.sizes{border:0;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sizes legend{font-size:13px;color:var(--graphite);margin-bottom:8px;padding:0}
+.sizes label{position:relative;cursor:pointer}
+.sizes input{position:absolute;opacity:0;width:1px;height:1px}
+.sizes span{display:block;border:1px solid var(--rule);padding:10px 12px;font-size:14px;line-height:1.2}
+.sizes b{font-weight:600}
+.sizes input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+dialog.film{border:0;padding:0;background:var(--ink);max-width:min(92vw,1100px);width:100%}
+dialog.film::backdrop{background:rgba(255,255,255,.92)}
+dialog.film video{width:100%;display:block}
+dialog.film .x{position:absolute;top:-44px;right:0;background:none;border:0;font:500 16px var(--text);color:var(--ink);cursor:pointer;padding:8px}
+dialog.film{overflow:visible}

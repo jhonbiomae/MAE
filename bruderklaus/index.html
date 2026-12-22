@@ -11,7 +11,7 @@
 <meta property="og:image" content="../img/bk/portada.jpg">
 <link rel="icon" href="../favicon.png">
 <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=9">
+<link rel="stylesheet" href="../css/site.css?v=10">
 </head>
 <body>
 
@@ -76,9 +76,20 @@
     </div>
     <div class="shop">
       <div class="item">
-        <img src="../img/bk/poster.jpg" width="1200" height="1695" data-i-alt="poster_alt2" alt="A3 Bruder Klaus poster with plan, section, elevation and axonometric." style="object-fit:contain;background:#f5f3ee">
-        <h3 data-i="poster_name">Bruder Klaus poster, A3</h3>
-        <p data-i="poster_desc">Plan, section, elevation and axonometric. Printed and framed.</p>
+        <button type="button" class="play" data-film="../media/bk_poster_film.mp4" aria-label="Watch the film" data-i-aria="play_film">
+          <img src="../img/bk/poster.jpg" width="1200" height="1695" data-i-alt="poster_alt2" alt="Bruder Klaus poster with plan, section, elevation and axonometric." style="object-fit:contain;background:#f5f3ee">
+          <span class="badge"><span class="tri" aria-hidden="true"></span><span data-i="play_film">Watch the film</span></span>
+        </button>
+        <h3 data-i="poster_name2">Bruder Klaus poster</h3>
+        <p data-i="poster_desc2">Plan, section, elevation and axonometric, with the QR code of the film. From a postcard to a large framed print.</p>
+        <fieldset class="sizes">
+          <legend data-i="size">Size</legend>
+          <label><input type="radio" name="bk-size" value="postal" checked><span><b data-i="sz_post">Postcard</b> 10 × 15 cm</span></label>
+          <label><input type="radio" name="bk-size" value="a4"><span><b>A4</b> 21 × 29.7 cm</span></label>
+          <label><input type="radio" name="bk-size" value="a3"><span><b>A3</b> 29.7 × 42 cm</span></label>
+          <label><input type="radio" name="bk-size" value="50x70"><span><b>50 × 70</b> cm</span></label>
+          <label><input type="radio" name="bk-size" value="70x100"><span><b data-i="sz_pliego">Large</b> 70 × 100 cm</span></label>
+        </fieldset>
       </div>
       <div class="item">
         <img src="../img/bk/iman.jpg" width="896" height="1120" data-i-alt="magnet_alt" alt="Acrylic magnet with the Bruder Klaus plan and a QR code, held in a hand.">
@@ -89,6 +100,10 @@
     <p class="note" data-i="shop_note">The shop opens soon. Want one sooner? Message us on <a href="https://www.instagram.com/jhonbio/" rel="noopener">Instagram</a>.</p>
   </section>
 </main>
+<dialog class="film" aria-label="Film">
+  <button type="button" class="x" data-i="close">Close</button>
+  <video controls playsinline preload="none"></video>
+</dialog>
 
 <footer class="foot wrap">
   <nav aria-label="Social">
@@ -98,6 +113,18 @@
   <small data-i="city">MAE Studio, Paris</small>
 </footer>
 
-<script src="../js/i18n.js?v=9"></script>
+<script src="../js/i18n.js?v=10"></script>
+<script>
+{
+  const dlg = document.querySelector("dialog.film"), v = dlg.querySelector("video");
+  document.querySelectorAll(".play").forEach(btn => btn.addEventListener("click", () => {
+    v.src = btn.dataset.film; dlg.showModal(); v.play().catch(() => {});
+  }));
+  const close = () => { v.pause(); dlg.close(); };
+  dlg.querySelector(".x").addEventListener("click", close);
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => v.pause());
+}
+</script>
 </body>
 </html>

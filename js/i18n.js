@@ -1,6 +1,13 @@
 {
 const T = {
   en: {
+    poster_name2: "Bruder Klaus poster",
+    play_film: "Watch the film",
+    size: "Size",
+    sz_post: "Postcard",
+    sz_pliego: "Large",
+    close: "Close",
+    poster_desc2: "Plan, section, elevation and axonometric, with the QR code of the film. From a postcard to a large framed print.",
     intro: "MAE is an audiovisual project about architecture, music and art. Mae, our character, visits works and places we admire and tells their stories in short films. Every work belongs to its author; the films, drawings and words are ours.",
     cr_arch: "Architecture",
     cr_film: "Film",
@@ -76,6 +83,13 @@ const T = {
     poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
   },
   es: {
+    poster_name2: "Póster Bruder Klaus",
+    play_film: "Ver el film",
+    size: "Tamaño",
+    sz_post: "Postal",
+    sz_pliego: "Pliego",
+    close: "Cerrar",
+    poster_desc2: "Planta, sección, alzado y axonometría, con el QR del film. Desde una postal hasta un cuadro tamaño pliego.",
     intro: "MAE es un proyecto audiovisual sobre arquitectura, música y arte. Mae, nuestro personaje, visita obras y lugares que admiramos y cuenta su historia en películas cortas. Cada obra pertenece a su autor; los films, los dibujos y los textos son nuestros.",
     cr_arch: "Arquitectura",
     cr_film: "Film",
@@ -151,6 +165,13 @@ const T = {
     poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
   },
   fr: {
+    poster_name2: "Affiche Bruder Klaus",
+    play_film: "Voir le film",
+    size: "Format",
+    sz_post: "Carte postale",
+    sz_pliego: "Grand format",
+    close: "Fermer",
+    poster_desc2: "Plan, coupe, élévation et axonométrie, avec le QR code du film. De la carte postale au grand cadre.",
     intro: "MAE est un projet audiovisuel sur l’architecture, la musique et l’art. Mae, notre personnage, visite des œuvres et des lieux que nous admirons et raconte leur histoire en courts films. Chaque œuvre appartient à son auteur ; les films, les dessins et les textes sont les nôtres.",
     cr_arch: "Architecture",
     cr_film: "Film",
@@ -236,6 +257,7 @@ function apply(l) {
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i]").forEach(el => { const v = d[el.dataset.i]; if (v != null) el.innerHTML = v; });
   document.querySelectorAll("[data-i-alt]").forEach(el => { const v = d[el.dataset.iAlt]; if (v != null) el.alt = v; });
+  document.querySelectorAll("[data-i-aria]").forEach(el => { const v = d[el.dataset.iAria]; if (v != null) el.setAttribute("aria-label", v); });
   const t = document.querySelector("[data-i-title]");
   if (t && d[t.dataset.iTitle]) document.title = d[t.dataset.iTitle];
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
