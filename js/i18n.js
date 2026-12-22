@@ -1,6 +1,7 @@
 {
 const T = {
   en: {
+    c_all: "All", c_arch: "Architecture", c_music: "Music", c_art: "Art",
     about_t: "About — MAE Studio", index_t: "Index — MAE Studio", tr_t: "Trance — MAE Studio",
     bk_short: "Bruder Klaus",
     tr_name: "Trance", tr_meta: "Short film, MAE Studio, 2026", tr_desc: "A masked figure dressed in leaves, in a flooded forest of machines. Long notes, slow motion, a trance.",
@@ -53,6 +54,7 @@ const T = {
     poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
   },
   es: {
+    c_all: "Todo", c_arch: "Arquitectura", c_music: "Música", c_art: "Arte",
     about_t: "Sobre MAE — MAE Studio", index_t: "Índice — MAE Studio", tr_t: "Trance — MAE Studio",
     bk_short: "Bruder Klaus",
     tr_name: "Trance", tr_meta: "Cortometraje, MAE Studio, 2026", tr_desc: "Una figura enmascarada vestida de hojas, en un bosque inundado de máquinas. Notas largas, cámara lenta, un trance.",
@@ -105,6 +107,7 @@ const T = {
     poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
   },
   fr: {
+    c_all: "Tout", c_arch: "Architecture", c_music: "Musique", c_art: "Art",
     about_t: "À propos — MAE Studio", index_t: "Index — MAE Studio", tr_t: "Trance — MAE Studio",
     bk_short: "Bruder Klaus",
     tr_name: "Trance", tr_meta: "Court métrage, MAE Studio, 2026", tr_desc: "Une figure masquée vêtue de feuilles, dans une forêt inondée de machines. Notes longues, ralenti, une transe.",

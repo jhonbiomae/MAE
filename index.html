@@ -27,21 +27,27 @@
     <a href="./index/" data-i="index">Index</a>
   </div>
 </header>
+<nav class="cats" aria-label="Categories">
+  <button type="button" data-cat="all" aria-pressed="true" data-i="c_all">All</button>
+  <button type="button" data-cat="architecture" aria-pressed="false" data-i="c_arch">Architecture</button>
+  <button type="button" data-cat="music" aria-pressed="false" data-i="c_music">Music</button>
+  <button type="button" data-cat="art" aria-pressed="false" data-i="c_art">Art</button>
+</nav>
 
 <main class="field" aria-label="Projects">
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:1 / 6;margin-top:0px"><img src="img/w/bk_4.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="eager"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="trance/" data-k="tr_name" style="grid-column:7 / 9;margin-top:140px"><img src="img/w/tr_2.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="eager"><span class="cap" data-i="tr_name">Trance</span></a>
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:9 / 13;margin-top:40px"><img src="img/w/bk_60.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="eager"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="bruderklaus/" data-k="bk_short" style="grid-column:2 / 5;margin-top:0px"><img src="img/w/bk_20v.jpg" width="540" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:6 / 10;margin-top:180px"><img src="img/w/bk_148.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="trance/" data-k="tr_name" style="grid-column:10 / 12;margin-top:40px"><img src="img/w/tr_22.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:1 / 5;margin-top:100px"><img src="img/w/bk_110.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="bruderklaus/" data-k="bk_short" style="grid-column:6 / 9;margin-top:0px"><img src="img/w/bk_80v.jpg" width="506" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="bruderklaus/" data-k="bk_short" style="grid-column:10 / 13;margin-top:160px"><img src="img/w/bk_160v.jpg" width="540" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="trance/" data-k="tr_name" style="grid-column:2 / 4;margin-top:0px"><img src="img/w/tr_14.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:5 / 10;margin-top:120px"><img src="img/w/bk_70.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile wide" href="bruderklaus/" data-k="bk_short" style="grid-column:10 / 13;margin-top:20px"><img src="img/w/bk_170.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
-  <a class="tile" href="trance/" data-k="tr_name" style="grid-column:4 / 7;margin-top:60px"><img src="img/w/tr_34.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:1 / 6;margin-top:0px"><img src="img/w/bk_4.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="eager"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="art music" href="trance/" data-k="tr_name" style="grid-column:7 / 9;margin-top:140px"><img src="img/w/tr_2.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="eager"><span class="cap" data-i="tr_name">Trance</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:9 / 13;margin-top:40px"><img src="img/w/bk_60.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="eager"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:2 / 5;margin-top:0px"><img src="img/w/bk_20v.jpg" width="540" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:6 / 10;margin-top:180px"><img src="img/w/bk_148.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="art music" href="trance/" data-k="tr_name" style="grid-column:10 / 12;margin-top:40px"><img src="img/w/tr_22.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:1 / 5;margin-top:100px"><img src="img/w/bk_110.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:6 / 9;margin-top:0px"><img src="img/w/bk_80v.jpg" width="506" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:10 / 13;margin-top:160px"><img src="img/w/bk_160v.jpg" width="540" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="art music" href="trance/" data-k="tr_name" style="grid-column:2 / 4;margin-top:0px"><img src="img/w/tr_14.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:5 / 10;margin-top:120px"><img src="img/w/bk_70.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile wide" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:10 / 13;margin-top:20px"><img src="img/w/bk_170.jpg" width="1200" height="675" data-i-alt="bk_name" alt="Bruder Klaus Field Chapel" loading="lazy"><span class="cap" data-i="bk_name">Bruder Klaus Field Chapel</span></a>
+  <a class="tile" data-cat="art music" href="trance/" data-k="tr_name" style="grid-column:4 / 7;margin-top:60px"><img src="img/w/tr_34.jpg" width="720" height="1280" data-i-alt="tr_name" alt="Trance" loading="lazy"><span class="cap" data-i="tr_name">Trance</span></a>
 </main>
 <div class="hover-title" aria-hidden="true"><span></span></div>
 
@@ -58,6 +64,19 @@
     t.addEventListener("blur", () => show(null));
   });
   document.addEventListener("mae:lang", () => show(cur));
+}
+</script>
+<script>
+{
+  const btns = [...document.querySelectorAll(".cats button")], tiles = [...document.querySelectorAll(".tile")];
+  const set = c => {
+    if (!btns.some(b => b.dataset.cat === c)) c = "all";
+    btns.forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === c ? "true" : "false"));
+    tiles.forEach(t => { t.hidden = c !== "all" && !t.dataset.cat.split(" ").includes(c); });
+  };
+  btns.forEach(b => b.addEventListener("click", () => { const c = b.dataset.cat; history.replaceState(null, "", c === "all" ? location.pathname : "#" + c); set(c); }));
+  addEventListener("hashchange", () => set(location.hash.slice(1)));
+  set(location.hash.slice(1) || "all");
 }
 </script>
 </body>
