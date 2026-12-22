@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=7">
+<link rel="stylesheet" href="css/site.css?v=8">
 </head>
 <body>
 <header class="bar">
@@ -35,43 +35,43 @@
 </nav>
 
 <main class="field" aria-label="Projects">
-  <a class="tile" data-cat="architecture" href="bruderklaus/" data-k="bk_short" style="grid-column:1 / 6;margin-top:0px">
+  <a class="tile" data-cat="architecture" href="bruderklaus/" data-by="Peter Zumthor" data-k="bk_short" style="grid-column:1 / 6;margin-top:0px">
     <img class="plan" src="img/plan/bruderklaus.png" width="1400" height="1120" data-i-alt="bk_short" alt="Bruder Klaus">
     <img class="frame" src="img/w/bk_60.jpg" alt="" loading="lazy">
-    <span class="cap" data-i="bk_short">Bruder Klaus</span>
+    <span class="cap" data-i="bk_short">Bruder Klaus</span><span class="cap by">by Peter Zumthor</span>
   </a>
-  <a class="tile" data-cat="architecture" href="vals/" data-k="vals_short" style="grid-column:8 / 12;margin-top:170px">
+  <a class="tile" data-cat="architecture" href="vals/" data-by="Peter Zumthor" data-k="vals_short" style="grid-column:8 / 12;margin-top:170px">
     <img class="plan" src="img/plan/vals.png" width="1400" height="1120" data-i-alt="vals_short" alt="Therme Vals">
     <img class="frame" src="img/w/va_153.jpg" alt="" loading="lazy">
-    <span class="cap" data-i="vals_short">Therme Vals</span>
+    <span class="cap" data-i="vals_short">Therme Vals</span><span class="cap by">by Peter Zumthor</span>
   </a>
-  <a class="tile" data-cat="architecture" href="caixaforum/" data-k="cx_short" style="grid-column:2 / 6;margin-top:30px">
+  <a class="tile" data-cat="architecture" href="caixaforum/" data-by="Herzog &amp; de Meuron" data-k="cx_short" style="grid-column:2 / 6;margin-top:30px">
     <img class="plan" src="img/plan/caixaforum.png" width="1400" height="1120" data-i-alt="cx_short" alt="CaixaForum">
     <img class="frame" src="img/w/cx_1.jpg" alt="" loading="lazy">
-    <span class="cap" data-i="cx_short">CaixaForum</span>
+    <span class="cap" data-i="cx_short">CaixaForum</span><span class="cap by">by Herzog &amp; de Meuron</span>
   </a>
-  <a class="tile" data-cat="architecture art" href="louvre/" data-k="lv_short" style="grid-column:7 / 11;margin-top:190px">
+  <a class="tile" data-cat="architecture art" href="louvre/" data-by="I. M. Pei" data-k="lv_short" style="grid-column:7 / 11;margin-top:190px">
     <img class="plan" src="img/plan/louvre.png" width="1400" height="1120" data-i-alt="lv_short" alt="Cour Marly">
     <img class="frame" src="img/w/lv_0.jpg" alt="" loading="lazy">
-    <span class="cap" data-i="lv_short">Cour Marly</span>
+    <span class="cap" data-i="lv_short">Cour Marly</span><span class="cap by">by I. M. Pei</span>
   </a>
   <p class="empty" hidden data-i="c_empty">Coming soon.</p>
 </main>
-<div class="hover-title" aria-hidden="true"><span></span></div>
+<div class="hover-title" aria-hidden="true"><div><span class="ht"></span><span class="hb"></span></div></div>
 
-<script src="js/i18n.js?v=7"></script>
+<script src="js/i18n.js?v=8"></script>
 <script>
 {
-  const box = document.querySelector(".hover-title"), span = box.querySelector("span");
-  let cur = null;
-  const show = k => { cur = k; span.textContent = k ? (window.MAE.T[window.MAE.lang][k] || "") : ""; box.classList.toggle("on", !!k); };
+  const box = document.querySelector(".hover-title"), span = box.querySelector(".ht"), sub = box.querySelector(".hb");
+  let cur = null, curBy = "";
+  const show = (k, by) => { cur = k; curBy = by || ""; span.textContent = k ? (window.MAE.T[window.MAE.lang][k] || "") : ""; sub.textContent = k && curBy ? "by " + curBy : ""; box.classList.toggle("on", !!k); };
   document.querySelectorAll(".tile").forEach(t => {
-    t.addEventListener("mouseenter", () => show(t.dataset.k));
+    t.addEventListener("mouseenter", () => show(t.dataset.k, t.dataset.by));
     t.addEventListener("mouseleave", () => show(null));
-    t.addEventListener("focus", () => show(t.dataset.k));
+    t.addEventListener("focus", () => show(t.dataset.k, t.dataset.by));
     t.addEventListener("blur", () => show(null));
   });
-  document.addEventListener("mae:lang", () => show(cur));
+  document.addEventListener("mae:lang", () => show(cur, curBy));
 }
 </script>
 <script>
