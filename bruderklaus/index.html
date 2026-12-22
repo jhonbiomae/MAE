@@ -37,7 +37,7 @@
 
   <section class="wrap">
     <div class="video">
-      <iframe src="https://www.youtube-nocookie.com/embed/lzF1z6Gq03E" title="Bruder Klaus Field Chapel, MAE Studio" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe>
+      <iframe id="bkfilm" data-en="fuFT1fPxD5k" data-es="lzF1z6Gq03E" data-fr="fuFT1fPxD5k" src="https://www.youtube-nocookie.com/embed/fuFT1fPxD5k" title="Bruder Klaus Field Chapel, MAE Studio" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy"></iframe>
     </div>
   </section>
 
@@ -116,6 +116,11 @@
 
 <script src="../js/i18n.js?v=11"></script>
 <script>
+{
+  const f = document.getElementById("bkfilm");
+  const pick = () => { const id = f.dataset[window.MAE.lang] || f.dataset.en; const src = "https://www.youtube-nocookie.com/embed/" + id; if (f.src !== src) f.src = src; };
+  pick(); document.addEventListener("mae:lang", pick);
+}
 {
   const dlg = document.querySelector("dialog.film"), v = dlg.querySelector("video");
   const canHover = matchMedia("(hover:hover)").matches;
