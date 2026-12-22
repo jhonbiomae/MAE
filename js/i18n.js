@@ -1,6 +1,12 @@
 {
 const T = {
   en: {
+    about_t: "About — MAE Studio", index_t: "Index — MAE Studio", tr_t: "Trance — MAE Studio",
+    bk_short: "Bruder Klaus",
+    tr_name: "Trance", tr_meta: "Short film, MAE Studio, 2026", tr_desc: "A masked figure dressed in leaves, in a flooded forest of machines. Long notes, slow motion, a trance.",
+    about: "About", index: "Index", back: "All projects",
+    about_title: "Architecture told by Mae.", idx_year: "Year", idx_type: "Type", t_film: "Film", t_doc: "Architecture film",
+    film: "Film", shop_h: "Shop",
     title_home: "MAE Studio — architecture told by Mae",
     title_bk: "Bruder Klaus Field Chapel — MAE Studio",
     nav_projects: "Projects", nav_shop: "Shop", nav_studio: "Studio",
@@ -47,6 +53,12 @@ const T = {
     poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
   },
   es: {
+    about_t: "Sobre MAE — MAE Studio", index_t: "Índice — MAE Studio", tr_t: "Trance — MAE Studio",
+    bk_short: "Bruder Klaus",
+    tr_name: "Trance", tr_meta: "Cortometraje, MAE Studio, 2026", tr_desc: "Una figura enmascarada vestida de hojas, en un bosque inundado de máquinas. Notas largas, cámara lenta, un trance.",
+    about: "Sobre MAE", index: "Índice", back: "Todos los proyectos",
+    about_title: "Arquitectura contada por Mae.", idx_year: "Año", idx_type: "Tipo", t_film: "Cortometraje", t_doc: "Film de arquitectura",
+    film: "Film", shop_h: "Tienda",
     title_home: "MAE Studio — arquitectura contada por Mae",
     title_bk: "Capilla Bruder Klaus — MAE Studio",
     nav_projects: "Proyectos", nav_shop: "Tienda", nav_studio: "Estudio",
@@ -93,6 +105,12 @@ const T = {
     poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
   },
   fr: {
+    about_t: "À propos — MAE Studio", index_t: "Index — MAE Studio", tr_t: "Trance — MAE Studio",
+    bk_short: "Bruder Klaus",
+    tr_name: "Trance", tr_meta: "Court métrage, MAE Studio, 2026", tr_desc: "Une figure masquée vêtue de feuilles, dans une forêt inondée de machines. Notes longues, ralenti, une transe.",
+    about: "À propos", index: "Index", back: "Tous les projets",
+    about_title: "L’architecture racontée par Mae.", idx_year: "Année", idx_type: "Type", t_film: "Court métrage", t_doc: "Film d’architecture",
+    film: "Film", shop_h: "Boutique",
     title_home: "MAE Studio — l’architecture racontée par Mae",
     title_bk: "Chapelle Bruder Klaus — MAE Studio",
     nav_projects: "Projets", nav_shop: "Boutique", nav_studio: "Studio",
@@ -157,6 +175,8 @@ document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click
   lang = b.dataset.lang;
   try { localStorage.setItem("mae-lang", lang); } catch (e) {}
   apply(lang);
+  document.dispatchEvent(new Event("mae:lang"));
 }));
+window.MAE = { T, get lang() { return lang; } };
 apply(lang);
 }
