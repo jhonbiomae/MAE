@@ -1,6 +1,9 @@
 {
 const T = {
   en: {
+    intro: "MAE is an audiovisual project about architecture, music and art. Mae, our character, visits works and places we admire and tells their stories in short films. Every work belongs to its author; the films, drawings and words are ours.",
+    cr_arch: "Architecture",
+    cr_film: "Film",
     c_empty: "Coming soon.",
     vals_short: "Therme Vals",
     cx_short: "CaixaForum",
@@ -73,6 +76,9 @@ const T = {
     poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
   },
   es: {
+    intro: "MAE es un proyecto audiovisual sobre arquitectura, música y arte. Mae, nuestro personaje, visita obras y lugares que admiramos y cuenta su historia en películas cortas. Cada obra pertenece a su autor; los films, los dibujos y los textos son nuestros.",
+    cr_arch: "Arquitectura",
+    cr_film: "Film",
     c_empty: "Muy pronto.",
     vals_short: "Termas de Vals",
     cx_short: "CaixaForum",
@@ -145,6 +151,9 @@ const T = {
     poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
   },
   fr: {
+    intro: "MAE est un projet audiovisuel sur l’architecture, la musique et l’art. Mae, notre personnage, visite des œuvres et des lieux que nous admirons et raconte leur histoire en courts films. Chaque œuvre appartient à son auteur ; les films, les dessins et les textes sont les nôtres.",
+    cr_arch: "Architecture",
+    cr_film: "Film",
     c_empty: "Bientôt.",
     vals_short: "Thermes de Vals",
     cx_short: "CaixaForum",
