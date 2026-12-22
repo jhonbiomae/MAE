@@ -1,0 +1,162 @@
+{
+const T = {
+  en: {
+    title_home: "MAE Studio — architecture told by Mae",
+    title_bk: "Bruder Klaus Field Chapel — MAE Studio",
+    nav_projects: "Projects", nav_shop: "Shop", nav_studio: "Studio",
+    mae_alt: "Mae, the MAE Studio character: a glossy black rabbit head, glowing eyes, a black cap that reads MAE and a bandana over the head, under a blue sky.",
+    mae_cap: "Mae. Lives on Earth, like us.",
+    lede: "Architecture told by Mae. Films, drawings and objects about the buildings that move us.",
+    next: "<strong>New:</strong> Bruder Klaus Field Chapel. Premieres Sunday, December 27.",
+    projects: "Projects",
+    projects_sub: "Every building gets its film, its drawings and its poster.",
+    bk_name: "Bruder Klaus Field Chapel",
+    bk_meta: "Peter Zumthor, Mechernich, Germany, 2007",
+    bk_desc: "To build it, they set it on fire. 112 logs, 24 layers of concrete and a three-week fire that turned the wood into light.",
+    plan_alt: "Black plan of the Bruder Klaus chapel: a solid pentagon with a teardrop-shaped void inside.",
+    see_project: "See the project", poster_magnet: "Poster and magnet",
+    plan_soon: "Plan in progress",
+    vals_name: "Therme Vals",
+    vals_meta: "Peter Zumthor, Vals, Switzerland, 1996",
+    vals_desc: "Stone, water and light. Mae walks through the baths carved into the mountain.",
+    watch: "Watch the film",
+    shop: "Shop",
+    shop_sub: "Every object carries a QR code that opens the building's film.",
+    poster_alt: "A3 Bruder Klaus poster framed in a living room.",
+    poster_name: "Bruder Klaus poster, A3",
+    poster_desc: "Plan, section, elevation and axonometric. Printed and framed.",
+    magnet_alt: "Acrylic magnet with the Bruder Klaus plan and a QR code, held in a hand.",
+    magnet_name: "Bruder Klaus magnet",
+    magnet_desc: "Acrylic, with the building's plan and the film's QR code.",
+    shop_note: "The shop opens soon. Want one sooner? Message us on <a href=\"https://www.instagram.com/jhonbio/\" rel=\"noopener\">Instagram</a>.",
+    studio: "Studio",
+    studio_big: "We are an AI creative studio in Paris. We make architectural visualization, AI images and film, and creative direction.",
+    f1: "projects completed.",
+    f2_t: "2nd",
+    f2: "place at the AI Design Awards, Motion Conceptual category, with “Manifest”, made for MAE Music Session.",
+    f3: "our character. He walks through cities talking about architecture, art and music.",
+    city: "MAE Studio, Paris",
+    bk_h2: "To build it, they set it on fire.",
+    bk_p1: "In an open field in the Eifel, a farmer and his wife wanted to dedicate a chapel to their saint, Brother Klaus. Peter Zumthor proposed something no one had done before: raise a tent of 112 logs, cover it with 24 layers of concrete rammed by hand, then set it on fire from the inside.",
+    bk_p2: "When the fire died down, the wood was gone. What remained was a black void carrying the print of every log, and an oculus open to the sky.",
+    bk_p3: "The field and the stone don't compete; they share the same silence and the same matter.",
+    drawings: "Drawings", drawings_sub: "Mass in black, void in white.",
+    plan: "Plan", section: "Section through the void and the oculus",
+    section_alt: "Section broken through the interior void and the oculus.",
+    take_home: "Take it home", take_sub: "Every object carries a QR code that opens this film.",
+    poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
+  },
+  es: {
+    title_home: "MAE Studio — arquitectura contada por Mae",
+    title_bk: "Capilla Bruder Klaus — MAE Studio",
+    nav_projects: "Proyectos", nav_shop: "Tienda", nav_studio: "Estudio",
+    mae_alt: "Mae, el personaje de MAE Studio: cabeza de conejo negra y brillante, ojos que se encienden, gorra negra con la palabra MAE y pañoleta en la cabeza, bajo un cielo azul.",
+    mae_cap: "Mae. Vive en la Tierra, como nosotros.",
+    lede: "Arquitectura contada por Mae. Películas, dibujos y objetos de los edificios que nos mueven.",
+    next: "<strong>Nuevo:</strong> Capilla Bruder Klaus. Se estrena el domingo 27 de diciembre.",
+    projects: "Proyectos",
+    projects_sub: "Cada edificio tiene su película, sus planos y su póster.",
+    bk_name: "Capilla Bruder Klaus",
+    bk_meta: "Peter Zumthor, Mechernich, Alemania, 2007",
+    bk_desc: "Para construirla, la quemaron. 112 troncos, 24 capas de hormigón y un fuego de tres semanas que dejó la madera convertida en luz.",
+    plan_alt: "Planta en negro de la capilla Bruder Klaus: un pentágono macizo con el vacío interior en forma de gota.",
+    see_project: "Ver el proyecto", poster_magnet: "Póster e imán",
+    plan_soon: "Plano en preparación",
+    vals_name: "Termas de Vals",
+    vals_meta: "Peter Zumthor, Vals, Suiza, 1996",
+    vals_desc: "Piedra, agua y luz. Mae recorre los baños excavados en la montaña.",
+    watch: "Ver el video",
+    shop: "Tienda",
+    shop_sub: "Cada objeto lleva un QR que abre la película del edificio.",
+    poster_alt: "Póster A3 de la capilla Bruder Klaus enmarcado en una sala.",
+    poster_name: "Póster Bruder Klaus, A3",
+    poster_desc: "Planta, sección, alzado y axonometría. Impreso y enmarcado.",
+    magnet_alt: "Imán acrílico con la planta de la capilla Bruder Klaus y un código QR, sostenido en la mano.",
+    magnet_name: "Imán Bruder Klaus",
+    magnet_desc: "Acrílico, con la planta del edificio y el QR del video.",
+    shop_note: "La tienda abre pronto. Si quieres uno antes, escríbenos por <a href=\"https://www.instagram.com/jhonbio/\" rel=\"noopener\">Instagram</a>.",
+    studio: "Estudio",
+    studio_big: "Somos un estudio creativo de IA en París. Hacemos visualización de arquitectura, imagen y video con IA, y dirección creativa.",
+    f1: "proyectos realizados.",
+    f2_t: "2.º",
+    f2: "lugar en los AI Design Awards, categoría Motion Conceptual, con «Manifest», hecho para MAE Music Session.",
+    f3: "nuestro personaje. Recorre ciudades hablando de arquitectura, arte y música.",
+    city: "MAE Studio, París",
+    bk_h2: "Para construirla, la quemaron.",
+    bk_p1: "En un campo abierto de Eifel, un granjero y su esposa quisieron dedicarle una capilla a su santo, el hermano Klaus. Peter Zumthor les propuso algo que nadie había hecho: levantar una tienda de 112 troncos, cubrirla con 24 capas de hormigón apisonado a mano y después prenderle fuego desde dentro.",
+    bk_p2: "Cuando el fuego se apagó, la madera había desaparecido. Quedó un vacío negro con la huella de cada tronco y un óculo abierto al cielo.",
+    bk_p3: "El campo y la piedra no compiten, comparten el mismo silencio y la misma materia.",
+    drawings: "Dibujos", drawings_sub: "La masa en negro, el vacío en blanco.",
+    plan: "Planta", section: "Sección por el vacío y el óculo",
+    section_alt: "Sección quebrada por el vacío interior y el óculo.",
+    take_home: "Llévatela", take_sub: "Cada objeto lleva un QR que abre esta película.",
+    poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
+  },
+  fr: {
+    title_home: "MAE Studio — l’architecture racontée par Mae",
+    title_bk: "Chapelle Bruder Klaus — MAE Studio",
+    nav_projects: "Projets", nav_shop: "Boutique", nav_studio: "Studio",
+    mae_alt: "Mae, le personnage de MAE Studio : tête de lapin noire et brillante, yeux lumineux, casquette noire marquée MAE et foulard sur la tête, sous un ciel bleu.",
+    mae_cap: "Mae. Il vit sur Terre, comme nous.",
+    lede: "L’architecture racontée par Mae. Des films, des dessins et des objets sur les bâtiments qui nous touchent.",
+    next: "<strong>Nouveau :</strong> chapelle Bruder Klaus. Sortie le dimanche 27 décembre.",
+    projects: "Projets",
+    projects_sub: "Chaque bâtiment a son film, ses plans et son affiche.",
+    bk_name: "Chapelle Bruder Klaus",
+    bk_meta: "Peter Zumthor, Mechernich, Allemagne, 2007",
+    bk_desc: "Pour la construire, on l’a brûlée. 112 troncs, 24 couches de béton et un feu de trois semaines qui a changé le bois en lumière.",
+    plan_alt: "Plan en noir de la chapelle Bruder Klaus : un pentagone massif avec un vide intérieur en forme de goutte.",
+    see_project: "Voir le projet", poster_magnet: "Affiche et aimant",
+    plan_soon: "Plan en préparation",
+    vals_name: "Thermes de Vals",
+    vals_meta: "Peter Zumthor, Vals, Suisse, 1996",
+    vals_desc: "Pierre, eau et lumière. Mae parcourt les bains creusés dans la montagne.",
+    watch: "Voir le film",
+    shop: "Boutique",
+    shop_sub: "Chaque objet porte un QR code qui ouvre le film du bâtiment.",
+    poster_alt: "Affiche A3 de la chapelle Bruder Klaus encadrée dans un salon.",
+    poster_name: "Affiche Bruder Klaus, A3",
+    poster_desc: "Plan, coupe, élévation et axonométrie. Imprimée et encadrée.",
+    magnet_alt: "Aimant en acrylique avec le plan de la chapelle Bruder Klaus et un QR code, tenu dans la main.",
+    magnet_name: "Aimant Bruder Klaus",
+    magnet_desc: "En acrylique, avec le plan du bâtiment et le QR code du film.",
+    shop_note: "La boutique ouvre bientôt. Vous en voulez un avant ? Écrivez-nous sur <a href=\"https://www.instagram.com/jhonbio/\" rel=\"noopener\">Instagram</a>.",
+    studio: "Studio",
+    studio_big: "Nous sommes un studio créatif d’IA à Paris. Visualisation d’architecture, images et films par IA, et direction artistique.",
+    f1: "projets réalisés.",
+    f2_t: "2e",
+    f2: "place aux AI Design Awards, catégorie Motion Conceptual, avec « Manifest », réalisé pour MAE Music Session.",
+    f3: "notre personnage. Il parcourt les villes en parlant d’architecture, d’art et de musique.",
+    city: "MAE Studio, Paris",
+    bk_h2: "Pour la construire, on l’a brûlée.",
+    bk_p1: "Dans un champ ouvert de l’Eifel, un agriculteur et sa femme voulaient dédier une chapelle à leur saint, frère Klaus. Peter Zumthor leur a proposé ce que personne n’avait jamais fait : dresser une tente de 112 troncs, la couvrir de 24 couches de béton damé à la main, puis y mettre le feu de l’intérieur.",
+    bk_p2: "Quand le feu s’est éteint, le bois avait disparu. Il restait un vide noir portant l’empreinte de chaque tronc, et un oculus ouvert sur le ciel.",
+    bk_p3: "Le champ et la pierre ne rivalisent pas : ils partagent le même silence et la même matière.",
+    drawings: "Dessins", drawings_sub: "La masse en noir, le vide en blanc.",
+    plan: "Plan", section: "Coupe par le vide et l’oculus",
+    section_alt: "Coupe brisée passant par le vide intérieur et l’oculus.",
+    take_home: "À emporter", take_sub: "Chaque objet porte un QR code qui ouvre ce film.",
+    poster_alt2: "Affiche A3 de la chapelle Bruder Klaus avec plan, coupe, élévation et axonométrie."
+  }
+};
+const LANGS = ["en", "es", "fr"];
+let saved = null;
+try { saved = localStorage.getItem("mae-lang"); } catch (e) {}
+let lang = LANGS.includes(saved) ? saved : "en";
+
+function apply(l) {
+  const d = T[l];
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-i]").forEach(el => { const v = d[el.dataset.i]; if (v != null) el.innerHTML = v; });
+  document.querySelectorAll("[data-i-alt]").forEach(el => { const v = d[el.dataset.iAlt]; if (v != null) el.alt = v; });
+  const t = document.querySelector("[data-i-title]");
+  if (t && d[t.dataset.iTitle]) document.title = d[t.dataset.iTitle];
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
+  lang = b.dataset.lang;
+  try { localStorage.setItem("mae-lang", lang); } catch (e) {}
+  apply(lang);
+}));
+apply(lang);
+}
