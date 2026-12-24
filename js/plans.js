@@ -33,6 +33,8 @@ const start = async () => {
   gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "a"); const la = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 4, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); const uv = gl.getUniformLocation(pr, "v");
   field.append(cv); field.classList.add("alive");
+  // si el navegador apaga WebGL (pasa en celulares), vuelven las imagenes fijas
+  cv.addEventListener("webglcontextlost", () => { cv.remove(); field.classList.remove("alive"); });
 
   let box = [], W = 1, H = 1, dpr = 1, first = true, time = 0, hot = -1, gone = -1, px = -1e4, py = -1e4, pvx = 0, pvy = 0, quiet = 0, run = false, wave = null, last = 0, acc = 0;
   const A = new Float32Array(tiles.length).fill(0);

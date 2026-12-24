@@ -97,6 +97,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v21 | 2026-12-24 | CaixaForum: planta baja real en la portada, redibujada de los planos de Herzog & de Meuron (Revista Arquitectura COAM n.º 352, 2008). Si WebGL se apaga, se ven los dibujos fijos |
 | v20 | 2026-12-24 | Iconos de pestaña y de celular con la M de MAE; logotipo nuevo en la gorra de la foto de About |
 | v19 | 2026-12-24 | Logotipo nuevo en la cabecera, con las letras propias de MAE |
 | v18 | 2026-12-24 | 2007: el título usa las letras propias de MAE y se arma pieza por pieza |
