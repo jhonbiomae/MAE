@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Mae Live — MAE Studio">
 <meta property="og:image" content="../img/w/live.jpg">
-<link rel="icon" href="../favicon.png?v=37">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=37">
-<link rel="stylesheet" href="../css/site.css?v=37">
+<link rel="icon" href="../favicon.png?v=38">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=38">
+<link rel="stylesheet" href="../css/site.css?v=38">
 <style>
 /* la ciudad musical: fondo negro, como toda la parte de Mae en vivo */
 :root{--paper:#030207;--ink:#ffffff;--graphite:#b9adbd}
@@ -18,7 +18,8 @@ html,body{height:100%;background:#030207}*{-webkit-tap-highlight-color:transpare
 body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
-#msg{position:fixed;left:0;right:0;top:50%;margin:0;text-align:center;font:500 17px/1.4 var(--text);padding:0 var(--pad)}
+#msg{position:fixed;left:0;right:0;top:42%;margin:0;z-index:4;text-align:center;font:500 17px/1.4 var(--text);padding:0 var(--pad)}
+#msg p{margin:0 auto 14px;max-width:26em}#msg small{display:block;color:var(--graphite);font-size:13px;margin-bottom:12px}#otra{border:0;background:#fff;color:#000;font:600 17px/1 var(--text);padding:18px 24px;cursor:pointer}
 #titulo{position:fixed;left:var(--pad);right:var(--pad);bottom:max(7vh,28px);max-width:560px;z-index:4}
 #titulo h1{font-size:clamp(54px,11vw,124px);line-height:.95;margin:0 0 16px}
 #titulo p{margin:0 0 12px;font:400 18px/1.45 var(--text);max-width:460px;text-shadow:0 0 14px #030207,0 0 6px #030207}
@@ -65,7 +66,7 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
     <a href="../index/" data-i="index">Index</a>
   </div>
 </header>
-<p id="msg" role="status">Lighting up the city…</p>
+<div id="msg" role="status"><p id="m-t">Lighting up the city…</p><small id="m-c"></small><button type="button" id="otra" hidden>Try again</button></div>
 <section id="titulo" hidden>
   <h1 id="t-h">You are Mae</h1>
   <p id="t-p"></p>
@@ -81,8 +82,8 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
   <button type="button" id="baila" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M4 5l5 4h6l4-5M12 9l-1 6 4 3-1 4M11 15l-4 6"/></svg></button>
   <button type="button" id="salta" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
 </div>
-<script src="../js/i18n.js?v=37"></script>
-<script src="temas.js?v=37"></script>
-<script src="ciudad.js?v=37"></script>
+<script src="../js/i18n.js?v=38"></script>
+<script src="temas.js?v=38"></script>
+<script src="ciudad.js?v=38"></script>
 </body>
 </html>

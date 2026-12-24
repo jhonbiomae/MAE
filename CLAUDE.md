@@ -123,6 +123,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v38 | 2026-12-24 | Ciudad musical: si falla la descarga o el dibujo, lo intenta de nuevo sola, dice la causa y gasta menos memoria en el celular |
 | v37 | 2026-12-24 | Ciudad musical: silencio hasta que la persona pone una canción y siempre una sola; más grande, con calles en circuito y la cabeza en una glorieta central |
 | v36 | 2026-12-24 | Mae en vivo es una ciudad musical: se maneja a Mae, cada canción es un edificio que se toca, hay un carro con radio y la cabeza queda en la plaza (`live/mae/`) |
 | v35 | 2026-12-24 | Termas de Vals en 3D: se camina y se nada, agua azul, la piedra se toca (5 puntos) y Mae explica 12 espacios |
