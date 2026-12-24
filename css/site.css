@@ -78,6 +78,11 @@ a{color:inherit}
   .hover-title{display:none}
 }
 
+/* living plans: js/plans.js draws them as dots over the grid */
+.field{position:relative}
+.dots{position:absolute;left:0;top:-160px;width:100%;height:calc(100% + 160px);pointer-events:none;z-index:1}
+.field.alive .tile .plan{opacity:0!important}
+
 /* shared type */
 .meta{margin:0 0 22px;color:var(--graphite);font-size:15px}
 .btn{display:inline-block;font:500 15px/1 var(--text);padding:13px 18px;border:1px solid var(--ink);text-decoration:none}

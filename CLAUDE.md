@@ -1,0 +1,102 @@
+# MAE Studio: guía de la web
+
+Sitio: https://jhonbiomae.github.io/MAE/ (GitHub Pages, rama `main`, carpeta raíz).
+HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda publicado.
+
+**Este repo es público.** Aquí y en los commits no va nada privado: contraseñas, claves, precios sin anunciar, enlaces de videos no listados, datos personales ni planes internos.
+
+## Reglas de trabajo
+
+1. Antes de empezar: `git pull --ff-only`. Nunca trabajar sobre una copia vieja.
+2. Nunca `git push --force`.
+3. Mostrar el borrador (capturas) y esperar el "súbela" de Jhon antes de hacer push.
+4. Si cambia cualquier css o js, subir `?v=N` al mismo número en **todas** las páginas.
+5. Todo texto nuevo va en inglés, español y francés.
+6. Añadir una línea al registro del final en cada subida.
+7. Después de subir, dar el número del commit y una lista corta de cambios.
+
+## Estructura
+
+| Ruta | Qué es |
+|---|---|
+| `index.html` | Portada: texto de entrada, filtro (All / Architecture / Music / Art) y proyectos |
+| `about/`, `index/` | Sobre el estudio; lista de todos los proyectos |
+| `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
+| `2007/` | Video musical |
+| `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
+| `css/site.css` | Estilos de todo el sitio |
+| `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
+| `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
+| `img/plan/` | Dibujo negro de cada proyecto en la portada (PNG, 1400 × 1120) |
+| `img/w/` | Fotogramas que aparecen al pasar el cursor |
+| `img/bk/` | Dibujos y productos de Bruder Klaus |
+| `media/` | Videos alojados en la página y sus portadas |
+| `fonts/` | Anton e Inter Tight |
+
+## Diseño
+
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos).
+- Anton para MAE y los títulos de sección; Inter Tight para lo demás.
+- Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
+- Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
+- `live/` es la excepción: fondo negro.
+- Los edificios no son de MAE. Cada página de arquitectura lleva el crédito "Architecture: X. Film: MAE Studio."
+
+## Textos
+
+- El HTML lleva el texto en inglés y una clave: `data-i="clave"`. También existen `data-i-alt`, `data-i-aria` y `data-i-title`.
+- La misma clave debe existir en `en`, `es` y `fr` dentro de `js/i18n.js`.
+- Usar un prefijo propio por proyecto (`bk_`, `vals_`, `cx_`, `m07_`). `lv_` ya lo comparten Cour Marly y Mae Live: comprobar que la clave no exista antes de añadir una.
+
+## Agregar un proyecto
+
+1. Copiar la carpeta de un proyecto parecido:
+   - `louvre/`: video vertical alojado en la página.
+   - `2007/`: video horizontal alojado en la página.
+   - `vals/`: video de YouTube.
+   - `bruderklaus/`: con dibujos y productos.
+2. Cambiar título, descripción, datos, crédito, video e historia.
+3. Poner el dibujo en `img/plan/` (negro sobre blanco; `js/plans.js` lo convierte solo en puntos), el fotograma en `img/w/` y el video con su portada en `media/`. GitHub no acepta archivos de más de 100 MB; conviene quedarse por debajo de 30 MB.
+4. Añadir los textos en los tres idiomas en `js/i18n.js`.
+5. En `index.html`, copiar un `<a class="tile">` y cambiar:
+   - `href`: la carpeta.
+   - `data-cat`: `architecture`, `music`, `art` o varias separadas por un espacio.
+   - `data-by`: el autor.
+   - `data-k`: la clave del nombre corto.
+   - Las dos imágenes y los textos de `cap`.
+6. Añadir la línea en `index/index.html`.
+7. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
+
+## Agregar una canción en live/
+
+1. Poner el mp3 en `live/`, con nombre en minúsculas, sin espacios ni tildes: `mi-cancion.mp3`.
+2. En `live/index.html`, añadir una línea a la lista `TEMAS`:
+
+   ```js
+   ['Mi canción','mi-cancion',2,[50,53,55,57,60],[.50,.20,1.15],[.50,.78,1.0]],
+   ```
+
+   En orden:
+   - Nombre que se ve.
+   - Archivo sin `.mp3`. También es su enlace: `live/#mi-cancion`.
+   - Forma con que abre: 0 Mae, 1 Secciones, 2 Galaxia, 3 Onda.
+   - Cinco notas MIDI que combinan con la canción, de grave a aguda.
+   - Color A y color B, en rojo, verde y azul. 1 es el máximo normal; un poco más da brillo.
+3. Comprobar que suena, que los toques combinan y que los botones caben en móvil y en ventanas de 830 a 1100 px.
+
+Solo música propia o con permiso.
+
+## Ver el sitio en local
+
+`python3 -m http.server` en la raíz y abrir `http://localhost:8000/`. Mae Live no funciona si se abre el archivo directamente.
+
+## Registro
+
+| Versión | Fecha | Qué cambió |
+|---|---|---|
+| v17 | 2026-12-24 | Portada: planos vivos, hechos de puntos. Nuevo `CLAUDE.md` |
+| v16 | 2026-12-24 | Mae Live: la instrucción ya no tapa los botones en ventanas medianas |
+| v15 | 2026-12-24 | Páginas nuevas: 2007 y Mae Live, con cuatro canciones |
+| v14 | 2026-12-23 | Portada: dibujos más pequeños, cuatro por fila; nombre grande abajo |
+| v13 | 2026-12-23 | Cour Marly: crédito a Michel Macary e historia corregida |
+| v1 a v12 | 2026-12-22 | Primera versión: portada, About, Index y cuatro proyectos de arquitectura |
