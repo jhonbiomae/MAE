@@ -131,6 +131,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v40 | 2026-12-24 | Mae se ve mejor en Mae Square: cuerpo sólido con luz y sombra, chaqueta violeta, piel negra brillante, ojos más encendidos y una luz que lo sigue por el suelo |
 | v39 | 2026-12-24 | Mae en vivo es Mae Square, una reinterpretación de Times Square: pantallas gigantes con los videos de los artistas (por ahora 2007 y las películas de los edificios), avisos, escalera roja y taxis |
 | v38 | 2026-12-24 | Ciudad musical: si falla la descarga o el dibujo, lo intenta de nuevo sola, dice la causa y gasta menos memoria en el celular |
 | v37 | 2026-12-24 | Ciudad musical: silencio hasta que la persona pone una canción y siempre una sola; más grande, con calles en circuito y la cabeza en una glorieta central |
