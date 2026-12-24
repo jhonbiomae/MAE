@@ -29,10 +29,12 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2007/` | Video musical |
-| `live/` | Mae en vivo: la ciudad musical. La persona maneja a Mae en tercera persona por un circuito de calles con una glorieta en el centro; cada canción es un edificio. Nada suena si la persona no lo pone |
+| `live/` | Mae en vivo: Mae Square, una reinterpretación de Times Square. La persona maneja a Mae; en las pantallas salen los videos de los artistas y cada canción es un edificio. Nada suena si la persona no lo pone. No usar marcas reales en los avisos |
+| `live/artistas.js` | La lista de videos de las pantallas: de quién es cada uno, su enlace y su sitio en el mosaico |
+| `live/pantallas/` | `videos.mp4`, un solo mosaico de 1152×576 sin sonido con todos los videos, y `avisos.jpg`, una lámina de 2048×2048 con 12 avisos anchos (512×288, 4 por fila) y 12 altos (341×592, 6 por fila, desde y=864) |
 | `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro, la música (una sola canción a la vez) y sus textos en tres idiomas |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
-| `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está en la glorieta. Los enlaces viejos `live/#cancion` llegan aquí |
+| `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está encima de la torre. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
@@ -96,7 +98,13 @@ En `world/index.html`, con el mismo `data-k` en los dos:
 3. Añadir el nombre de la ciudad en los tres idiomas (prefijo `w_`).
 4. La vista inicial encuadra Europa occidental (`EUROPA` y `ZE`). Si hay lugares en otros continentes, revisar esa vista.
 
-## Agregar una canción o un artista en live/
+## Agregar el video de un artista en las pantallas de live/
+
+1. Los videos van juntos en `live/pantallas/videos.mp4` (el celular abre uno solo). Rehacer el mosaico con ffmpeg a partir de `media/`: los horizontales en pedazos de 512×288 y los verticales en 320×576, 20 fps, unos 40 segundos, sin audio, menos de 6 MB. Recortar los subtítulos.
+2. En `live/artistas.js`, añadir su línea con nombre, título, enlace y su pedazo `[x, y, ancho, alto]`; si el mosaico crece, cambiar `MOSAICO`.
+3. 2007 se queda de primero: es el principal. Solo se ponen artistas con permiso escrito.
+
+## Agregar una canción en live/
 
 1. Poner el mp3 en `live/`, con nombre en minúsculas, sin espacios ni tildes: `mi-cancion.mp3`.
 2. En `live/temas.js`, añadir una línea a la lista `TEMAS`. La ciudad tiene cuatro edificios, uno por cada una de las cuatro primeras canciones; para un quinto hay que darle sitio (`SI`), alto (`AL`) y forma (`edificio`) en `live/ciudad.js`:
@@ -123,6 +131,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v39 | 2026-12-24 | Mae en vivo es Mae Square, una reinterpretación de Times Square: pantallas gigantes con los videos de los artistas (por ahora 2007 y las películas de los edificios), avisos, escalera roja y taxis |
 | v38 | 2026-12-24 | Ciudad musical: si falla la descarga o el dibujo, lo intenta de nuevo sola, dice la causa y gasta menos memoria en el celular |
 | v37 | 2026-12-24 | Ciudad musical: silencio hasta que la persona pone una canción y siempre una sola; más grande, con calles en circuito y la cabeza en una glorieta central |
 | v36 | 2026-12-24 | Mae en vivo es una ciudad musical: se maneja a Mae, cada canción es un edificio que se toca, hay un carro con radio y la cabeza queda en la plaza (`live/mae/`) |
