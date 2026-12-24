@@ -118,6 +118,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v33 | 2026-12-24 | Cour Marly: foto de Hipómenes; las 14 estatuas ya tienen foto real |
 | v32 | 2026-12-24 | Cour Marly: al acercarse a cada estatua, Mae cuenta su historia; los cuatro corredores pasan al nivel de arriba, como en el Louvre. Sobre mí: pista para el modo noche |
 | v31 | 2026-12-24 | La sala secreta en Sobre mí y el modo noche para toda la web |
 | v30 | 2026-12-24 | Cour Marly: planta nueva en la portada, sacada del modelo en 3D |
