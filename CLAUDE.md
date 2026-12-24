@@ -40,7 +40,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepción: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007.
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, y el fuego de la capilla es naranja.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
@@ -112,6 +112,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v28 | 2026-12-24 | Capilla: modo Fuego. Se arman los 112 troncos, suben las 24 capas, arde y queda el vacío |
 | v27 | 2026-12-24 | Cour Marly: patio en 3D hecho de puntos, con el sol que se mueve, noche, corte, planta y recorrido a pie |
 | v26 | 2026-12-24 | CaixaForum: edificio en 3D hecho de puntos, con corte, planta, plaza cubierta y escalera |
 | v25 | 2026-12-24 | Portada: la foto del proyecto sale limpia, sin marco de puntos. Toda la web habla en primera persona, como Mae. Capilla: corte en planta, caminar por dentro y alrededor, zoom y aviso de girar más claro |

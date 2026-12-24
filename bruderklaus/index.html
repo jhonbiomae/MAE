@@ -9,9 +9,9 @@
 <meta name="description" content="To build this chapel, they had to burn it. Peter Zumthor's Bruder Klaus Field Chapel told by Mae: film, drawings and poster.">
 <meta property="og:title" content="Bruder Klaus Field Chapel — MAE Studio">
 <meta property="og:image" content="../img/bk/portada.jpg">
-<link rel="icon" href="../favicon.png?v=27">
+<link rel="icon" href="../favicon.png?v=28">
 <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=27">
+<link rel="stylesheet" href="../css/site.css?v=28">
 <style>
 .cap{padding-bottom:0}
 .cap[hidden]{display:none}
@@ -31,7 +31,9 @@
 .cap-ui{position:absolute;left:0;right:0;bottom:clamp(16px,3vh,32px);display:grid;justify-items:center;gap:14px;pointer-events:none}
 .cap-btn{display:flex;border:1px solid var(--ink);background:var(--paper);pointer-events:auto}
 .cap-btn button{border:0;background:none;color:var(--ink);font:500 17px/1 var(--text);padding:15px 20px;min-height:48px;cursor:pointer}
-@media (max-width:430px){.cap-btn button{padding:15px 14px;font-size:16px}}
+@media (max-width:430px){.cap-btn button{padding:15px 10px;font-size:15px}}
+.cap-f{display:none}.cap[data-modo="fire"] .cap-b1{display:none}.cap[data-modo="fire"] .cap-bar{visibility:visible}
+.cap[data-modo="fire"][data-fase="1"] .cap-f[data-f="1"]{display:block}.cap[data-modo="fire"][data-fase="2"] .cap-f[data-f="2"]{display:block}.cap[data-modo="fire"][data-fase="3"] .cap-f[data-f="3"]{display:block}.cap[data-modo="fire"][data-fase="4"] .cap-f[data-f="4"]{display:block}
 .cap-btn button+button{border-left:1px solid var(--ink)}
 .cap-btn button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 .cap.dark .cap-btn{background:#000;border-color:#fff}
@@ -40,7 +42,7 @@
 
 .cap-bar{pointer-events:auto;display:grid;justify-items:center;gap:6px;font-size:14px;background:var(--paper);padding:6px 12px;visibility:hidden}
 .cap[data-modo="cut"] .cap-bar,.cap[data-modo="plan"] .cap-bar{visibility:visible}
-.cap[data-modo="in"] .cap-tip:not(.cap-tip2){opacity:0}
+.cap[data-modo="in"] .cap-tip:not(.cap-tip2),.cap[data-modo="fire"] .cap-tip:not(.cap-tip2){opacity:0}
 .cap .cap-tip2{opacity:0;background:var(--paper);color:var(--ink)}.cap.pie .cap-tip2{opacity:1}.cap.pie.anda .cap-tip2{opacity:0}
 .cap-pad{position:absolute;right:var(--pad);bottom:clamp(16px,3vh,32px);display:none;grid-template-columns:repeat(3,52px);gap:6px}
 .cap.pie .cap-pad{display:grid}
@@ -95,7 +97,7 @@
   <section class="sec cap" id="capilla" hidden>
     <div class="wrap"><div class="sec-head">
       <h2 data-i="bk3_h2">Touch the chapel</h2>
-      <p data-i="bk3_p">I made it out of dots for you. Turn it, cut it open, walk it with me.</p>
+      <p data-i="bk3_p">I made it out of dots for you. Turn it, cut it open, set it on fire, walk it with me.</p>
     </div></div>
     <div class="cap-view">
       <canvas role="img" data-i-aria="bk3_aria" aria-label="Interactive 3D model of the chapel made of dots"></canvas>
@@ -109,8 +111,9 @@
           <button type="button" data-m="cut" aria-pressed="false" data-i="bk3_cut">Section</button>
           <button type="button" data-m="plan" aria-pressed="false" data-i="bk3_plan">Plan</button>
           <button type="button" data-m="in" aria-pressed="false" data-i="bk3_in">Go in</button>
+          <button type="button" data-m="fire" aria-pressed="false" data-i="bk3_fire">Fire</button>
         </div>
-        <label class="cap-bar"><span data-i="bk3_bar">Move the cut</span><input id="cap-cut" type="range" min="0" max="100" value="0"></label>
+        <label class="cap-bar"><span class="cap-b1" data-i="bk3_bar">Move the cut</span><span class="cap-f" data-f="1" data-i="bk3_f1">112 logs</span><span class="cap-f" data-f="2" data-i="bk3_f2">24 layers of concrete, one a day</span><span class="cap-f" data-f="3" data-i="bk3_f3">Three weeks of slow fire</span><span class="cap-f" data-f="4" data-i="bk3_f4">The wood is gone</span><input id="cap-cut" type="range" min="0" max="100" value="0"></label>
       </div>
     </div>
   </section>
@@ -177,7 +180,7 @@
   <small data-i="city">MAE Studio, Paris</small>
 </footer>
 
-<script src="../js/i18n.js?v=27"></script>
+<script src="../js/i18n.js?v=28"></script>
 <script>
 {
   const dlg = document.querySelector("dialog.film"), v = dlg.querySelector("video");
@@ -198,6 +201,6 @@
   dlg.addEventListener("close", () => v.pause());
 }
 </script>
-<script src="capilla.js?v=27"></script>
+<script src="capilla.js?v=28"></script>
 </body>
 </html>
