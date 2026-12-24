@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Mae Live — MAE Studio">
 <meta property="og:image" content="../img/w/live.jpg">
-<link rel="icon" href="../favicon.png?v=36">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=36">
-<link rel="stylesheet" href="../css/site.css?v=36">
+<link rel="icon" href="../favicon.png?v=37">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=37">
+<link rel="stylesheet" href="../css/site.css?v=37">
 <style>
 /* la ciudad musical: fondo negro, como toda la parte de Mae en vivo */
 :root{--paper:#030207;--ink:#ffffff;--graphite:#b9adbd}
@@ -25,7 +25,7 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
 #titulo #t-k{color:var(--graphite);font-size:15px}
 #entrar{margin-top:10px;border:0;background:#fff;color:#000;font:600 18px/1 var(--text);padding:20px 28px;cursor:pointer}
 #entrar:hover{background:#f2008c;color:#fff}
-#mapa{position:fixed;left:var(--pad);top:82px;width:104px;height:104px;border-radius:50%;border:2px solid #fff;opacity:0;pointer-events:none;transition:opacity .6s}
+#mapa{position:fixed;left:var(--pad);top:82px;width:112px;height:112px;border-radius:12px;border:2px solid #fff;opacity:0;pointer-events:none;transition:opacity .6s}
 .juega #mapa{opacity:1}
 #zona{position:fixed;left:0;right:0;top:92px;text-align:center;pointer-events:none;opacity:0;padding:0 var(--pad)}
 #zona.ve{animation:zona 3.6s ease-out}
@@ -35,6 +35,9 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
 #botones{position:fixed;right:var(--pad);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 6px);display:none;grid-template-columns:1fr 64px;gap:10px;justify-content:end;justify-items:end}
 .juega #botones{display:grid}
 #botones button{border:1.5px solid #fff;background:rgba(3,2,7,.72);color:#fff;font:500 16px/1.15 var(--text);cursor:pointer;touch-action:manipulation}
+#musica{position:fixed;right:var(--pad);top:82px;display:none}.juega #musica{display:flex}
+#musica button{border:1.5px solid #fff;background:rgba(3,2,7,.72);color:#fff;font:500 15px/1 var(--text);min-height:46px;padding:0 16px;cursor:pointer;touch-action:manipulation;white-space:pre;max-width:52vw;overflow:hidden;text-overflow:ellipsis}
+#musica #sig{border-left:0;font-size:22px;padding:0 15px}#musica #mus[aria-pressed="true"]{background:#fff;color:#000}
 #botones .r{width:64px;height:64px;border-radius:50%;padding:0;display:grid;place-items:center}
 #botones .r svg{width:26px;height:26px}
 #botones .l{grid-column:1/3;padding:17px 20px;min-height:52px}
@@ -72,14 +75,14 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
 <canvas id="mapa" width="220" height="220" role="img"></canvas>
 <div id="zona" aria-live="polite"><span id="z-n"></span><span id="z-p"></span></div>
 <div id="palo" aria-hidden="true"><div id="bola"></div></div>
+<div id="musica"><button type="button" id="mus"></button><button type="button" id="sig">›</button></div>
 <div id="botones">
-  <button type="button" id="radio" class="l" hidden></button>
   <button type="button" id="accion" class="l" hidden></button>
-  <button type="button" id="baila" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></button>
+  <button type="button" id="baila" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M4 5l5 4h6l4-5M12 9l-1 6 4 3-1 4M11 15l-4 6"/></svg></button>
   <button type="button" id="salta" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
 </div>
-<script src="../js/i18n.js?v=36"></script>
-<script src="temas.js?v=36"></script>
-<script src="ciudad.js?v=36"></script>
+<script src="../js/i18n.js?v=37"></script>
+<script src="temas.js?v=37"></script>
+<script src="ciudad.js?v=37"></script>
 </body>
 </html>

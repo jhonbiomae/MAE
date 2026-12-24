@@ -29,10 +29,10 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2007/` | Video musical |
-| `live/` | Mae en vivo: la ciudad musical. La persona maneja a Mae en tercera persona por dos calles y una plaza; cada canción es un edificio |
-| `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro con radio, el sonido por distancia y sus textos en tres idiomas |
+| `live/` | Mae en vivo: la ciudad musical. La persona maneja a Mae en tercera persona por un circuito de calles con una glorieta en el centro; cada canción es un edificio. Nada suena si la persona no lo pone |
+| `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro, la música (una sola canción a la vez) y sus textos en tres idiomas |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
-| `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está en la plaza. Los enlaces viejos `live/#cancion` llegan aquí |
+| `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está en la glorieta. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
@@ -123,6 +123,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v37 | 2026-12-24 | Ciudad musical: silencio hasta que la persona pone una canción y siempre una sola; más grande, con calles en circuito y la cabeza en una glorieta central |
 | v36 | 2026-12-24 | Mae en vivo es una ciudad musical: se maneja a Mae, cada canción es un edificio que se toca, hay un carro con radio y la cabeza queda en la plaza (`live/mae/`) |
 | v35 | 2026-12-24 | Termas de Vals en 3D: se camina y se nada, agua azul, la piedra se toca (5 puntos) y Mae explica 12 espacios |
 | v34 | 2026-12-24 | Cour Marly: los puntos para tocar las estatuas son fucsia, laten y se ven desde más lejos |
