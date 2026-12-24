@@ -114,6 +114,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v30 | 2026-12-24 | Cour Marly: planta nueva en la portada, sacada del modelo en 3D |
 | v29 | 2026-12-24 | Al final de cada proyecto, la planta se transforma en la del siguiente |
 | v28 | 2026-12-24 | Capilla: modo Fuego. Se arman los 112 troncos, suben las 24 capas, arde y queda el vacío |
 | v27 | 2026-12-24 | Cour Marly: patio en 3D hecho de puntos, con el sol que se mueve, noche, corte, planta y recorrido a pie |
