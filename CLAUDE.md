@@ -22,6 +22,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `index.html` | Portada: texto de entrada, filtro (All / Architecture / Music / Art) y proyectos |
 | `about/`, `index/` | Sobre el estudio; lista de todos los proyectos |
 | `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
+| `bruderklaus/capilla.js`, `capilla.json` | La capilla en 3D hecha de puntos: se gira, se corta y se entra. La forma (planta, vacío, óculo, puerta) está en el JSON, en metros, y sale del modelo esquemático de MAE Studio |
 | `2007/` | Video musical |
 | `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
@@ -107,6 +108,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v24 | 2026-12-24 | Bruder Klaus: capilla en 3D hecha de puntos, para girarla, cortarla y entrar |
 | v23 | 2026-12-24 | El mundo de Mae: los Mae del globo en fucsia |
 | v22 | 2026-12-24 | Página nueva: El mundo de Mae (`world/`), con enlace en la cabecera de todas las páginas |
 | v21 | 2026-12-24 | CaixaForum: planta baja real en la portada, redibujada de los planos de Herzog & de Meuron (Revista Arquitectura COAM n.º 352, 2008). Si WebGL se apaga, se ven los dibujos fijos |

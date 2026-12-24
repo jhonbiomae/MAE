@@ -9,9 +9,31 @@
 <meta name="description" content="To build this chapel, they had to burn it. Peter Zumthor's Bruder Klaus Field Chapel told by Mae: film, drawings and poster.">
 <meta property="og:title" content="Bruder Klaus Field Chapel — MAE Studio">
 <meta property="og:image" content="../img/bk/portada.jpg">
-<link rel="icon" href="../favicon.png?v=23">
+<link rel="icon" href="../favicon.png?v=24">
 <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=23">
+<link rel="stylesheet" href="../css/site.css?v=24">
+<style>
+.cap{padding-bottom:0}
+.cap[hidden]{display:none}
+.cap .sec-head{margin-bottom:0}
+.cap-view{position:relative;height:min(86vh,900px);height:min(86svh,900px);overflow:hidden}
+.cap canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.cap canvas:active{cursor:grabbing}
+.cap-tip{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;color:var(--graphite);font-size:15px;pointer-events:none;transition:opacity .4s}
+.cap.ya .cap-tip{opacity:0}
+.cap-ui{position:absolute;left:0;right:0;bottom:clamp(16px,3vh,32px);display:grid;justify-items:center;gap:14px;pointer-events:none}
+.cap-btn{display:flex;border:1px solid var(--ink);background:var(--paper);pointer-events:auto}
+.cap-btn button{border:0;background:none;color:var(--ink);font:500 17px/1 var(--text);padding:15px 22px;min-height:48px;cursor:pointer}
+.cap-btn button+button{border-left:1px solid var(--ink)}
+.cap-btn button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.cap.dark .cap-btn{background:#000;border-color:#fff}
+.cap.dark .cap-btn button{color:#fff}.cap.dark .cap-btn button+button{border-color:#fff}
+.cap.dark .cap-btn button[aria-pressed="true"]{background:#fff;color:#000}
+.cap.dark .cap-tip{opacity:0}
+.cap-bar{pointer-events:auto;display:grid;justify-items:center;gap:6px;font-size:14px;background:var(--paper);padding:6px 12px;visibility:hidden}
+.cap[data-modo="cut"] .cap-bar{visibility:visible}
+.cap-bar input{width:min(300px,70vw);height:28px;margin:0;accent-color:#000;cursor:ew-resize}
+</style>
 </head>
 <body>
 
@@ -48,6 +70,26 @@
         <p data-i="bk_p1">In an open field in the Eifel, a farmer and his wife wanted to dedicate a chapel to their saint, Brother Klaus. Peter Zumthor proposed something no one had done before: raise a tent of 112 logs, cover it with 24 layers of concrete rammed by hand, then set it on fire from the inside.</p>
         <p data-i="bk_p2">When the fire died down, the wood was gone. What remained was a black void carrying the print of every log, and an oculus open to the sky.</p>
         <p data-i="bk_p3">The field and the stone don't compete; they share the same silence and the same matter.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- la capilla en puntos: se gira, se corta y se entra (capilla.js) -->
+  <section class="sec cap" id="capilla" hidden>
+    <div class="wrap"><div class="sec-head">
+      <h2 data-i="bk3_h2">Touch the chapel</h2>
+      <p data-i="bk3_p">Every dot is a bit of concrete. Turn it, cut it open, walk in.</p>
+    </div></div>
+    <div class="cap-view">
+      <canvas role="img" data-i-aria="bk3_aria" aria-label="Interactive 3D model of the chapel made of dots"></canvas>
+      <p class="cap-tip" data-i="bk3_tip">Drag to turn</p>
+      <div class="cap-ui">
+        <div class="cap-btn" role="group">
+          <button type="button" data-m="out" aria-pressed="true" data-i="bk3_out">Outside</button>
+          <button type="button" data-m="cut" aria-pressed="false" data-i="bk3_cut">Cut</button>
+          <button type="button" data-m="in" aria-pressed="false" data-i="bk3_in">Go in</button>
+        </div>
+        <label class="cap-bar"><span data-i="bk3_bar">Move the cut</span><input id="cap-cut" type="range" min="0" max="100" value="0"></label>
       </div>
     </div>
   </section>
@@ -114,7 +156,7 @@
   <small data-i="city">MAE Studio, Paris</small>
 </footer>
 
-<script src="../js/i18n.js?v=23"></script>
+<script src="../js/i18n.js?v=24"></script>
 <script>
 {
   const dlg = document.querySelector("dialog.film"), v = dlg.querySelector("video");
@@ -135,5 +177,6 @@
   dlg.addEventListener("close", () => v.pause());
 }
 </script>
+<script src="capilla.js?v=24"></script>
 </body>
 </html>
