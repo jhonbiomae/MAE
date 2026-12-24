@@ -44,7 +44,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, igual que los puntos para tocar las estatuas en `louvre/`, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
 - Colores siempre con las variables de `css/site.css` (`--paper`, `--ink`…): así el modo noche funciona solo. Los dibujos y lienzos en negro sobre blanco se invierten con `filter`.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
@@ -118,6 +118,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v34 | 2026-12-24 | Cour Marly: los puntos para tocar las estatuas son fucsia, laten y se ven desde más lejos |
 | v33 | 2026-12-24 | Cour Marly: foto de Hipómenes; las 14 estatuas ya tienen foto real |
 | v32 | 2026-12-24 | Cour Marly: al acercarse a cada estatua, Mae cuenta su historia; los cuatro corredores pasan al nivel de arriba, como en el Louvre. Sobre mí: pista para el modo noche |
 | v31 | 2026-12-24 | La sala secreta en Sobre mí y el modo noche para toda la web |
