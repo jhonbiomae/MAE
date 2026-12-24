@@ -49,10 +49,6 @@ const start = async () => {
     time += 1 / 60; let e = 0; const R2 = R * R;
     for (let i = 0; i < N; i++) {
       const t = T[i], b = box[t]; if (!b) continue; const k = i * 4, j = i * 3; let x = P[k], y = P[k + 1], vx = P[k + 2], vy = P[k + 3], hx = b.x + U[j] * b.w, hy = b.y + U[j + 1] * b.h, s = .055;
-      if (t === hot && gone < 0) { // el plano se vuelve marco del fotograma
-        const g = 3 + Z[j + 1] * Z[j + 1] * 11, w = b.w + 2 * g, h = b.h + 2 * g, p = ((U[j] * .37 + Z[j]) % 1) * (w + h) * 2; hx = b.x - g; hy = b.y - g;
-        if (p < w) hx += p; else if (p < w + h) { hx += w; hy += p - w; } else if (p < w * 2 + h) { hx += p - w - h; hy += h; } else hy += p - 2 * w - h; s = .04;
-      }
       if (gone === t) s = 0; else if (time < Z[j] * .7) s = .004;
       vx += (hx - x) * s; vy += (hy - y) * s;
       const dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
@@ -61,7 +57,7 @@ const start = async () => {
       vx *= .80; vy *= .80; if (gone === t) { vx *= 1.2; vy *= 1.2; } x += vx; y += vy; e = Math.max(e, Math.abs(vx) + Math.abs(vy)); P[k] = x; P[k + 1] = y; P[k + 2] = vx; P[k + 3] = vy;
     }
     pvx *= .8; pvy *= .8; if (wave) { wave.r += 6.5; if (wave.r > Math.max(W, H) * 1.2) wave = null; }
-    for (let t = 0; t < tiles.length; t++) { const to = !box[t] || box[t].off ? 0 : gone >= 0 ? (t === gone ? 0 : .0) : hot >= 0 && t !== hot ? .1 : 1; const v = (to - A[t]) * (gone >= 0 ? .09 : .12); A[t] += v; if (Math.abs(v) > .002) e = 1; }
+    for (let t = 0; t < tiles.length; t++) { const to = !box[t] || box[t].off ? 0 : gone >= 0 ? (t === gone ? 0 : .0) : hot >= 0 ? (t === hot ? 0 : .1) : 1; /* la foto queda limpia: su plano se borra */ const v = (to - A[t]) * (gone >= 0 ? .09 : t === hot ? .3 : .12); A[t] += v; if (Math.abs(v) > .002) e = 1; }
     quiet = e < .02 && !wave ? quiet + 1 : 0;
   };
   const draw = () => {

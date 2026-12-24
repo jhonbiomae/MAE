@@ -49,6 +49,8 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Textos
 
+- **La web habla como Mae, en primera persona:** "soy Mae", "fui", "te cuento". Nunca "Mae, nuestro personaje". Tono tranquilo y cercano, de tú (en francés, *tu*); sin posar. Se le pueden dar reacciones propias, pero los datos de las obras deben ser reales. Los textos `alt` y `aria` sí describen a Mae en tercera persona.
+- En la portada se dice siempre que los edificios son de sus autores.
 - El HTML lleva el texto en inglés y una clave: `data-i="clave"`. También existen `data-i-alt`, `data-i-aria` y `data-i-title`.
 - La misma clave debe existir en `en`, `es` y `fr` dentro de `js/i18n.js`.
 - Usar un prefijo propio por proyecto (`bk_`, `vals_`, `cx_`, `m07_`). `lv_` ya lo comparten Cour Marly y Mae Live: comprobar que la clave no exista antes de añadir una.
@@ -108,6 +110,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v25 | 2026-12-24 | Portada: la foto del proyecto sale limpia, sin marco de puntos. Toda la web habla en primera persona, como Mae. Capilla: corte en planta, caminar por dentro y alrededor, zoom y aviso de girar más claro |
 | v24 | 2026-12-24 | Bruder Klaus: capilla en 3D hecha de puntos, para girarla, cortarla y entrar |
 | v23 | 2026-12-24 | El mundo de Mae: los Mae del globo en fucsia |
 | v22 | 2026-12-24 | Página nueva: El mundo de Mae (`world/`), con enlace en la cabecera de todas las páginas |
