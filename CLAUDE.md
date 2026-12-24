@@ -23,6 +23,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `about/`, `index/` | Sobre el estudio; lista de todos los proyectos |
 | `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
 | `bruderklaus/capilla.js`, `capilla.json` | La capilla en 3D hecha de puntos: se gira, se corta y se entra. La forma (planta, vacío, óculo, puerta) está en el JSON, en metros, y sale del modelo esquemático de MAE Studio |
+| `caixaforum/caixa.js` | CaixaForum en 3D hecho de puntos: se gira, se corta (alzado y planta, con sótano), se pasa por debajo y se sube al vestíbulo. Planta y alturas, en metros, dentro del mismo archivo |
 | `2007/` | Video musical |
 | `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
@@ -110,6 +111,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v26 | 2026-12-24 | CaixaForum: edificio en 3D hecho de puntos, con corte, planta, plaza cubierta y escalera |
 | v25 | 2026-12-24 | Portada: la foto del proyecto sale limpia, sin marco de puntos. Toda la web habla en primera persona, como Mae. Capilla: corte en planta, caminar por dentro y alrededor, zoom y aviso de girar más claro |
 | v24 | 2026-12-24 | Bruder Klaus: capilla en 3D hecha de puntos, para girarla, cortarla y entrar |
 | v23 | 2026-12-24 | El mundo de Mae: los Mae del globo en fucsia |
