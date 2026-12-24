@@ -1,6 +1,8 @@
 {
 const T = {
   en: {
+    m07_s: "2007", m07_t: "2007 — MAE Studio", m07_meta: "Music video, MAE Studio, Paris, 2026", m07_h2: "Chaos, in order.", m07_p1: "Mae and a woman inside an alphabet of our own. Every letter is drawn piece by piece and becomes a window: they appear, get cut, multiply.", m07_p2: "Everything grows from the centre, on the beat: golden rectangles, a city seen from above, a sphere made of letters.", m07_live: "Play this song with Mae",
+    live_short: "Mae Live", live_name: "Mae Live", live_t: "Mae Live — MAE Studio", lv_tip: "Choose a song. Touch him and every touch is a note. Drag to play him.", lv_play: "Play", lv_stop: "Pause", lv_own: "Your music", lv_sec: "Sections", lv_gal: "Galaxy", lv_wav: "Wave", lv_load: "Gathering 110,000 points…", lv_err: "That audio could not be played. Try an MP3.", lv_no: "This browser cannot draw this piece (WebGL).", lv_songs: "Song", lv_shape: "Shape",
     poster_name2: "Bruder Klaus poster",
     play_film: "Watch the film",
     size: "Size",
@@ -83,6 +85,8 @@ const T = {
     poster_alt2: "A3 Bruder Klaus poster with plan, section, elevation and axonometric."
   },
   es: {
+    m07_s: "2007", m07_t: "2007 — MAE Studio", m07_meta: "Video musical, MAE Studio, París, 2026", m07_h2: "El caos, en orden.", m07_p1: "Mae y una mujer dentro de un alfabeto propio. Cada letra está dibujada pieza por pieza y se vuelve ventana: ellos aparecen, se cortan, se multiplican.", m07_p2: "Todo crece desde el centro, al ritmo de la música: rectángulos áureos, una ciudad vista desde arriba, una esfera hecha de letras.", m07_live: "Toca esta canción con Mae",
+    live_short: "Mae en vivo", live_name: "Mae en vivo", live_t: "Mae en vivo — MAE Studio", lv_tip: "Elige una canción. Tócalo: cada toque es una nota. Arrastra para tocarlo como un instrumento.", lv_play: "Escuchar", lv_stop: "Pausar", lv_own: "Tu música", lv_sec: "Secciones", lv_gal: "Galaxia", lv_wav: "Onda", lv_load: "Reuniendo 110.000 puntos…", lv_err: "No se pudo reproducir ese audio. Prueba con un MP3.", lv_no: "Este navegador no puede dibujar esta pieza (WebGL).", lv_songs: "Canción", lv_shape: "Forma",
     poster_name2: "Póster Bruder Klaus",
     play_film: "Ver el film",
     size: "Tamaño",
@@ -165,6 +169,8 @@ const T = {
     poster_alt2: "Póster A3 de la capilla Bruder Klaus con planta, sección, alzado y axonometría."
   },
   fr: {
+    m07_s: "2007", m07_t: "2007 — MAE Studio", m07_meta: "Clip musical, MAE Studio, Paris, 2026", m07_h2: "Le chaos, en ordre.", m07_p1: "Mae et une femme dans un alphabet bien à nous. Chaque lettre est dessinée pièce par pièce et devient une fenêtre : ils apparaissent, se découpent, se multiplient.", m07_p2: "Tout grandit depuis le centre, au rythme de la musique : rectangles d’or, une ville vue d’en haut, une sphère faite de lettres.", m07_live: "Jouez cette chanson avec Mae",
+    live_short: "Mae en direct", live_name: "Mae en direct", live_t: "Mae en direct — MAE Studio", lv_tip: "Choisissez une chanson. Touchez-le : chaque contact est une note. Glissez pour en jouer.", lv_play: "Écouter", lv_stop: "Pause", lv_own: "Votre musique", lv_sec: "Coupes", lv_gal: "Galaxie", lv_wav: "Onde", lv_load: "110 000 points se rassemblent…", lv_err: "Impossible de lire cet audio. Essayez un MP3.", lv_no: "Ce navigateur ne peut pas dessiner cette pièce (WebGL).", lv_songs: "Chanson", lv_shape: "Forme",
     poster_name2: "Affiche Bruder Klaus",
     play_film: "Voir le film",
     size: "Format",
