@@ -10,7 +10,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 1. Antes de empezar: `git pull --ff-only`. Nunca trabajar sobre una copia vieja.
 2. Nunca `git push --force`.
 3. Mostrar el borrador (capturas) y esperar el "súbela" de Jhon antes de hacer push.
-4. Si cambia cualquier css o js, subir `?v=N` al mismo número en **todas** las páginas.
+4. Si cambia cualquier css o js, subir `?v=N` al mismo número en **todas** las páginas (los iconos y `mae.jpg` también lo llevan).
 5. Todo texto nuevo va en inglés, español y francés.
 6. Añadir una línea al registro del final en cada subida.
 7. Después de subir, dar el número del commit y una lista corta de cambios.
@@ -97,6 +97,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v20 | 2026-12-24 | Iconos de pestaña y de celular con la M de MAE; logotipo nuevo en la gorra de la foto de About |
 | v19 | 2026-12-24 | Logotipo nuevo en la cabecera, con las letras propias de MAE |
 | v18 | 2026-12-24 | 2007: el título usa las letras propias de MAE y se arma pieza por pieza |
 | v17 | 2026-12-24 | Portada: planos vivos, hechos de puntos. Nuevo `CLAUDE.md` |
