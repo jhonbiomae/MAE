@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Mae Live — MAE Studio">
 <meta property="og:image" content="../img/w/live.jpg">
-<link rel="icon" href="../favicon.png?v=21">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=21">
-<link rel="stylesheet" href="../css/site.css?v=21">
+<link rel="icon" href="../favicon.png?v=22">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=22">
+<link rel="stylesheet" href="../css/site.css?v=22">
 <style>
 /* same bar as the site, in white on black */
 :root{--paper:#030207;--ink:#ffffff;--graphite:#a99cad;--pink:#ff0e8e}
@@ -40,7 +40,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <body>
 <canvas id="c" data-i-aria="lv_tip" aria-label="Mae made of points of light"></canvas>
 <header class="bar">
-  <a href="../about/" data-i="about">About</a>
+  <div class="left"><a href="../about/" data-i="about">About</a><a href="../world/" data-i="w_nav">World</a></div>
   <a class="logo" href="../" aria-label="MAE Studio, home">MAE</a>
   <div class="right">
     <div class="lang" role="group" aria-label="Language">
@@ -57,7 +57,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 <div class="f" id="formas" role="group"></div>
 <div class="f songs"><button id="play" type="button">Play</button><div class="f" id="temas" role="group"></div><input id="sub" type="file" accept="audio/*"><label for="sub" data-i="lv_own">Your music</label></div>
 </div>
-<script src="../js/i18n.js?v=21"></script>
+<script src="../js/i18n.js?v=22"></script>
 <script>
 {
 const X=k=>window.MAE.T[window.MAE.lang][k];

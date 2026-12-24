@@ -24,6 +24,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
 | `2007/` | Video musical |
 | `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
+| `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
@@ -70,6 +71,15 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 6. Añadir la línea en `index/index.html`.
 7. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
 
+## Agregar un lugar en world/
+
+En `world/index.html`, con el mismo `data-k` en los dos:
+
+1. Copiar un `<button class="pin">`: en `data-ll` van latitud y longitud (`"34.49,134.09"`), y en el `span` la clave del nombre de la ciudad. La clase `l` pone el nombre a la izquierda si choca con otro.
+2. Copiar un `<a class="card">`: enlace, fotograma y claves del nombre y los datos.
+3. Añadir el nombre de la ciudad en los tres idiomas (prefijo `w_`).
+4. La vista inicial encuadra Europa occidental (`EUROPA` y `ZE`). Si hay lugares en otros continentes, revisar esa vista.
+
 ## Agregar una canción en live/
 
 1. Poner el mp3 en `live/`, con nombre en minúsculas, sin espacios ni tildes: `mi-cancion.mp3`.
@@ -97,6 +107,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v22 | 2026-12-24 | Página nueva: El mundo de Mae (`world/`), con enlace en la cabecera de todas las páginas |
 | v21 | 2026-12-24 | CaixaForum: planta baja real en la portada, redibujada de los planos de Herzog & de Meuron (Revista Arquitectura COAM n.º 352, 2008). Si WebGL se apaga, se ven los dibujos fijos |
 | v20 | 2026-12-24 | Iconos de pestaña y de celular con la M de MAE; logotipo nuevo en la gorra de la foto de About |
 | v19 | 2026-12-24 | Logotipo nuevo en la cabecera, con las letras propias de MAE |

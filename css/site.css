@@ -28,6 +28,7 @@ a{color:inherit}
 .bar .logo{font-size:0}
 /* logotipo con las letras de MAE; toma el color de la cabecera */
 .bar .logo::before{content:"";display:block;height:32px;aspect-ratio:3.2;background:currentColor;-webkit-mask:url("../img/logo-mae.svg") center/contain no-repeat;mask:url("../img/logo-mae.svg") center/contain no-repeat}
+.bar .left{display:flex;gap:18px}
 .bar .right{justify-self:end;display:flex;align-items:center;gap:18px}
 .bar a:hover,.bar a[aria-current]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .lang{display:flex;gap:2px}
@@ -145,7 +146,8 @@ a{color:inherit}
   .bar{grid-template-columns:auto 1fr auto;gap:12px}
   .bar .logo{justify-self:center}
   .bar .logo::before{height:25px}
-  .bar a:not(.logo){font-size:16px}
+  .bar a:not(.logo){font-size:15px;white-space:nowrap}
+  .bar .left{gap:10px}
   .bar .right{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -175,3 +177,11 @@ dialog.film::backdrop{background:rgba(255,255,255,.92)}
 dialog.film video{width:100%;display:block}
 dialog.film .x{position:absolute;top:-44px;right:0;background:none;border:0;font:500 16px var(--text);color:var(--ink);cursor:pointer;padding:8px}
 dialog.film{overflow:visible}
+
+/* cabecera en celulares estrechos */
+@media (max-width:430px){
+  .bar a:not(.logo){font-size:14px}
+  .bar .right{gap:7px}
+  .lang{gap:0}.lang button{padding:8px 3px;font-size:12px}
+}
+@media (max-width:350px){.bar .logo::before{height:19px}.bar{padding-left:12px;padding-right:12px}}
