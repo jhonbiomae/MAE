@@ -29,7 +29,10 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2007/` | Video musical |
-| `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
+| `live/` | Mae en vivo: la ciudad musical. La persona maneja a Mae en tercera persona por dos calles y una plaza; cada canción es un edificio |
+| `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro con radio, el sonido por distancia y sus textos en tres idiomas |
+| `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
+| `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está en la plaza. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
@@ -93,21 +96,21 @@ En `world/index.html`, con el mismo `data-k` en los dos:
 3. Añadir el nombre de la ciudad en los tres idiomas (prefijo `w_`).
 4. La vista inicial encuadra Europa occidental (`EUROPA` y `ZE`). Si hay lugares en otros continentes, revisar esa vista.
 
-## Agregar una canción en live/
+## Agregar una canción o un artista en live/
 
 1. Poner el mp3 en `live/`, con nombre en minúsculas, sin espacios ni tildes: `mi-cancion.mp3`.
-2. En `live/index.html`, añadir una línea a la lista `TEMAS`:
+2. En `live/temas.js`, añadir una línea a la lista `TEMAS`. La ciudad tiene cuatro edificios, uno por cada una de las cuatro primeras canciones; para un quinto hay que darle sitio (`SI`), alto (`AL`) y forma (`edificio`) en `live/ciudad.js`:
 
    ```js
-   ['Mi canción','mi-cancion',2,[50,53,55,57,60],[.50,.20,1.15],[.50,.78,1.0]],
+   ['Mi canción','mi-cancion',2,[50,53,55,57,60],[.50,.20,1.15],[.50,.78,1.0],'Artista'],
    ```
 
    En orden:
    - Nombre que se ve.
-   - Archivo sin `.mp3`. También es su enlace: `live/#mi-cancion`.
+   - Archivo sin `.mp3`. También es su enlace: `live/mae/#mi-cancion`.
    - Forma con que abre: 0 Mae, 1 Secciones, 2 Galaxia, 3 Onda.
    - Cinco notas MIDI que combinan con la canción, de grave a aguda.
-   - Color A y color B, en rojo, verde y azul. 1 es el máximo normal; un poco más da brillo.
+   - Color A y color B (los del edificio también), en rojo, verde y azul. 1 es el máximo normal; un poco más da brillo.
 3. Comprobar que suena, que los toques combinan y que los botones caben en móvil y en ventanas de 830 a 1100 px.
 
 Solo música propia o con permiso.
@@ -120,6 +123,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v36 | 2026-12-24 | Mae en vivo es una ciudad musical: se maneja a Mae, cada canción es un edificio que se toca, hay un carro con radio y la cabeza queda en la plaza (`live/mae/`) |
 | v35 | 2026-12-24 | Termas de Vals en 3D: se camina y se nada, agua azul, la piedra se toca (5 puntos) y Mae explica 12 espacios |
 | v34 | 2026-12-24 | Cour Marly: los puntos para tocar las estatuas son fucsia, laten y se ven desde más lejos |
 | v33 | 2026-12-24 | Cour Marly: foto de Hipómenes; las 14 estatuas ya tienen foto real |
