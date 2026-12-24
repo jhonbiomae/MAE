@@ -27,6 +27,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
+| `img/logo-mae.svg` | Logotipo de la cabecera |
 | `img/plan/` | Dibujo negro de cada proyecto en la portada (PNG, 1400 × 1120) |
 | `img/w/` | Fotogramas que aparecen al pasar el cursor |
 | `img/bk/` | Dibujos y productos de Bruder Klaus |
@@ -36,7 +37,8 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 ## Diseño
 
 - Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos).
-- Anton para MAE y los títulos de sección; Inter Tight para lo demás.
+- Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
+- Anton para los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
 - Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
 - El título de `2007/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
@@ -95,6 +97,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v19 | 2026-12-24 | Logotipo nuevo en la cabecera, con las letras propias de MAE |
 | v18 | 2026-12-24 | 2007: el título usa las letras propias de MAE y se arma pieza por pieza |
 | v17 | 2026-12-24 | Portada: planos vivos, hechos de puntos. Nuevo `CLAUDE.md` |
 | v16 | 2026-12-24 | Mae Live: la instrucción ya no tapa los botones en ventanas medianas |
