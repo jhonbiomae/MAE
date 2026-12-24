@@ -20,8 +20,11 @@ const abre = async desde => {
   luces.forEach((q, i) => { const a = botones[i].getBoundingClientRect(), b = q.getBoundingClientRect(); if (!calm && a.width) q.animate([{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + a.height / 2 - b.top - b.height / 2}px) scale(.8)` }, { transform: "none" }], { duration: 1500, easing: "cubic-bezier(.6,0,.2,1)" }); });
   requestAnimationFrame(cuadro); sala.classList.add("on"); window.maeNoche(true); sala.querySelector("a").focus({ preventScroll: true }); if (!L) L = await puntos().catch(() => []);
 };
-const cierra = luz => { if (luz) window.maeNoche(false); vivo = false; sala.classList.remove("on"); sala.hidden = true; document.body.style.overflow = ""; n = 0; foto.dataset.n = tapa.dataset.n = 0; if (foco) foco.focus({ preventScroll: true }); };
-for (const b of botones) b.addEventListener("click", () => { n++; foto.dataset.n = tapa.dataset.n = Math.min(3, n); if (n === 3) setTimeout(() => abre(b), calm ? 0 : 450); });
+const cierra = luz => { if (luz) window.maeNoche(false); vivo = false; sala.classList.remove("on"); sala.hidden = true; document.body.style.overflow = ""; n = 0; foto.dataset.n = tapa.dataset.n = 0; dice(); if (foco) foco.focus({ preventScroll: true }); };
+// la pista dice que hacer en cada momento; de noche, un toque devuelve la luz
+const pista = foto.querySelector(".pista [data-i]"), noche = () => document.documentElement.classList.contains("noche"), dice = () => { const k = noche() ? "no_dia" : ["no_p0", "no_p1", "no_p2", "no_p2"][Math.min(3, n)]; pista.dataset.i = k; pista.textContent = MAE.T[MAE.lang][k]; };
+new MutationObserver(dice).observe(document.documentElement, { attributes: true, attributeFilter: ["class", "lang"] }); dice();
+for (const b of botones) b.addEventListener("click", () => { if (noche()) { window.maeNoche(false); return; } n++; dice(); foto.dataset.n = tapa.dataset.n = Math.min(3, n); if (n === 3) setTimeout(() => abre(b), calm ? 0 : 450); });
 sala.querySelector("button").addEventListener("click", () => cierra(true));
 const at = e => { const r = sala.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; ultimo = performance.now(); todo = 0; };
 sala.addEventListener("pointermove", at); sala.addEventListener("pointerdown", at);

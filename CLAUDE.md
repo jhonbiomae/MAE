@@ -25,6 +25,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `bruderklaus/capilla.js`, `capilla.json` | La capilla en 3D hecha de puntos: se gira, se corta y se entra. La forma (planta, vacío, óculo, puerta) está en el JSON, en metros, y sale del modelo esquemático de MAE Studio |
 | `caixaforum/caixa.js` | CaixaForum en 3D hecho de puntos: se gira, se corta (alzado y planta, con sótano), se pasa por debajo y se sube al vestíbulo. Planta y alturas, en metros, dentro del mismo archivo |
 | `louvre/marly.js` | La Cour Marly en 3D hecha de puntos: se gira, se corta, se camina y se mueve el sol hasta la noche. Solo la cubierta (57,05 × 42,61 m) tiene medida real; lo demás está dibujado a ojo a partir del film |
+| `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2007/` | Video musical |
 | `live/` | Mae Live: pieza interactiva en WebGL. Sus estilos y su código están en `live/index.html` |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
@@ -117,6 +118,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v32 | 2026-12-24 | Cour Marly: al acercarse a cada estatua, Mae cuenta su historia; los cuatro corredores pasan al nivel de arriba, como en el Louvre. Sobre mí: pista para el modo noche |
 | v31 | 2026-12-24 | La sala secreta en Sobre mí y el modo noche para toda la web |
 | v30 | 2026-12-24 | Cour Marly: planta nueva en la portada, sacada del modelo en 3D |
 | v29 | 2026-12-24 | Al final de cada proyecto, la planta se transforma en la del siguiente |
