@@ -39,6 +39,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 - Anton para MAE y los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
 - Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
+- El título de `2007/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
 - `live/` es la excepción: fondo negro.
 - Los edificios no son de MAE. Cada página de arquitectura lleva el crédito "Architecture: X. Film: MAE Studio."
 
@@ -94,6 +95,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v18 | 2026-12-24 | 2007: el título usa las letras propias de MAE y se arma pieza por pieza |
 | v17 | 2026-12-24 | Portada: planos vivos, hechos de puntos. Nuevo `CLAUDE.md` |
 | v16 | 2026-12-24 | Mae Live: la instrucción ya no tapa los botones en ventanas medianas |
 | v15 | 2026-12-24 | Páginas nuevas: 2007 y Mae Live, con cuatro canciones |
