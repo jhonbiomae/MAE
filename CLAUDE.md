@@ -37,7 +37,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos).
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepción: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
@@ -107,6 +107,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v23 | 2026-12-24 | El mundo de Mae: los Mae del globo en fucsia |
 | v22 | 2026-12-24 | Página nueva: El mundo de Mae (`world/`), con enlace en la cabecera de todas las páginas |
 | v21 | 2026-12-24 | CaixaForum: planta baja real en la portada, redibujada de los planos de Herzog & de Meuron (Revista Arquitectura COAM n.º 352, 2008). Si WebGL se apaga, se ven los dibujos fijos |
 | v20 | 2026-12-24 | Iconos de pestaña y de celular con la M de MAE; logotipo nuevo en la gorra de la foto de About |
