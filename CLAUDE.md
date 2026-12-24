@@ -32,6 +32,8 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
 | `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2007, Mae Live |
+| `js/noche.js` | Modo noche: toda la web en negro, menos `live/`. Va en el `<head>` de todas las páginas, antes del css. Los ojos de Mae en la esquina devuelven la luz |
+| `js/sala.js` | La sala secreta: tres toques en los ojos de Mae, en `about/`. Enciende el modo noche |
 | `img/logo-mae.svg` | Logotipo de la cabecera |
 | `img/plan/` | Dibujo negro de cada proyecto en la portada (PNG, 1400 × 1120) |
 | `img/w/` | Fotogramas que aparecen al pasar el cursor |
@@ -41,7 +43,8 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, y el fuego de la capilla es naranja.
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
+- Colores siempre con las variables de `css/site.css` (`--paper`, `--ink`…): así el modo noche funciona solo. Los dibujos y lienzos en negro sobre blanco se invierten con `filter`.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
@@ -114,6 +117,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v31 | 2026-12-24 | La sala secreta en Sobre mí y el modo noche para toda la web |
 | v30 | 2026-12-24 | Cour Marly: planta nueva en la portada, sacada del modelo en 3D |
 | v29 | 2026-12-24 | Al final de cada proyecto, la planta se transforma en la del siguiente |
 | v28 | 2026-12-24 | Capilla: modo Fuego. Se arman los 112 troncos, suben las 24 capas, arde y queda el vacío |

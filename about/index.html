@@ -7,9 +7,10 @@
 <meta name="claude:search" content="About page of MAE Studio, an AI creative studio in Paris, with a portrait of its character Mae and a few facts about the studio. In English, Spanish and French.">
 <meta name="color-scheme" content="light">
 <meta name="description" content="Hi, I’m Mae. I was born at MAE Studio, an AI creative studio in Paris.">
-<link rel="icon" href="../favicon.png?v=30">
+<link rel="icon" href="../favicon.png?v=31">
 <link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=30">
+<script src="../js/noche.js?v=31"></script>
+<link rel="stylesheet" href="../css/site.css?v=31">
 </head>
 <body>
 <header class="bar">
@@ -28,8 +29,11 @@
 <main class="page">
   <section class="about wrap">
     <figure>
-      <img src="../img/mae.jpg?v=30" width="896" height="1120" data-i-alt="mae_alt" alt="Mae, the MAE Studio character: a glossy black rabbit head, glowing eyes, a black cap that reads MAE and a bandana over the head, under a blue sky.">
-      <figcaption data-i="mae_cap">That’s me.</figcaption>
+      <div class="mae-foto" data-n="0">
+      <img src="../img/mae.jpg?v=31" width="896" height="1120" data-i-alt="mae_alt" alt="Mae, the MAE Studio character: a glossy black rabbit head, glowing eyes, a black cap that reads MAE and a bandana over the head, under a blue sky.">
+      <button type="button" style="left:41.5%;top:39.6%" data-i-aria="no_ojo" aria-label="Mae’s eye"></button><button type="button" style="left:54.9%;top:38.2%" data-i-aria="no_ojo" aria-label="Mae’s eye"></button>
+      </div>
+      <figcaption data-i="mae_cap">That’s me. Don’t touch my eyes.</figcaption>
     </figure>
     <div>
       <h1 data-i="about_title">Hi, I’m Mae.</h1>
@@ -51,6 +55,19 @@
   <small data-i="city">MAE Studio, Paris</small>
 </footer>
 
-<script src="../js/i18n.js?v=30"></script>
+<!-- la sala secreta: tres toques en los ojos (js/sala.js) -->
+<div class="tapa" data-n="0"></div>
+<div class="sala" role="dialog" aria-modal="true" aria-labelledby="sala-t" data-cara="../img/plan/live.png" hidden>
+  <canvas aria-hidden="true"></canvas>
+  <div class="sala-cara" aria-hidden="true"><span class="luz" style="left:50.7%;top:55.2%"></span><span class="luz" style="left:61.9%;top:55%"></span></div>
+  <div class="sala-texto">
+    <h2 id="sala-t" data-i="no_h">You found me.</h2>
+    <p data-i="no_p">I turned off the light on the whole site. Go for a walk: at night everything looks different. When you want the day back, touch my eyes in the corner.</p>
+    <div class="sala-ir"><a href="../" data-i="no_ir">Walk at night</a><button type="button" data-i="no_luz">Turn the light on</button></div>
+  </div>
+</div>
+
+<script src="../js/i18n.js?v=31"></script>
+<script src="../js/sala.js?v=31"></script>
 </body>
 </html>

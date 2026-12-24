@@ -9,6 +9,7 @@
   --graphite:#5f5f5f;
   --rule:#dcdcdc;
   --glow:#f3c63f;
+  --velo:rgb(255 255 255/.995);
   --pad:clamp(16px,2.4vw,36px);
   --display:"Anton",Impact,"Arial Narrow",sans-serif;
   --text:"Inter Tight",system-ui,sans-serif;
@@ -173,7 +174,7 @@ a{color:inherit}
 .sizes input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
 .sizes input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 dialog.film{border:0;padding:0;background:var(--ink);max-width:min(92vw,1100px);width:100%}
-dialog.film::backdrop{background:rgba(255,255,255,.92)}
+dialog.film::backdrop{background:var(--velo);opacity:.92}
 dialog.film video{width:100%;display:block}
 dialog.film .x{position:absolute;top:-44px;right:0;background:none;border:0;font:500 16px var(--text);color:var(--ink);cursor:pointer;padding:8px}
 dialog.film{overflow:visible}
@@ -188,6 +189,42 @@ dialog.film{overflow:visible}
 .next .nb{font:500 clamp(16px,1.4vw,22px)/1.3 var(--text)}
 .next:hover .nn{text-decoration:underline;text-decoration-thickness:.05em;text-underline-offset:.12em}
 .next+.foot{border-top:1px solid var(--ink)}
+
+/* modo noche (js/noche.js) y sala secreta (js/sala.js) */
+.noche{--paper:#000;--ink:#fff;--graphite:#a3a3a3;--rule:#3a3a3a;--velo:rgb(0 0 0/.995);color-scheme:dark;background:#000}
+.noche .plan,.noche .dots,.noche .next img,.noche .next canvas,.noche .drawings img{filter:invert(1)}
+.noche .cap:not(.dark) canvas,.noche #g{filter:invert(1) hue-rotate(180deg)}
+.noche .cap:not(.dark) .cap-pad button{border-color:#fff;background:#000;color:#fff}
+.noche .cap input[type=range]{accent-color:#fff}
+.ojos{position:fixed;left:var(--pad);bottom:22px;z-index:30;display:flex;gap:9px;padding:14px;margin:-14px;border:0;background:none;cursor:pointer}
+.noche .foot{padding-bottom:88px}
+@media (max-width:820px){.ojos{padding:12px;margin:-12px;gap:7px;bottom:18px}.ojos i{width:15px!important;height:15px!important}}
+.ojos i,.luz{display:block;border-radius:50%;background:radial-gradient(circle,#fffdf4 0 38%,#ffe9b4 58%,#ffc45e 78%,#ff9d2e);box-shadow:0 0 10px 2px #ffc45ecc,0 0 34px 8px #ff9d2e66}
+.ojos i{width:19px;height:19px;translate:var(--ox,0) var(--oy,0);transition:translate .12s;animation:parpadea 5.2s infinite}
+@keyframes parpadea{0%,95%,100%{scale:1 1}97.5%{scale:1 .08}}
+.mae-foto{position:relative}
+.mae-foto button{position:absolute;width:11%;aspect-ratio:1;min-width:40px;transform:translate(-50%,-50%);border:0;padding:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mae-foto button::before{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle,#fffdf4,#ffd48acc 45%,#ff9d2e00 70%);opacity:0;transition:opacity .35s,transform .35s}
+.mae-foto button:hover::before{opacity:.6}
+.mae-foto[data-n="1"],.mae-foto[data-n="2"],.mae-foto[data-n="3"]{z-index:41}
+.mae-foto[data-n="1"] button::before{opacity:.8;transform:scale(1.3)}.mae-foto[data-n="2"] button::before{opacity:1;transform:scale(1.9)}.mae-foto[data-n="3"] button::before{opacity:1;transform:scale(2.6)}
+.mae-foto img{transition:filter .5s}
+.mae-foto[data-n="1"] img{filter:brightness(.6)}.mae-foto[data-n="2"] img{filter:brightness(.25)}.mae-foto[data-n="3"] img{filter:brightness(0)}
+.tapa{position:fixed;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}
+.tapa[data-n="1"]{opacity:.4}.tapa[data-n="2"]{opacity:.78}.tapa[data-n="3"]{opacity:1}
+.sala{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:grid;align-content:center;justify-items:center;gap:clamp(10px,2.4vh,26px);padding:20px var(--pad);touch-action:none;overflow:hidden}
+.sala[hidden]{display:none}
+.sala canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sala-cara{position:relative;width:min(620px,100%,70vh);aspect-ratio:5/4}
+.luz{position:absolute;width:6.6%;aspect-ratio:1;margin:-3.3% 0 0 -3.3%;box-shadow:0 0 18px 4px #ffc45ecc,0 0 70px 18px #ff9d2e66}
+.sala-texto{position:relative;text-align:center;opacity:0}
+.sala.on .sala-texto{opacity:1;transition:opacity 1.2s 1.6s}
+.sala h2{font:600 clamp(34px,5vw,64px)/1 var(--text);letter-spacing:-.035em;margin:0 0 12px}
+.sala p{margin:0 auto 20px;max-width:42ch;font-size:17px;line-height:1.45}
+.sala-ir{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.sala-ir>*{font:500 16px/1 var(--text);padding:16px 18px;min-height:48px;border:1px solid #fff;background:#000;color:#fff;text-decoration:none;cursor:pointer}
+.sala-ir a{background:#fff;color:#000}
+.sala :focus-visible{outline-color:#ffc45e}
 
 /* cabecera en celulares estrechos */
 @media (max-width:430px){

@@ -208,7 +208,7 @@ const start = () => {
   addEventListener("keydown", e => { const c = TE[e.key]; if (!c || !pie || !vis || e.metaKey || e.ctrlKey || e.altKey || e.target === bar) return; e.preventDefault(); pone(...c); });
   addEventListener("keyup", e => { const c = TE[e.key]; if (c) pone(c[0], 0); }); addEventListener("blur", () => { andar = gira = lado = 0; });
   for (const b of sec.querySelectorAll("[data-p]")) { const [q, v] = b.dataset.p.split(" "); b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); pone(q, +v); }); for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(n, () => pone(q, 0)); b.addEventListener("contextmenu", e => e.preventDefault()); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pone(q, +v); } }); b.addEventListener("keyup", () => pone(q, 0)); }
-  sec.hidden = false; size(); addEventListener("resize", size);
+  sec.hidden = false; size(); draw(); addEventListener("resize", () => { size(); draw(); });
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) wake(); }, { threshold: .15 }).observe(cv);
 };
 try { start(); } catch (e) { sec.hidden = true; if (e) console.error(e); }
