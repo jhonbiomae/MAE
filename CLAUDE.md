@@ -31,6 +31,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
+| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2007, Mae Live |
 | `img/logo-mae.svg` | Logotipo de la cabecera |
 | `img/plan/` | Dibujo negro de cada proyecto en la portada (PNG, 1400 × 1120) |
 | `img/w/` | Fotogramas que aparecen al pasar el cursor |
@@ -74,7 +75,8 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
    - `data-k`: la clave del nombre corto.
    - Las dos imágenes y los textos de `cap`.
 6. Añadir la línea en `index/index.html`.
-7. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
+7. Enlazarlo en la cadena de "siguiente": el `<a class="next">` del proyecto anterior y el del nuevo.
+8. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
 
 ## Agregar un lugar en world/
 
@@ -112,6 +114,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v29 | 2026-12-24 | Al final de cada proyecto, la planta se transforma en la del siguiente |
 | v28 | 2026-12-24 | Capilla: modo Fuego. Se arman los 112 troncos, suben las 24 capas, arde y queda el vacío |
 | v27 | 2026-12-24 | Cour Marly: patio en 3D hecho de puntos, con el sol que se mueve, noche, corte, planta y recorrido a pie |
 | v26 | 2026-12-24 | CaixaForum: edificio en 3D hecho de puntos, con corte, planta, plaza cubierta y escalera |
