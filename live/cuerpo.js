@@ -1,7 +1,9 @@
 // El cuerpo de Mae en 3D, compartido por la ciudad (ciudad.js) y el estadio (estadio/estadio.js): puntos, matrices para moverlo y sombreadores.
 const CUERPO = (() => {
 const FS = `precision mediump float;varying vec3 vc;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;gl_FragColor=vec4(vc*(1.-r*r*.85),1.);}`;
-const VM = `attribute vec4 a,b;uniform mat4 M,B[12];uniform vec3 ojo,cA,cB;uniform float foc,esp,pass,kick,t,gra;varying vec3 vc;
+const VM = `attribute vec4 a,b;uniform mat4 M,B[12];uniform vec3 ojo,cA,cB;uniform float foc,esp,pass,kick,t,gra,ropa;varying vec3 vc; // ropa 0: chaqueta violeta; 1: leopardo, camiseta blanca, jean y tenis negros
+vec3 az3(vec3 p){return fract(sin(vec3(dot(p,vec3(127.1,311.7,74.7)),dot(p,vec3(269.5,183.3,246.1)),dot(p,vec3(113.5,271.9,124.6))))*43758.5453);}
+vec3 leopardo(vec3 p){p*=vec3(15.,13.,15.);vec3 i=floor(p-.5);float d=9.;vec3 q=vec3(0.);for(int k=0;k<8;k++){float f=float(k);vec3 o=i+vec3(mod(f,2.),mod(floor(f/2.),2.),floor(f/4.)),h=az3(o),e=p-o-.25-.5*h;float l=length(e);if(l<d){d=l;q=vec3(e.xy,h.x);}}float a=sin(atan(q.y,q.x)*2.+q.z*9.);return d<.24?vec3(.36,.19,.09):d<.46&&a>-.72?vec3(.035,.025,.02):vec3(.60,.445,.30);}
 void main(){mat4 m=B[int(b.w+.5)];vec3 p=(m*vec4(a.xyz,1.)).xyz,n=normalize((m*vec4(b.xyz,0.)).xyz);float G=floor(a.w*.5+.01),al=a.w-2.*G;if(gra>.5&&G!=1.)p+=n*kick*.35*(.5+.5*sin(p.y*1.3-t*9.));float R=fract(sin(dot(a.xyz,vec3(127.1,311.7,74.7)))*43758.5);
  if(esp<0.){p.y=-p.y;n.y=-n.y;}vec3 V=normalize(ojo-p);float nv=dot(n,V);gl_Position=M*vec4(p,1.);float d=gl_Position.w,u=gra>.5?.17*length(m[0].xyz):.0145;
  if(gra<.5){ // Mae de cerca: cuerpo solido, cada punto tapa lo que tiene detras
@@ -9,6 +11,8 @@ void main(){mat4 m=B[int(b.w+.5)];vec3 p=(m*vec4(a.xyz,1.)).xyz,n=normalize((m*v
   vec3 L=normalize(V+vec3(0.,.9,0.)+.7*vec3(-V.z,0.,V.x)),h=normalize(L+V);float k=max(0.,dot(n,L)),f=pow(1.-nv,2.5),q=pow(max(0.,dot(n,h)),26.);vec3 o=mix(cA,cB,.5+.5*n.x),c;
   if(G==1.)c=vec3(1.9,1.6,.75)*(1.+.6*kick);else if(G==2.)c=vec3(.95,.12,.5)*(.25+.8*k);else if(G==4.)c=vec3(1.1,1.02,.9)*(.2+.8*k);
   else if(G==3.)c=(al>.5?vec3(.8,.04,.45):vec3(.10,.2,1.))*(.25+.8*k)+.5*f*o;
+  else if(ropa>.5&&(G==6.||G==9.&&b.w!=2.)){bool cam=b.w>.5&&b.w<1.5&&abs(a.x)<.045+.05*smoothstep(0.,.45,a.y)&&b.z>.25;c=cam?vec3(.92,.90,.95)*(.14+.8*k*k)+.4*f*o:leopardo(a.xyz+b.w*3.)*(.16+.95*k)*(.75+.5*R)+.35*f*o;}
+  else if(ropa>.5&&G==7.&&b.w!=2.)c=vec3(.10,.17,.34)*(.2+1.*k)*(.8+.4*R)+.45*f*o;else if(ropa>.5&&G==8.)c=a.y<-.468||abs(a.y+.425)<.007&&abs(b.x)>.4?vec3(.95)*(.25+.75*k):vec3(.05)+.35*f*o;
   else if(G==6.)c=vec3(.50,.13,1.)*(.14+.86*k*k)+.7*f*o;else if(G==7.)c=vec3(.95,.93,1.)*(.12+.74*k*k)+.6*f*o;else if(G==8.)c=vec3(1.1)*(.2+.8*k);else if(G==9.)c=mix(cA,vec3(1.2),.3)*(.9+1.4*kick);
   else if(G==10.)c=mix(vec3(1.,.9,.75),cA,.25)*1.1*pow(max(0.,1.-length(a.xz)/1.9),1.4)*(1.+.8*kick);
   else c=vec3(.035,.02,.045)+.10*k*vec3(.8,.6,1.)+2.1*pow(1.-nv,1.7)*mix(o,vec3(1.),.35)+1.1*q*vec3(1.,.95,1.); // piel negra brillante: borde de luz y reflejo
