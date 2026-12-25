@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-i-title="est_t">Mae Stadium — MAE Studio</title>
+<meta name="description" content="Mae’s own stadium: he is the DJ on a giant turntable. Pick your seat, raise your light and start the concert.">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Mae Stadium — MAE Studio">
+<meta property="og:image" content="../../img/w/estadio.jpg">
+<link rel="icon" href="../../favicon.png?v=45">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png?v=45">
+<link rel="stylesheet" href="../../css/site.css?v=45">
+<style>
+/* el estadio: fondo negro, como toda la parte de Mae en vivo */
+:root{--paper:#030207;--ink:#ffffff;--graphite:#b9adbd}
+html,body{height:100%;background:#030207}*{-webkit-tap-highlight-color:transparent}
+body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;cursor:grab}
+#msg{position:fixed;left:0;right:0;top:42%;z-index:4;text-align:center;font:500 17px/1.4 var(--text);padding:0 var(--pad)}
+#msg p{margin:0 auto 14px;max-width:26em}#msg small{display:block;color:var(--graphite);font-size:13px;margin-bottom:12px}
+#otra,#entrar{border:0;background:#fff;color:#000;font:600 18px/1 var(--text);padding:20px 28px;cursor:pointer}#entrar:hover{background:#f2008c;color:#fff}
+.oculto{position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+#titulo{position:fixed;left:var(--pad);right:var(--pad);bottom:max(7vh,28px);max-width:560px;z-index:4}
+#titulo h1{font-size:clamp(54px,11vw,124px);line-height:.95;margin:0 0 16px}
+#titulo p{margin:0 0 20px;font:400 18px/1.45 var(--text);max-width:440px;text-shadow:0 0 14px #030207,0 0 6px #030207}
+#musica,#mando{display:none;position:fixed;gap:0}.juega #musica{display:flex}.juega #mando{display:grid}
+#musica{right:var(--pad);top:82px}
+button.b{border:1.5px solid #fff;background:rgba(3,2,7,.78);color:#fff;font:500 16px/1.15 var(--text);min-height:50px;padding:0 18px;cursor:pointer;touch-action:manipulation}
+button.b[aria-pressed="true"]{background:#fff;color:#000}button.b:active{background:#fff;color:#000}
+#musica .b{white-space:pre;max-width:62vw;overflow:hidden;text-overflow:ellipsis;font-size:15px;min-height:46px}#musica #sig{border-left:0;font-size:22px;padding:0 15px}
+#mando{left:var(--pad);right:var(--pad);bottom:calc(max(20px,env(safe-area-inset-bottom)) + 4px);gap:10px;grid-template-columns:auto auto;justify-content:space-between;align-items:end;pointer-events:none}#mando>*{pointer-events:auto}
+#vistas,#gestos{display:flex}#vistas .b+.b{border-left:0}#gestos{gap:10px}
+#empieza{grid-column:1/3;justify-self:center;border:0;background:#f2008c;color:#fff;font:600 19px/1 var(--text);padding:22px 30px;margin-bottom:14px;cursor:pointer}
+#volver{position:fixed;left:var(--pad);top:82px;font:500 16px/1.2 var(--text);color:#fff;padding:14px 0;text-shadow:0 0 8px #030207}
+#zona{position:fixed;left:0;right:0;top:150px;text-align:center;pointer-events:none;opacity:0;padding:0 var(--pad)}
+#zona.ve{animation:zona 4s ease-out}@keyframes zona{0%{opacity:0;transform:translateY(12px)}12%,72%{opacity:1;transform:none}100%{opacity:0}}
+#z-n{display:block;width:fit-content;margin:0 auto;background:#030207;padding:6px 16px;font:400 clamp(30px,4.6vw,58px)/1 "Anton",sans-serif}
+@media (max-width:820px){#mando{grid-template-columns:1fr;}#empieza{grid-column:1}#gestos{order:1;justify-content:stretch}#gestos .b{flex:1}#vistas{order:2;display:grid;grid-template-columns:repeat(4,auto)}#vistas .b{padding:0 6px;font-size:15px}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1" aria-label="Mae Stadium in 3D, made of points of light. Mae is the DJ on a giant turntable."></canvas>
+<header class="bar">
+  <div class="left"><a href="../../about/" data-i="about">About me</a><a href="../../world/" data-i="w_nav">World</a></div>
+  <a class="logo" href="../../" aria-label="MAE Studio, home">MAE</a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a href="../../index/" data-i="index">Index</a>
+  </div>
+</header>
+<div id="msg" role="status"><p id="m-t">Opening the stadium…</p><small id="m-c"></small><button type="button" id="otra" hidden>Try again</button></div>
+<section id="titulo" hidden><h1 id="t-h">Mae Stadium</h1><p id="t-p"></p><button type="button" id="entrar">Enter the stadium</button></section>
+<a id="volver" href="../">Back to the city</a>
+<div id="zona" aria-live="polite"><span id="z-n"></span></div>
+<div id="musica"><button type="button" class="b" id="mus" aria-pressed="false">Music</button><button type="button" class="b" id="sig" aria-label="Next song">›</button></div>
+<div id="mando">
+  <button type="button" id="empieza">Start the concert</button>
+  <div id="vistas" role="group"><button type="button" class="b" data-v="0"></button><button type="button" class="b" data-v="1"></button><button type="button" class="b" data-v="2"></button><button type="button" class="b" data-v="3"></button></div>
+  <div id="gestos"><button type="button" class="b" id="luz" aria-pressed="false"></button><button type="button" class="b" id="ola"></button></div>
+</div>
+<script src="../../js/i18n.js?v=45"></script>
+<script src="../temas.js?v=45"></script>
+<script src="../artistas.js?v=45"></script>
+<script src="../pulso.js?v=45"></script>
+<script src="../cuerpo.js?v=45"></script>
+<script src="estadio.js?v=45"></script>
+</body>
+</html>
