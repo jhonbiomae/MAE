@@ -8,9 +8,9 @@
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Mae Live — MAE Studio">
 <meta property="og:image" content="../img/w/live.jpg">
-<link rel="icon" href="../favicon.png?v=42">
-<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=42">
-<link rel="stylesheet" href="../css/site.css?v=42">
+<link rel="icon" href="../favicon.png?v=43">
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=43">
+<link rel="stylesheet" href="../css/site.css?v=43">
 <style>
 /* la ciudad musical: fondo negro, como toda la parte de Mae en vivo */
 :root{--paper:#030207;--ink:#ffffff;--graphite:#b9adbd}
@@ -27,6 +27,7 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
 #titulo #t-k{color:var(--graphite);font-size:15px}
 #entrar{margin-top:10px;border:0;background:#fff;color:#000;font:600 18px/1 var(--text);padding:20px 28px;cursor:pointer}
 #entrar:hover{background:#f2008c;color:#fff}
+#t-s{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;background:#fff;color:#000;padding:14px 16px;margin:0 0 14px}#t-s[hidden]{display:none}#t-s small,#t-s b{display:block}#t-s small{font:500 14px/1.2 var(--text)}#t-s b{font:400 28px/1.05 "Anton",sans-serif;margin:4px 0 6px}#t-s span,#t-s a{font:500 15px/1.3 var(--text)}#t-s a{color:#000;margin-left:10px}#t-f{font:400 28px/1.05 "Anton",sans-serif;font-variant-numeric:tabular-nums}
 #mapa{position:fixed;left:var(--pad);top:82px;width:112px;height:112px;border-radius:12px;border:2px solid #fff;opacity:0;pointer-events:none;transition:opacity .6s}
 .juega #mapa{opacity:1}
 #zona{position:fixed;left:0;right:0;top:92px;text-align:center;pointer-events:none;opacity:0;padding:0 var(--pad)}
@@ -73,6 +74,7 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
   <h1 id="t-h">You are Mae</h1>
   <p id="t-p"></p>
   <p id="t-k"></p>
+  <div id="t-s" hidden><div><small id="t-a"></small><b id="t-b"></b><span id="t-c"></span> <a id="t-g" href="show.ics"></a></div><strong id="t-f"></strong></div>
   <button type="button" id="entrar">Enter the city</button>
 </section>
 <canvas id="mapa" width="220" height="220" role="img"></canvas>
@@ -84,9 +86,10 @@ body{overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-sele
   <button type="button" id="baila" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M4 5l5 4h6l4-5M12 9l-1 6 4 3-1 4M11 15l-4 6"/></svg></button>
   <button type="button" id="salta" class="r"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
 </div>
-<script src="../js/i18n.js?v=42"></script>
-<script src="temas.js?v=42"></script>
-<script src="artistas.js?v=42"></script>
-<script src="ciudad.js?v=42"></script>
+<script src="../js/i18n.js?v=43"></script>
+<script src="temas.js?v=43"></script>
+<script src="artistas.js?v=43"></script>
+<script src="shows.js?v=43"></script>
+<script src="ciudad.js?v=43"></script>
 </body>
 </html>

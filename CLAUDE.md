@@ -31,6 +31,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `2027/` | Video musical |
 | `live/` | Mae en vivo: Mae Square, una reinterpretación de Times Square. La persona maneja a Mae; en las pantallas salen los videos de los artistas y cada canción es un edificio. Nada suena si la persona no lo pone. No usar marcas reales en los avisos |
 | `live/artistas.js` | La lista de videos de las pantallas: de quién es cada uno, su enlace y su sitio en el mosaico |
+| `live/shows.js`, `live/show.ics` | Los shows de Mae Square: cartel con cuenta regresiva en la torre y, a la hora, toda la plaza al ritmo de la canción, igual para todos (cada celular calcula el segundo según su reloj). Al cambiar la fecha, cambiarla en los dos archivos. Ensayo: `live/#ensayo` empieza a los 30 segundos. El sonido solo entra si la persona toca |
 | `live/pantallas/` | `videos.mp4`, un solo mosaico de 1152×576 sin sonido con todos los videos, y `avisos.jpg`, una lámina de 2048×2048 con 12 avisos anchos (512×288, 4 por fila) y 12 altos (341×592, 6 por fila, desde y=864) |
 | `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro, la música (una sola canción a la vez) y sus textos en tres idiomas |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
@@ -132,6 +133,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v43 | 2026-12-25 | Primer show en Mae Square, "Your Chaos, Your Music": cartel con cuenta regresiva en la torre, recordatorio para el calendario y show sincronizado por reloj |
 | v42 | 2026-12-25 | Página nueva `work/` (Trabaja conmigo) en tres idiomas, enlazada desde `about/` y los pies de página |
 | v41 | 2026-12-25 | El video 2007 se llama 2027: video corregido, póster, portada, título, textos, canción, pantallas y avisos de Mae Square. La página pasa a `2027/`; `2007/` redirige y `#2007` sigue abriendo la canción |
 | v40 | 2026-12-24 | Mae se ve mejor en Mae Square: cuerpo sólido con luz y sombra, chaqueta violeta, piel negra brillante, ojos más encendidos y una luz que lo sigue por el suelo |
