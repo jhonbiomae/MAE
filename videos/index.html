@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i-title="vd_t">Music videos — MAE Studio</title>
+<meta name="claude:search" content="Wall of music videos and short films by MAE Studio, each one plays full screen. In English, Spanish and French.">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Music videos and short films by MAE Studio.">
+<link rel="icon" href="../favicon.png?v=47">
+<link rel="preload" href="../fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../js/noche.js?v=47"></script>
+<link rel="stylesheet" href="../css/site.css?v=47">
+<style>
+/* muro de videos: cada fila se reparte segun la proporcion de cada uno */
+.muro{display:flex;flex-wrap:wrap;gap:36px 16px;padding-top:12px;padding-bottom:110px}
+.vid{flex:calc(var(--r)*100) 1 calc(var(--r)*230px);min-width:0;max-width:calc(var(--r)*420px);color:var(--ink);text-decoration:none}
+.vid video{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;background:var(--rule)}
+.vn{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:10px;font:500 17px/1.25 var(--text)}.vn b{font-weight:600}.vn span{color:var(--graphite);font-size:15px;font-variant-numeric:tabular-nums}
+.vid small{display:block;color:var(--graphite);font:400 14px/1.35 var(--text);padding-top:4px}
+.vid:hover b,.vid:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+#cine{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}#cine[open]{display:grid;grid-template-rows:1fr auto}
+#cine video{width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+#cine>div{display:flex;align-items:center;gap:10px;padding:14px var(--pad) max(16px,env(safe-area-inset-bottom))}#cine strong{flex:1;font:600 20px/1.2 var(--text)}
+#cine button{border:1.5px solid #fff;background:none;color:#fff;font:500 16px/1.1 var(--text);min-height:48px;padding:0 16px;cursor:pointer}#cine button:hover{background:#fff;color:#000}
+@media (max-width:640px){.muro{gap:30px}.vid{flex:1 1 100%;max-width:none}#cine strong{font-size:17px}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="left"><a href="../about/" data-i="about">About me</a><a href="../world/" data-i="w_nav">World</a></div>
+  <a class="logo" href="../" aria-label="MAE Studio, home">MAE</a>
+  <div class="right">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <a href="../index/" data-i="index">Index</a>
+  </div>
+</header>
+
+<main class="page">
+  <section class="p-hero wrap">
+    <h1 data-i="vd_h">Music videos</h1>
+    <p class="meta" data-i="vd_meta">Short films I make to the beat. Touch one to watch it with sound.</p>
+  </section>
+  <section class="wrap muro">
+    <a class="vid" style="--r:1.761" href="../media/videos/observatorio.mp4"><video src="../media/videos/observatorio_p.mp4" poster="../media/videos/observatorio.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_obs">Observatory</b><span>1:32</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/vuelta.mp4"><video src="../media/videos/vuelta_p.mp4" poster="../media/videos/vuelta.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_vue">Night ride</b><span>0:10</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/conejos.mp4"><video src="../media/videos/conejos_p.mp4" poster="../media/videos/conejos.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_con">Rabbits</b><span>0:30</span></span></a>
+    <a class="vid" style="--r:0.823" href="../media/videos/globos.mp4"><video src="../media/videos/globos_p.mp4" poster="../media/videos/globos.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_glo">Balloons</b><span>0:30</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/dientes.mp4"><video src="../media/videos/dientes_p.mp4" poster="../media/videos/dientes.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_die">Gold teeth</b><span>0:26</span></span></a>
+    <a class="vid" style="--r:1.750" href="../media/videos/tres.mp4"><video src="../media/videos/tres_p.mp4" poster="../media/videos/tres.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_tre">Her, three times</b><span>0:20</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/verde.mp4"><video src="../media/videos/verde_p.mp4" poster="../media/videos/verde.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_ver">Green</b><span>0:15</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/zapatos.mp4"><video src="../media/videos/zapatos_p.mp4" poster="../media/videos/zapatos.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_zap">Golden shoes</b><span>0:42</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/desierto.mp4"><video src="../media/videos/desierto_p.mp4" poster="../media/videos/desierto.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_des">Fire in the desert</b><span>0:15</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/set.mp4"><video src="../media/videos/set_p.mp4" poster="../media/videos/set.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b data-i="vd_set">On set</b><span>0:06</span></span></a>
+    <a class="vid" style="--r:1.778" href="../media/videos/356.mp4"><video src="../media/videos/356_p.mp4" poster="../media/videos/356.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="vn"><b>356</b><span>2:12</span></span><small data-i="vd_356">Personal project, not made for or with Porsche.</small></a>
+  </section>
+</main>
+<dialog id="cine" data-i-aria="vd_h" aria-label="Music videos">
+  <video controls playsinline></video>
+  <div><strong id="c-n"></strong><button type="button" id="c-s" data-i="vd_sig">Next video</button><button type="button" id="c-x" data-i="vd_cer">Close</button></div>
+</dialog>
+
+<!-- siguiente proyecto (js/next.js) -->
+<a class="next" href="../live/" data-from="../img/plan/videos.png">
+  <span class="nx" data-i="nx">Next</span>
+  <img src="../img/plan/live.png" width="1400" height="1120" alt="" loading="lazy">
+  <span class="nn" data-i="live_short">Mae Live</span>
+  <span class="nb">by MAE Studio</span>
+</a>
+
+<footer class="foot wrap">
+  <nav aria-label="Social">
+    <a href="../work/" data-i="wk_nav">Work with me</a>
+    <a href="https://www.instagram.com/jhonbio/" rel="noopener">Instagram</a>
+    <a href="https://www.youtube.com/channel/UCjOJBF6Y0hrJZgI8o6j5e0A" rel="noopener">YouTube</a>
+  </nav>
+  <small data-i="city">MAE Studio, Paris</small>
+</footer>
+
+<script src="../js/i18n.js?v=47"></script>
+<script>
+{ // las muestras corren sin sonido solo mientras se ven; al tocar una, el video entero con sonido
+  const L = [...document.querySelectorAll(".vid")], D = document.getElementById("cine"), v = D.querySelector("video"); let i = 0;
+  const abre = n => { i = (n + L.length) % L.length; v.src = L[i].getAttribute("href"); v.poster = L[i].querySelector("video").poster; document.getElementById("c-n").textContent = L[i].querySelector("b").textContent; if (!D.open) D.showModal(); v.play().catch(() => {}); };
+  if (D.showModal) L.forEach((a, n) => a.addEventListener("click", e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); abre(n); }));
+  document.getElementById("c-s").addEventListener("click", () => abre(i + 1)); document.getElementById("c-x").addEventListener("click", () => D.close()); v.addEventListener("ended", () => abre(i + 1));
+  D.addEventListener("close", () => { v.pause(); v.removeAttribute("src"); v.load(); L[i].focus(); });
+  if (!matchMedia("(prefers-reduced-motion:reduce)").matches) { const o = new IntersectionObserver(E => E.forEach(e => { const m = e.target; if (e.isIntersecting && !D.open) m.play().catch(() => {}); else m.pause(); }), { threshold: .35 }); L.forEach(a => { const m = a.querySelector("video"); m.muted = true; o.observe(m); }); }
+}
+</script>
+<script src="../js/next.js?v=47"></script>
+</body>
+</html>
