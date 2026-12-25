@@ -250,3 +250,18 @@ dialog.film{overflow:visible}
   .lang{gap:0}.lang button{padding:8px 3px;font-size:12px}
 }
 @media (max-width:350px){.bar .logo::before{height:19px}.bar{padding-left:12px;padding-right:12px}}
+
+/* videos musicales, dentro del filtro Musica de la portada */
+.videos[hidden]{display:none}.videos{padding-bottom:120px}.videos h2{font:600 clamp(40px,6.6vw,112px)/.95 var(--text);letter-spacing:-.035em;margin:0 0 18px}.en-musica .field{padding-bottom:clamp(64px,7vw,110px)}
+/* muro de videos: cada fila se reparte segun la proporcion de cada uno */
+.muro{display:flex;flex-wrap:wrap;gap:36px 16px;padding-top:12px}
+.vid{flex:calc(var(--r)*100) 1 calc(var(--r)*230px);min-width:0;max-width:calc(var(--r)*420px);color:var(--ink);text-decoration:none}
+.vid video{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;background:var(--rule)}
+.vn{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:10px;font:500 17px/1.25 var(--text)}.vn b{font-weight:600}.vn span{color:var(--graphite);font-size:15px;font-variant-numeric:tabular-nums}
+.vid small{display:block;color:var(--graphite);font:400 14px/1.35 var(--text);padding-top:4px}
+.vid:hover b,.vid:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+#cine{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}#cine[open]{display:grid;grid-template-rows:1fr auto}
+#cine video{width:100%;height:100%;min-height:0;object-fit:contain;background:#000}
+#cine>div{display:flex;align-items:center;gap:10px;padding:14px var(--pad) max(16px,env(safe-area-inset-bottom))}#cine strong{flex:1;font:600 20px/1.2 var(--text)}
+#cine button{border:1.5px solid #fff;background:none;color:#fff;font:500 16px/1.1 var(--text);min-height:48px;padding:0 16px;cursor:pointer}#cine button:hover{background:#fff;color:#000}
+@media (max-width:640px){.muro{gap:30px}.vid{flex:1 1 100%;max-width:none}#cine strong{font-size:17px}}

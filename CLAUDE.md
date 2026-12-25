@@ -29,7 +29,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2027/` | Video musical |
-| `videos/` | Muro de videos musicales. Cada uno tiene en `media/videos/` tres archivos: `nombre.mp4` (1280 px, con sonido), `nombre_p.mp4` (muestra de 5 segundos sin sonido) y `nombre.jpg`. En la página, `--r` es la proporción (ancho entre alto). Nombres en `js/i18n.js` con prefijo `vd_`. Solo música propia o con permiso |
+| `js/videos.js`, `media/videos/` | Los videos musicales. Se ven **solo** en la sección Música de la portada (`#music`), debajo de los proyectos; no salen en Todo. Cada uno es un `<a class="vid">` en `index.html` y tiene tres archivos: `nombre.mp4` (1280 px, con sonido), `nombre_p.mp4` (muestra de 5 segundos sin sonido) y `nombre.jpg`. `--r` es la proporción (ancho entre alto). Nombres en `js/i18n.js` con prefijo `vd_`. Solo música propia o con permiso. `videos/` solo redirige |
 | `live/` | Mae en vivo: Mae Square, una reinterpretación de Times Square. La persona maneja a Mae; en las pantallas salen los videos de los artistas y cada canción es un edificio. Nada suena si la persona no lo pone. No usar marcas reales en los avisos |
 | `live/artistas.js` | La lista de videos de las pantallas: de quién es cada uno, su enlace y su sitio en el mosaico |
 | `live/shows.js`, `live/show.ics` | Los shows de Mae Square: cartel con cuenta regresiva en la torre y, a la hora, toda la plaza al ritmo de la canción, igual para todos (cada celular calcula el segundo según su reloj). Al cambiar la fecha, cambiarla en los dos archivos. Ensayo: `live/#ensayo` empieza a los 30 segundos. El sonido solo entra si la persona toca |
@@ -46,7 +46,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
-| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2027, Videos musicales, Mae Live |
+| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2027, Mae Live |
 | `js/noche.js` | Modo noche: toda la web en negro, menos `live/`. Va en el `<head>` de todas las páginas, antes del css. Los ojos de Mae en la esquina devuelven la luz |
 | `js/sala.js` | La sala secreta: tres toques en los ojos de Mae, en `about/`. Enciende el modo noche |
 | `img/logo-mae.svg` | Logotipo de la cabecera |
@@ -138,6 +138,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v48 | 2026-12-25 | Los videos musicales pasan a la sección Música de la portada; la página aparte solo redirige |
 | v47 | 2026-12-25 | Página nueva `videos/` con once videos musicales. Estadio Mae: un montaje propio en las pantallas para cada canción, sin arquitectura, y lista para elegir canción |
 | v46 | 2026-12-25 | Estadio Mae: Mae de DJ casi real en las pantallas gigantes, y el Mae de la tornamesa con el mismo outfit |
 | v45 | 2026-12-25 | Estadio Mae: Mae de DJ sobre una tornamesa gigante, con público, pantallas en directo, cuatro puestos, luz propia y ola. Puerta en la ciudad |
