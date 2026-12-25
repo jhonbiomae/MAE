@@ -34,6 +34,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `live/shows.js`, `live/show.ics` | Los shows de Mae Square: cartel con cuenta regresiva en la torre y, a la hora, toda la plaza al ritmo de la canción, igual para todos (cada celular calcula el segundo según su reloj). Al cambiar la fecha, cambiarla en los dos archivos. Ensayo: `live/#ensayo` empieza a los 30 segundos. El sonido solo entra si la persona toca |
 | `live/pantallas/` | `videos.mp4`, un solo mosaico de 1152×576 sin sonido con todos los videos, y `avisos.jpg`, una lámina de 2048×2048 con 12 avisos anchos (512×288, 4 por fila) y 12 altos (341×592, 6 por fila, desde y=864) |
 | `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro, la música (una sola canción a la vez) y sus textos en tres idiomas |
+| `live/pulso.js`, `live/pulso/` | El pulso ya medido de cada canción. La música suena directa desde el mp3, **nunca** a través de Web Audio (puede cortar o aplastar el golpe en celulares); las luces siguen estos archivos. Al agregar una canción: `python3 herramientas/pulso.py` |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
 | `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está encima de la torre. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
@@ -133,6 +134,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v44 | 2026-12-25 | La música suena directa, sin compresor ni correcciones de tiempo repetidas; las luces siguen un pulso ya medido |
 | v43 | 2026-12-25 | Primer show en Mae Square, "Your Chaos, Your Music": cartel con cuenta regresiva en la torre, recordatorio para el calendario y show sincronizado por reloj |
 | v42 | 2026-12-25 | Página nueva `work/` (Trabaja conmigo) en tres idiomas, enlazada desde `about/` y los pies de página |
 | v41 | 2026-12-25 | El video 2007 se llama 2027: video corregido, póster, portada, título, textos, canción, pantallas y avisos de Mae Square. La página pasa a `2027/`; `2007/` redirige y `#2007` sigue abriendo la canción |
