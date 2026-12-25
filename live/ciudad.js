@@ -36,7 +36,7 @@ const edificio = i => {
   const [cx, cz] = SI[i], A = TEMAS[i][4], B = TEMAS[i][5], H = AL[i], k = 10 + i;
   for (const a of [-1, 1]) for (const b of [-1, 1]) { caja(cx + a * (ME - .7), cz + b * (ME - .7), .55, .55, 0, LOB); for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) lin([cx + a * (ME - .7) + u * .56, 0, cz + b * (ME - .7) + v * .56], [cx + a * (ME - .7) + u * .56, LOB, cz + b * (ME - .7) + v * .56], .22, .09, 0, 0, 0, B, .9); }
   perim(ME, 420, (x, z, f) => { pt(cx + x, LOB, cz + z, .13, 40 + i, f, 0, A); if (Math.random) pt(cx + x, .04, cz + z, .07, 40 + i, f, 0, B, .6); });
-  if (i === 0) { // 2007: un ecualizador de tres cuerpos
+  if (i === 0) { // 2027: un ecualizador de tres cuerpos
     for (const [h, y0, y1] of [[8, LOB, 18], [6.4, 18, 28], [4.8, 28, H]]) { caja(cx, cz, h - .08, h - .08, y0, y1 - .1, 0); for (let y = y0 + .4; y < y1; y += .72) perim(h, Math.round(h * 8 / .56), (x, z, f) => pt(cx + x, y, cz + z, .24, k, (f * 4) % 1, (y - LOB) / (H - LOB), mez(B, A, (y - LOB) / (H - LOB)))); perim(h, Math.round(h * 24), (x, z) => pt(cx + x, y1, cz + z, .11, 0, 0, 0, A, .7)); }
   } else if (i === 1) { // la noche misteriosa: una galaxia girando en la fachada
     for (const [h, y0, y1] of [[8, LOB, 22], [6.2, 22, H]]) { caja(cx, cz, h - .08, h - .08, y0, y1 - .1, 0); for (let y = y0 + .35; y < y1; y += .6) perim(h, Math.round(h * 8 / .55), (x, z, f) => pt(cx + x, y, cz + z, .22, k, (f * 4) % 1, (y - LOB) / (H - LOB), mez(A, B, .5 + .5 * Math.sin(y * .5 + f * 12.6)))); perim(h, Math.round(h * 24), (x, z) => pt(cx + x, y1, cz + z, .11, 0, 0, 0, B, .7)); }
@@ -233,7 +233,7 @@ const mapa = () => { const c = $("mapa"), g = c.getContext("2d"), S = c.width, k
 
 const start = async () => {
   ponT(); document.addEventListener("mae:lang", ponT);
-  const h0 = location.hash.slice(1); if (h0 && TEMAS.some(x => x[1] === h0)) { location.replace("mae/#" + h0); return; } // los enlaces viejos a una cancion
+  const h0 = location.hash.slice(1).replace(/^2007$/, "2027"); if (h0 && TEMAS.some(x => x[1] === h0)) { location.replace("mae/#" + h0); return; } // los enlaces viejos a una cancion
   const [J] = await Promise.all([bajar("points.json"), document.fonts ? document.fonts.load("46px Anton").catch(() => 0) : 0]);
   const G = Object.fromEntries(J.map(x => [x.k, Uint8Array.from(atob(x.d), c => c.charCodeAt(0))])), n = G.grp.length, po = new Int16Array(G.pos.buffer), no = new Int8Array(G.nor.buffer), leer = i => [po[i * 3] / 32767, po[i * 3 + 1] / 32767, po[i * 3 + 2] / 32767, no[i * 3] / 127, no[i * 3 + 1] / 127, no[i * 3 + 2] / 127, G.grp[i]];
   const chico = [], gran = []; for (let i = 0; i < n; i++) { const p = leer(i); if (p[6] < 12 && p[1] > -.4 && (i % 7 === 0 || p[6] < 6 && p[6] > 1 && i % 3 === 0)) chico.push(p); if (i % (tactil ? 3 : 2) === 0 || p[6] === 2) gran.push(p[0] * 15, p[1] * 15, p[2] * 15, p[6], p[3], p[4], p[5], 0); }

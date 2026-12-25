@@ -28,7 +28,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `vals/termas.js` | Las termas de Vals en 3D hechas de puntos: se giran, se cortan, se caminan, se nada, se mueve el sol y se toca la piedra. Muros y piscinas medidos sobre la planta (58 m de largo), alturas sobre los cortes; el terreno es a ojo |
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
-| `2007/` | Video musical |
+| `2027/` | Video musical |
 | `live/` | Mae en vivo: Mae Square, una reinterpretación de Times Square. La persona maneja a Mae; en las pantallas salen los videos de los artistas y cada canción es un edificio. Nada suena si la persona no lo pone. No usar marcas reales en los avisos |
 | `live/artistas.js` | La lista de videos de las pantallas: de quién es cada uno, su enlace y su sitio en el mosaico |
 | `live/pantallas/` | `videos.mp4`, un solo mosaico de 1152×576 sin sonido con todos los videos, y `avisos.jpg`, una lámina de 2048×2048 con 12 avisos anchos (512×288, 4 por fila) y 12 altos (341×592, 6 por fila, desde y=864) |
@@ -39,7 +39,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
-| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2007, Mae Live |
+| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2027, Mae Live |
 | `js/noche.js` | Modo noche: toda la web en negro, menos `live/`. Va en el `<head>` de todas las páginas, antes del css. Los ojos de Mae en la esquina devuelven la luz |
 | `js/sala.js` | La sala secreta: tres toques en los ojos de Mae, en `about/`. Enciende el modo noche |
 | `img/logo-mae.svg` | Logotipo de la cabecera |
@@ -51,13 +51,13 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2007, igual que los puntos para tocar en `louvre/` y `vals/`, el agua de `vals/` es azul, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2027, igual que los puntos para tocar en `louvre/` y `vals/`, el agua de `vals/` es azul, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
 - Colores siempre con las variables de `css/site.css` (`--paper`, `--ink`…): así el modo noche funciona solo. Los dibujos y lienzos en negro sobre blanco se invierten con `filter`.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
 - Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
-- El título de `2007/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
+- El título de `2027/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
 - `live/` es la excepción: fondo negro.
 - Los edificios no son de MAE. Cada página de arquitectura lleva el crédito "Architecture: X. Film: MAE Studio."
 
@@ -73,7 +73,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 1. Copiar la carpeta de un proyecto parecido:
    - `louvre/`: video vertical alojado en la página.
-   - `2007/`: video horizontal alojado en la página.
+   - `2027/`: video horizontal alojado en la página. Antes se llamaba 2007: `2007/` es solo una redirección y `#2007` abre la canción 2027. No borrarlos. El 2007 de Bruder Klaus es el año real de la capilla: no cambiarlo.
    - `vals/`: video de YouTube.
    - `bruderklaus/`: con dibujos y productos.
 2. Cambiar título, descripción, datos, crédito, video e historia.
@@ -102,7 +102,7 @@ En `world/index.html`, con el mismo `data-k` en los dos:
 
 1. Los videos van juntos en `live/pantallas/videos.mp4` (el celular abre uno solo). Rehacer el mosaico con ffmpeg a partir de `media/`: los horizontales en pedazos de 512×288 y los verticales en 320×576, 20 fps, unos 40 segundos, sin audio, menos de 6 MB. Recortar los subtítulos.
 2. En `live/artistas.js`, añadir su línea con nombre, título, enlace y su pedazo `[x, y, ancho, alto]`; si el mosaico crece, cambiar `MOSAICO`.
-3. 2007 se queda de primero: es el principal. Solo se ponen artistas con permiso escrito.
+3. 2027 se queda de primero: es el principal. Solo se ponen artistas con permiso escrito.
 
 ## Agregar una canción en live/
 
@@ -131,8 +131,9 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v41 | 2026-12-25 | El video 2007 se llama 2027: video corregido, póster, portada, título, textos, canción, pantallas y avisos de Mae Square. La página pasa a `2027/`; `2007/` redirige y `#2007` sigue abriendo la canción |
 | v40 | 2026-12-24 | Mae se ve mejor en Mae Square: cuerpo sólido con luz y sombra, chaqueta violeta, piel negra brillante, ojos más encendidos y una luz que lo sigue por el suelo |
-| v39 | 2026-12-24 | Mae en vivo es Mae Square, una reinterpretación de Times Square: pantallas gigantes con los videos de los artistas (por ahora 2007 y las películas de los edificios), avisos, escalera roja y taxis |
+| v39 | 2026-12-24 | Mae en vivo es Mae Square, una reinterpretación de Times Square: pantallas gigantes con los videos de los artistas (por ahora 2027 y las películas de los edificios), avisos, escalera roja y taxis |
 | v38 | 2026-12-24 | Ciudad musical: si falla la descarga o el dibujo, lo intenta de nuevo sola, dice la causa y gasta menos memoria en el celular |
 | v37 | 2026-12-24 | Ciudad musical: silencio hasta que la persona pone una canción y siempre una sola; más grande, con calles en circuito y la cabeza en una glorieta central |
 | v36 | 2026-12-24 | Mae en vivo es una ciudad musical: se maneja a Mae, cada canción es un edificio que se toca, hay un carro con radio y la cabeza queda en la plaza (`live/mae/`) |
@@ -153,10 +154,10 @@ Solo música propia o con permiso.
 | v21 | 2026-12-24 | CaixaForum: planta baja real en la portada, redibujada de los planos de Herzog & de Meuron (Revista Arquitectura COAM n.º 352, 2008). Si WebGL se apaga, se ven los dibujos fijos |
 | v20 | 2026-12-24 | Iconos de pestaña y de celular con la M de MAE; logotipo nuevo en la gorra de la foto de About |
 | v19 | 2026-12-24 | Logotipo nuevo en la cabecera, con las letras propias de MAE |
-| v18 | 2026-12-24 | 2007: el título usa las letras propias de MAE y se arma pieza por pieza |
+| v18 | 2026-12-24 | 2027: el título usa las letras propias de MAE y se arma pieza por pieza |
 | v17 | 2026-12-24 | Portada: planos vivos, hechos de puntos. Nuevo `CLAUDE.md` |
 | v16 | 2026-12-24 | Mae Live: la instrucción ya no tapa los botones en ventanas medianas |
-| v15 | 2026-12-24 | Páginas nuevas: 2007 y Mae Live, con cuatro canciones |
+| v15 | 2026-12-24 | Páginas nuevas: 2027 y Mae Live, con cuatro canciones |
 | v14 | 2026-12-23 | Portada: dibujos más pequeños, cuatro por fila; nombre grande abajo |
 | v13 | 2026-12-23 | Cour Marly: crédito a Michel Macary e historia corregida |
 | v1 a v12 | 2026-12-22 | Primera versión: portada, About, Index y cuatro proyectos de arquitectura |
