@@ -36,6 +36,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
 | `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está encima de la torre. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
+| `work/` | Trabaja conmigo: lo que se puede encargar y cómo escribir. Enlazada desde los pies de página y desde `about/` |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
@@ -131,6 +132,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v42 | 2026-12-25 | Página nueva `work/` (Trabaja conmigo) en tres idiomas, enlazada desde `about/` y los pies de página |
 | v41 | 2026-12-25 | El video 2007 se llama 2027: video corregido, póster, portada, título, textos, canción, pantallas y avisos de Mae Square. La página pasa a `2027/`; `2007/` redirige y `#2007` sigue abriendo la canción |
 | v40 | 2026-12-24 | Mae se ve mejor en Mae Square: cuerpo sólido con luz y sombra, chaqueta violeta, piel negra brillante, ojos más encendidos y una luz que lo sigue por el suelo |
 | v39 | 2026-12-24 | Mae en vivo es Mae Square, una reinterpretación de Times Square: pantallas gigantes con los videos de los artistas (por ahora 2027 y las películas de los edificios), avisos, escalera roja y taxis |
