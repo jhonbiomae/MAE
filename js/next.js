@@ -3,7 +3,10 @@
 {
 const a = document.querySelector(".next"), img = a.querySelector("img"), cv = document.createElement("canvas"), COLS = 150; cv.setAttribute("aria-hidden", "true");
 const gl = !matchMedia("(prefers-reduced-motion:reduce)").matches && cv.getContext("webgl", { alpha: true, antialias: false });
-const puntos = async src => { // planta -> puntos: el tamano de cada punto es la oscuridad de su celda
+const HECHOS = new URL("../img/plan/puntos.json?v=" + (/v=(\d+)/.exec(document.currentScript.src) || [0, 0])[1], document.currentScript.src); let hechos = null;
+const puntos = async src => { // planta -> puntos: ya vienen hechos en puntos.json (herramientas/puntos.py); si falta uno, se lee la imagen
+  hechos = hechos || fetch(HECHOS).then(r => r.json()).catch(() => ({})); const b = (await hechos)[src.split("/").pop().split(".")[0]];
+  if (b) { const d = atob(b), L = []; for (let i = 0; i < d.length; i += 3) { const q = d.charCodeAt(i), r = d.charCodeAt(i + 1); L.push([(q * 4 + r % 2 * 2 + 2) / 600, (r * 4 + 2) / 480, d.charCodeAt(i + 2) / 255]); } for (let n = L.length - 1; n > 0; n--) { const m = Math.floor(Math.random() * (n + 1)); [L[n], L[m]] = [L[m], L[n]]; } return L; }
   const i = new Image(); i.src = src; await i.decode(); const w = COLS * 4, h = w * .8, c = document.createElement("canvas"); c.width = w; c.height = h;
   const x = c.getContext("2d", { willReadFrequently: true }); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, L = [];
   for (let r = 0; r < h / 4; r++) for (let q = 0; q < COLS - 1; q++) { const x0 = q * 4 + (r % 2) * 2; let s = 0; for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) s += 255 - d[((r * 4 + j) * w + x0 + k) * 4]; s /= 4080; if (s > .07) L.push([(x0 + 2) / w, (r * 4 + 2) / h, s > .9 ? 1 : Math.pow(s, .8)]); }

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-i-title="title_home">MAE Studio — I’m Mae</title>
-<meta name="claude:search" content="Website for MAE Studio, an AI creative studio. The home page scatters black-on-white floor plans of its architecture projects across a white page; hovering a plan shows a still from the film and the project name in very large type, and clicking opens the project with its film. In English, Spanish and French.">
+<meta name="claude:search" content="Website for MAE Studio, an AI creative studio. The home page scatters black-on-white floor plans of its architecture projects across a white page; moving the cursor or a finger over a plan makes its dots burst and reassemble, with each project name below its plan, and clicking opens the project with its film. In English, Spanish and French.">
 <meta name="color-scheme" content="light">
 <meta name="description" content="I’m Mae. I go around the world for architecture, music and art, and tell the stories in short films. By MAE Studio, an AI creative studio in Paris.">
 <meta property="og:title" content="MAE Studio">
-<meta property="og:image" content="img/mae.jpg?v=48">
-<link rel="icon" href="favicon.png?v=48">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=48">
+<meta property="og:image" content="img/mae.jpg?v=49">
+<link rel="icon" href="favicon.png?v=49">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=49">
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-<script src="js/noche.js?v=48"></script>
-<link rel="stylesheet" href="css/site.css?v=48">
+<script src="js/noche.js?v=49"></script>
+<link rel="stylesheet" href="css/site.css?v=49">
 </head>
 <body>
 <header class="bar">
@@ -39,32 +39,26 @@
 <main class="field" aria-label="Projects">
   <a class="tile" data-cat="architecture" href="bruderklaus/" data-by="Peter Zumthor" data-k="bk_short">
     <img class="plan" src="img/plan/bruderklaus.png" width="1400" height="1120" data-i-alt="bk_short" alt="Bruder Klaus">
-    <img class="frame" src="img/w/bk_60.jpg" alt="" loading="lazy">
     <span class="cap" data-i="bk_short">Bruder Klaus</span><span class="cap by">by Peter Zumthor</span>
   </a>
   <a class="tile" data-cat="architecture" href="vals/" data-by="Peter Zumthor" data-k="vals_short">
     <img class="plan" src="img/plan/vals.png" width="1400" height="1120" data-i-alt="vals_short" alt="Therme Vals">
-    <img class="frame" src="img/w/va_153.jpg" alt="" loading="lazy">
     <span class="cap" data-i="vals_short">Therme Vals</span><span class="cap by">by Peter Zumthor</span>
   </a>
   <a class="tile" data-cat="architecture" href="caixaforum/" data-by="Herzog &amp; de Meuron" data-k="cx_short">
-    <img class="plan" src="img/plan/caixaforum.png?v=48" width="1400" height="1120" data-i-alt="cx_short" alt="CaixaForum">
-    <img class="frame" src="img/w/cx_1.jpg" alt="" loading="lazy">
+    <img class="plan" src="img/plan/caixaforum.png?v=49" width="1400" height="1120" data-i-alt="cx_short" alt="CaixaForum">
     <span class="cap" data-i="cx_short">CaixaForum</span><span class="cap by">by Herzog &amp; de Meuron</span>
   </a>
   <a class="tile" data-cat="architecture art" href="louvre/" data-by="I. M. Pei, Michel Macary" data-k="lv_short">
-    <img class="plan" src="img/plan/louvre.png?v=48" width="1400" height="1120" data-i-alt="lv_short" alt="Cour Marly">
-    <img class="frame" src="img/w/lv_0.jpg" alt="" loading="lazy">
+    <img class="plan" src="img/plan/louvre.png?v=49" width="1400" height="1120" data-i-alt="lv_short" alt="Cour Marly">
     <span class="cap" data-i="lv_short">Cour Marly</span><span class="cap by">by I. M. Pei, Michel Macary</span>
   </a>
   <a class="tile" data-cat="music art" href="2027/" data-by="MAE Studio" data-k="m07_s">
     <img class="plan" src="img/plan/2027.png" width="1400" height="1120" alt="2027">
-    <img class="frame" src="img/w/2027.jpg" alt="" loading="lazy">
     <span class="cap">2027</span><span class="cap by">by MAE Studio</span>
   </a>
   <a class="tile" data-cat="music art" href="live/" data-by="MAE Studio" data-k="live_short">
     <img class="plan" src="img/plan/live.png" width="1400" height="1120" data-i-alt="live_short" alt="Mae Live">
-    <img class="frame" src="img/w/live.jpg" alt="" loading="lazy">
     <span class="cap" data-i="live_short">Mae Live</span><span class="cap by">by MAE Studio</span>
   </a>
   <p class="empty" hidden data-i="c_empty">Coming soon.</p>
@@ -91,23 +85,8 @@
   <video controls playsinline preload="none"></video>
   <div><strong id="c-n"></strong><button type="button" id="c-s" data-i="vd_sig">Next video</button><button type="button" id="c-x" data-i="vd_cer">Close</button></div>
 </dialog>
-<div class="hover-title" aria-hidden="true"><div><span class="ht"></span><span class="hb"></span></div></div>
 
-<script src="js/i18n.js?v=48"></script>
-<script>
-{
-  const box = document.querySelector(".hover-title"), span = box.querySelector(".ht"), sub = box.querySelector(".hb");
-  let cur = null, curBy = "";
-  const show = (k, by) => { cur = k; curBy = by || ""; span.textContent = k ? (window.MAE.T[window.MAE.lang][k] || "") : ""; sub.textContent = k && curBy ? "by " + curBy : ""; box.classList.toggle("on", !!k); };
-  document.querySelectorAll(".tile").forEach(t => {
-    t.addEventListener("mouseenter", () => show(t.dataset.k, t.dataset.by));
-    t.addEventListener("mouseleave", () => show(null));
-    t.addEventListener("focus", () => show(t.dataset.k, t.dataset.by));
-    t.addEventListener("blur", () => show(null));
-  });
-  document.addEventListener("mae:lang", () => show(cur, curBy));
-}
-</script>
+<script src="js/i18n.js?v=49"></script>
 <script>
 {
   const btns = [...document.querySelectorAll(".cats button")], tiles = [...document.querySelectorAll(".tile")];
@@ -123,7 +102,7 @@
   set(location.hash.slice(1) || "all");
 }
 </script>
-<script src="js/videos.js?v=48"></script>
-<script src="js/plans.js?v=48"></script>
+<script src="js/videos.js?v=49"></script>
+<script src="js/plans.js?v=49"></script>
 </body>
 </html>

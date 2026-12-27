@@ -37,7 +37,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `live/ciudad.js` | El motor de la ciudad: plano, edificios, Mae, el carro, la música (una sola canción a la vez) y sus textos en tres idiomas |
 | `live/pulso.js`, `live/pulso/` | El pulso ya medido de cada canción. La música suena directa desde el mp3, **nunca** a través de Web Audio (puede cortar o aplastar el golpe en celulares); las luces siguen estos archivos. Al agregar una canción: `python3 herramientas/pulso.py` |
 | `live/estadio/` | Estadio Mae: el escenario propio. La persona elige puesto (pista, grada, arriba, escenario), sube su luz, hace la ola y empieza el concierto. El escenario es una tornamesa gigante: Mae hace de DJ en el centro del disco, que gira a 33 vueltas por minuto, enciende sus surcos con la canción y cuya aguja avanza según el segundo. Suenan las canciones de `temas.js` una tras otra. Se entra por el arco al sur de la ciudad o desde su portada. El público es dibujado, no son personas conectadas: no decir lo contrario. Una canción nueva necesita su ritmo en `RITMO` (golpes por minuto y segundo del primer golpe). En la tarima cabe después el video de un artista grabado en fondo verde |
-| `live/estadio/pantallas/` | Un montaje sin sonido por canción (mismo nombre que el mp3), 1872×648, 48 segundos a 120 golpes por minuto con cortes cada 4: a la izquierda la pantalla central (1152×648) y a la derecha las dos de los lados (360×648 cada una). La web cambia la velocidad según la canción y cuadra los cortes con el golpe. Solo videos de música, nada de arquitectura ni marcas reales. Una canción nueva necesita el suyo |
+| `live/estadio/pantallas/` | Los visuales del concierto: tres archivos por canción, con el nombre del mp3. `nombre.mp4` (1872×648, sin sonido, 48 segundos a 120 golpes por minuto, cortes cada 4; a la izquierda la pantalla central de 1152×648 y a la derecha las dos de los lados, de 360×648), `nombre-m.mp4` (el mismo a 1248×432, para el celular) y `nombre.jpg` (12 fotos del montaje, 2×6 de 780×270, por si el video tarda o no corre). La web cuadra los cortes con el golpe cambiando un poco la velocidad, **nunca** saltando en el video: con poca señal lo congela. Solo videos de música y Mae de DJ, nada de arquitectura ni marcas reales |
 | `live/cuerpo.js` | El cuerpo de Mae en 3D, compartido por la ciudad y el estadio. `ropa` 0 es la chaqueta violeta (ciudad) y 1 el outfit de leopardo (estadio) |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
 | `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está encima de la torre. Los enlaces viejos `live/#cancion` llegan aquí |
@@ -45,7 +45,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `work/` | Trabaja conmigo: lo que se puede encargar y cómo escribir. Enlazada desde los pies de página y desde `about/` |
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
-| `js/plans.js` | Planos vivos: convierte los dibujos de la portada en puntos que reaccionan al cursor o al dedo |
+| `js/plans.js`, `img/plan/puntos.json` | Planos vivos: los dibujos de la portada son puntos que estallan al pasar el cursor o el dedo, igual en computador y celular. Los puntos ya vienen hechos en el JSON; al agregar o cambiar un dibujo: `python3 herramientas/puntos.py` |
 | `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2027, Mae Live |
 | `js/noche.js` | Modo noche: toda la web en negro, menos `live/`. Va en el `<head>` de todas las páginas, antes del css. Los ojos de Mae en la esquina devuelven la luz |
 | `js/sala.js` | La sala secreta: tres toques en los ojos de Mae, en `about/`. Enciende el modo noche |
@@ -62,7 +62,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 - Colores siempre con las variables de `css/site.css` (`--paper`, `--ink`…): así el modo noche funciona solo. Los dibujos y lienzos en negro sobre blanco se invierten con `filter`.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
-- Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor aparece el fotograma, el nombre grande abajo y "by [autor]"; los demás dibujos se aclaran.
+- Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor el dibujo estalla en puntos, como con el dedo, y debajo de cada uno va siempre su nombre y "by [autor]", igual en computador y celular. No aparece ninguna foto.
 - Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
 - El título de `2027/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
 - `live/` es la excepción: fondo negro.
@@ -84,14 +84,14 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
    - `vals/`: video de YouTube.
    - `bruderklaus/`: con dibujos y productos.
 2. Cambiar título, descripción, datos, crédito, video e historia.
-3. Poner el dibujo en `img/plan/` (negro sobre blanco; `js/plans.js` lo convierte solo en puntos), el fotograma en `img/w/` y el video con su portada en `media/`. GitHub no acepta archivos de más de 100 MB; conviene quedarse por debajo de 30 MB.
+3. Poner el dibujo en `img/plan/` (negro sobre blanco; después `python3 herramientas/puntos.py`), el fotograma en `img/w/` (para compartir y para `world/`) y el video con su portada en `media/`. GitHub no acepta archivos de más de 100 MB; conviene quedarse por debajo de 30 MB.
 4. Añadir los textos en los tres idiomas en `js/i18n.js`.
 5. En `index.html`, copiar un `<a class="tile">` y cambiar:
    - `href`: la carpeta.
    - `data-cat`: `architecture`, `music`, `art` o varias separadas por un espacio.
    - `data-by`: el autor.
    - `data-k`: la clave del nombre corto.
-   - Las dos imágenes y los textos de `cap`.
+   - La imagen y los textos de `cap`.
 6. Añadir la línea en `index/index.html`.
 7. Enlazarlo en la cadena de "siguiente": el `<a class="next">` del proyecto anterior y el del nuevo.
 8. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
@@ -138,6 +138,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v49 | 2026-12-27 | Estadio Mae: los visuales se ven siempre, también con poca señal, y las pantallas muestran solo los videos de música y Mae de DJ. Portada: en iPhone ya no faltan dibujos, y en computador el cursor hace estallar los puntos igual que el dedo, sin foto |
 | v48 | 2026-12-25 | Los videos musicales pasan a la sección Música de la portada; la página aparte solo redirige |
 | v47 | 2026-12-25 | Página nueva `videos/` con once videos musicales. Estadio Mae: un montaje propio en las pantallas para cada canción, sin arquitectura, y lista para elegir canción |
 | v46 | 2026-12-25 | Estadio Mae: Mae de DJ casi real en las pantallas gigantes, y el Mae de la tornamesa con el mismo outfit |
