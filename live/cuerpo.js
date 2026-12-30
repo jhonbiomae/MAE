@@ -34,6 +34,9 @@ const cuerpo = (cab) => {
   for (let i = 0; i < 1500; i++) { const l = 1.9 * Math.sqrt((i + .5) / 1500), a = i * 2.39996; Q.push(l * Math.cos(a), .02, l * Math.sin(a), 20, 0, 1, 0, 11); } // la luz que lo sigue por el suelo
   return new Float32Array(Q);
 };
+const audifonos = () => { const V = [], k = .42, y0 = .34, pun = (x, y, z, g, n) => { const l = Math.hypot(...n) || 1; V.push(x * k, (y + y0) * k, z * k, g, ...n.map(v => v / l), 2); }; // banda sobre la gorra y dos copas, en las medidas de la cabeza
+  for (let i = 0; i < 900; i++) { const a = Math.PI * i / 899, c = Math.cos(a), s = Math.sin(a); for (const w of [-.05, -.02, .01, .04]) pun(.4 * c, -.05 + .55 * s, -.1 + w, 0, [c, s, w * 6]); }
+  for (const s of [-1, 1]) { for (let i = 0; i < 1500; i++) { const r = .17 * Math.sqrt((i + .5) / 1500), a = i * 2.39996; pun(s * .47, -.08 + r * Math.cos(a), -.06 + r * Math.sin(a), r > .10 && r < .135 ? 18 : 0, [s, 0, 0]); } for (let i = 0; i < 1600; i++) { const a = i * 2.39996, w = i / 1600; pun(s * (.32 + .15 * w), -.08 + .172 * Math.cos(a), -.06 + .172 * Math.sin(a), 0, [0, Math.cos(a), Math.sin(a)]); } } return V; };
 const I4 = () => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], mu4 = (a, b) => { const o = new Array(16).fill(0); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; };
 const tr4 = (x, y, z) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1], rx = a => { const c = Math.cos(a), s = Math.sin(a); return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1]; }, ry = a => { const c = Math.cos(a), s = Math.sin(a); return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1]; }, rz = a => { const c = Math.cos(a), s = Math.sin(a); return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]; }, cad = (...m) => m.reduce(mu4);
-return { FS, VM, cuerpo, I4, mu4, tr4, rx, ry, rz, cad }; })();
+return { FS, VM, cuerpo, audifonos, I4, mu4, tr4, rx, ry, rz, cad }; })();

@@ -41,7 +41,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `live/estadio/pantallas/` | Los visuales del concierto: tres archivos por canción, con el nombre del mp3. `nombre.mp4` (1872×648, sin sonido, 48 segundos a 120 golpes por minuto, cortes cada 4; a la izquierda la pantalla central de 1152×648 y a la derecha las dos de los lados, de 360×648), `nombre-m.mp4` (el mismo a 1248×432, para el celular) y `nombre.jpg` (12 fotos del montaje, 2×6 de 780×270, por si el video tarda o no corre). La web cuadra los cortes con el golpe cambiando un poco la velocidad, **nunca** saltando en el video: con poca señal lo congela. Solo videos de música y Mae de DJ, nada de arquitectura ni marcas reales |
 | `live/salon/` | El salón blanco: un espacio sin paredes donde los edificios filmados están a tamaño real (1:1), hechos de puntos negros que se arman cuando Mae se acerca. De lejos flota su nombre: al tocarlo, Mae va hasta allá. A todos se puede entrar. Se llega por la puerta blanca de la ciudad (`SAL` en `ciudad.js`) y se sale por la negra. Sin música: solo suena un video si la persona lo pone. Los edificios están en `OBRAS` y los lugares libres en `VACIOS` (`salon.js`). Siempre con el nombre del arquitecto |
 | `live/salon/*.bin`, `maquetas.json` | Los edificios ya hechos (puntos, blanco que tapa lo de atrás y plano por donde se camina), sacados del 3D de cada página. Al agregar un proyecto con 3D: `herramientas/maquetas.py` (instrucciones arriba del archivo) y una línea en `OBRAS` |
-| `live/cuerpo.js` | El cuerpo de Mae en 3D, compartido por la ciudad y el estadio. `ropa` 0 es la chaqueta violeta (ciudad) y 1 el outfit de leopardo (estadio) |
+| `live/cuerpo.js` | El cuerpo de Mae en 3D, compartido por la ciudad y el estadio. `ropa` 0 es la chaqueta violeta (ciudad) y 1 el outfit de leopardo (estadio). El salón blanco usa el mismo outfit y los mismos audífonos, con luz de día |
 | `live/temas.js` | La lista de canciones, compartida por la ciudad y por la cabeza |
 | `live/mae/` | La cabeza de Mae que se toca (lo que antes era `live/`). En la ciudad está encima de la torre. Los enlaces viejos `live/#cancion` llegan aquí |
 | `world/` | El mundo de Mae: globo de puntos (WebGL) con los lugares visitados. `land.bin` son los puntos de tierra, hechos con Natural Earth (dominio público) |
@@ -68,7 +68,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 - Portada: cuatro proyectos por fila en escritorio, dos en móvil. Al pasar el cursor el dibujo estalla en puntos, como con el dedo, y debajo de cada uno va siempre su nombre y "by [autor]", igual en computador y celular. No aparece ninguna foto.
 - Planos vivos: los dibujos de la portada son puntos negros. Sin WebGL, o si la persona pidió menos movimiento, se ven las imágenes fijas.
 - El título de `2027/` usa las letras propias de MAE, dibujadas en SVG dentro de la página. El alfabeto completo no está en el repo a propósito: no añadirlo sin permiso de Jhon.
-- `live/` es la excepción: fondo negro. Dentro de `live/`, el salón blanco es todo blanco y negro, y Mae va vestido de negro.
+- `live/` es la excepción: fondo negro. Dentro de `live/`, el salón blanco es todo blanco y negro; el único color es Mae, con el outfit del concierto.
 - Los edificios no son de MAE. Cada página de arquitectura lleva el crédito "Architecture: X. Film: MAE Studio."
 
 ## Textos
@@ -142,6 +142,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v52 | 2026-12-30 | Salón blanco: Mae va mucho más rápido, los nombres se ven más pequeños de lejos y Mae lleva el abrigo de leopardo y los audífonos del concierto |
 | v51 | 2026-12-30 | El salón blanco dentro del mundo de Mae: puerta blanca en la ciudad y cinco edificios en 3D a tamaño real (CaixaForum, Cour Marly, Vals, Bruder Klaus y Teshima), con el nombre flotando de lejos, su video en pantalla grande y entrada a pie. Teshima también sale en las pantallas de Mae Square |
 | v50 | 2026-12-30 | Proyecto nuevo: Museo de Arte de Teshima, con el film en inglés, el museo en 3D hecho de puntos, su planta en la portada y su lugar en el mundo de Mae |
 | v49 | 2026-12-27 | Estadio Mae: los visuales se ven siempre, también con poca señal, y las pantallas muestran solo los videos de música y Mae de DJ. Portada: en iPhone ya no faltan dibujos, y en computador el cursor hace estallar los puntos igual que el dedo, sin foto |

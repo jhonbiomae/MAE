@@ -1,7 +1,7 @@
 // Estadio Mae: el escenario propio de Mae, hecho con puntos de luz. La persona elige puesto, sube su luz y empieza el concierto. Nada suena si no lo pone.
 // El publico es dibujado: no son otras personas conectadas. En el escenario va Mae; mas adelante, el video de un artista recortado en verde ocupa el mismo sitio.
 {
-const { FS, VM, cuerpo, tr4, rx, ry, rz, cad, mu4 } = CUERPO, $ = i => document.getElementById(i), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, tactil = matchMedia("(pointer:coarse)").matches;
+const { FS, VM, cuerpo, audifonos, tr4, rx, ry, rz, cad, mu4 } = CUERPO, $ = i => document.getElementById(i), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, tactil = matchMedia("(pointer:coarse)").matches;
 let cv = $("c"), gl = null, fallo = "", W = 1, H = 1, dpr = 1; const espera = ms => new Promise(r => setTimeout(r, ms));
 const tomarGL = async () => { for (let i = 0; i < 4; i++) { gl = cv.getContext("webgl", i < 2 ? { antialias: false, alpha: false } : {}); if (gl && !gl.isContextLost()) return; const n = cv.cloneNode(); cv.replaceWith(n); cv = n; await espera(600 * (i + 1)); } throw Error("gl"); };
 const bajar = async u => { for (let i = 0; ; i++) try { const r = await fetch(u); if (!r.ok) throw 0; return await r.json(); } catch (e) { if (i > 3) throw Error("red"); await espera(700 * (i + 1)); } };
@@ -161,9 +161,6 @@ let titular = () => {}, ritmoVideo = () => {};
 TEMAS.forEach((t, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.addEventListener("click", () => { abreLista(false); poner(i); }); $("lista").append(b); }); const abreLista = v => { $("lista").hidden = !v; $("lis").setAttribute("aria-expanded", v); };
 const ponT = () => { $("t-h").textContent = X("h"); $("t-p").textContent = X("p"); $("entrar").textContent = X("go"); $("empieza").textContent = X("emp"); $("volver").textContent = X("vol"); $("otra").textContent = X("otra"); document.querySelectorAll("#vistas button").forEach((b, i) => { b.textContent = X("v" + i); b.setAttribute("aria-pressed", i === vista); }); $("luz").textContent = X(conLuz ? "baja" : "luz"); $("ola").textContent = X("ola"); if (fallo) $("m-t").textContent = X(fallo); musT(); titular(); };
 
-const audifonos = () => { const V = [], k = .42, y0 = .34, pun = (x, y, z, g, n) => { const l = Math.hypot(...n) || 1; V.push(x * k, (y + y0) * k, z * k, g, ...n.map(v => v / l), 2); }; // banda sobre la gorra y dos copas, en las medidas de la cabeza
-  for (let i = 0; i < 900; i++) { const a = PI * i / 899, c = Math.cos(a), s = Math.sin(a); for (const w of [-.05, -.02, .01, .04]) pun(.4 * c, -.05 + .55 * s, -.1 + w, 0, [c, s, w * 6]); }
-  for (const s of [-1, 1]) { for (let i = 0; i < 1500; i++) { const r = .17 * Math.sqrt((i + .5) / 1500), a = i * 2.39996; pun(s * .47, -.08 + r * Math.cos(a), -.06 + r * Math.sin(a), r > .10 && r < .135 ? 18 : 0, [s, 0, 0]); } for (let i = 0; i < 1600; i++) { const a = i * 2.39996, w = i / 1600; pun(s * (.32 + .15 * w), -.08 + .172 * Math.cos(a), -.06 + .172 * Math.sin(a), 0, [0, Math.cos(a), Math.sin(a)]); } } return V; };
 const start = async () => {
   ponT(); document.addEventListener("mae:lang", ponT);
   const [J] = await Promise.all([bajar("../points.json"), document.fonts ? document.fonts.load("46px Anton").catch(() => 0) : 0]);
