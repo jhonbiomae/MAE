@@ -21,12 +21,13 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 |---|---|
 | `index.html` | Portada: texto de entrada, filtro (All / Architecture / Music / Art) y proyectos |
 | `about/`, `index/` | Sobre el estudio; lista de todos los proyectos |
-| `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
+| `teshima/`, `bruderklaus/`, `vals/`, `caixaforum/`, `louvre/` | Proyectos de arquitectura |
 | `bruderklaus/capilla.js`, `capilla.json` | La capilla en 3D hecha de puntos: se gira, se corta y se entra. La forma (planta, vacío, óculo, puerta) está en el JSON, en metros, y sale del modelo esquemático de MAE Studio |
 | `caixaforum/caixa.js` | CaixaForum en 3D hecho de puntos: se gira, se corta (alzado y planta, con sótano), se pasa por debajo y se sube al vestíbulo. Planta y alturas, en metros, dentro del mismo archivo |
 | `louvre/marly.js` | La Cour Marly en 3D hecha de puntos: se gira, se corta, se camina y se mueve el sol hasta la noche. Solo la cubierta (57,05 × 42,61 m) tiene medida real; lo demás está dibujado a ojo a partir del film |
 | `vals/termas.js` | Las termas de Vals en 3D hechas de puntos: se giran, se cortan, se caminan, se nada, se mueve el sol y se toca la piedra. Muros y piscinas medidos sobre la planta (58 m de largo), alturas sobre los cortes; el terreno es a ojo |
 | `vals/espacios.js` | Los 12 espacios y los 5 puntos de piedra de las termas: textos de Mae en tres idiomas y su sitio en la planta |
+| `teshima/gota.js`, `gota.json` | El Museo de Arte de Teshima en 3D hecho de puntos: se gira, se corta, se construye con tierra, se camina y, al tocar el piso, nace una gota. El contorno y los dos huecos están deducidos de dos fotos aéreas y de los 40 × 60 m publicados; el terreno, el alto de la entrada, el café y las gotas son a ojo. El eje x pasa por los dos huecos. Textos con prefijo `ts_` y `ts3_` |
 | `louvre/estatuas.js` | Las 14 estatuas de la Cour Marly: textos de Mae en tres idiomas, ficha del Louvre, pedestal, foto y crédito. Las fotos van en `louvre/estatuas/` |
 | `2027/` | Video musical |
 | `js/videos.js`, `media/videos/` | Los videos musicales. Se ven **solo** en la sección Música de la portada (`#music`), debajo de los proyectos; no salen en Todo. Cada uno es un `<a class="vid">` en `index.html` y tiene tres archivos: `nombre.mp4` (1280 px, con sonido), `nombre_p.mp4` (muestra de 5 segundos sin sonido) y `nombre.jpg`. `--r` es la proporción (ancho entre alto). Nombres en `js/i18n.js` con prefijo `vd_`. Solo música propia o con permiso. `videos/` solo redirige |
@@ -46,7 +47,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 | `css/site.css` | Estilos de todo el sitio |
 | `js/i18n.js` | Textos EN / ES / FR y cambio de idioma |
 | `js/plans.js`, `img/plan/puntos.json` | Planos vivos: los dibujos de la portada son puntos que estallan al pasar el cursor o el dedo, igual en computador y celular. Los puntos ya vienen hechos en el JSON; al agregar o cambiar un dibujo: `python3 herramientas/puntos.py` |
-| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, 2027, Mae Live |
+| `js/next.js` | Siguiente proyecto: al final de cada página, los puntos de su planta forman la planta del que sigue. Orden: Bruder Klaus, CaixaForum, Cour Marly, Vals, Teshima, 2027, Mae Live |
 | `js/noche.js` | Modo noche: toda la web en negro, menos `live/`. Va en el `<head>` de todas las páginas, antes del css. Los ojos de Mae en la esquina devuelven la luz |
 | `js/sala.js` | La sala secreta: tres toques en los ojos de Mae, en `about/`. Enciende el modo noche |
 | `img/logo-mae.svg` | Logotipo de la cabecera |
@@ -58,7 +59,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 
 ## Diseño
 
-- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2027, igual que los puntos para tocar en `louvre/` y `vals/`, el agua de `vals/` es azul, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
+- Blanco y negro. El color solo aparece en Arte y Música (y dentro de los films y las fotos). Excepciones: los Mae del globo de `world/` son fucsia `#f2008c`, el del video 2027, igual que los puntos para tocar en `louvre/` y `vals/`, el agua de `vals/` y `teshima/` es azul, la tierra de `teshima/` es café, el fuego de la capilla es naranja y los ojos de Mae son luz cálida.
 - Colores siempre con las variables de `css/site.css` (`--paper`, `--ink`…): así el modo noche funciona solo. Los dibujos y lienzos en negro sobre blanco se invierten con `filter`.
 - Logotipo: `img/logo-mae.svg`, con las letras propias de MAE. Lo pone `css/site.css` en la cabecera y toma su color. No deformarlo ni cambiar el espacio entre letras.
 - Anton para los títulos de sección; Inter Tight para lo demás.
@@ -138,6 +139,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v50 | 2026-12-30 | Proyecto nuevo: Museo de Arte de Teshima, con el film en inglés, el museo en 3D hecho de puntos, su planta en la portada y su lugar en el mundo de Mae |
 | v49 | 2026-12-27 | Estadio Mae: los visuales se ven siempre, también con poca señal, y las pantallas muestran solo los videos de música y Mae de DJ. Portada: en iPhone ya no faltan dibujos, y en computador el cursor hace estallar los puntos igual que el dedo, sin foto |
 | v48 | 2026-12-25 | Los videos musicales pasan a la sección Música de la portada; la página aparte solo redirige |
 | v47 | 2026-12-25 | Página nueva `videos/` con once videos musicales. Estadio Mae: un montaje propio en las pantallas para cada canción, sin arquitectura, y lista para elegir canción |
