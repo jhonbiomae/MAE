@@ -99,7 +99,7 @@ const start = () => {
   const A = prog(`attribute vec4 a;uniform mat4 M;uniform float cut,alto;varying vec3 p;varying float w;void main(){p=a.xyz;w=a.w;if(w>9.5)p.y=alto;else if(w>8.5)p.x=cut;gl_Position=M*vec4(p,1.);}`,
     COMUN + `uniform vec4 mur;varying vec3 p;varying float w;uniform float corte;void main(){if(w<8.&&p.y<corte)discard;float k=floor(w+.5);if(k>8.5){if(p.y>max(grow,.1)||!sol(p))discard;gl_FragColor=vec4(vec3(inv),1.);return;}
     if(p.x>cut||p.y>alto||p.y>grow)discard;if((k==1.&&mur.x<.5)||(k==2.&&mur.y<.5)||(k==3.&&mur.z<.5)||(k==4.&&mur.w<.5))discard;gl_FragColor=vec4(vec3(1.-inv),1.);}`);
-  const B = prog(`attribute vec4 a;attribute vec2 b;attribute vec3 n;uniform mat4 M;uniform vec3 v,mo,ojo,L;uniform vec2 fo;uniform float pz,cut,alto,t,inv,hot,dia;varying float o;
+  const B = prog(`attribute vec4 a;attribute vec2 b;attribute vec3 n;uniform mat4 M;uniform vec3 v,mo,ojo,L;uniform vec2 fo;uniform vec3 sola;uniform float pz,cut,alto,t,inv,hot,dia;varying float o;
     uniform float reb;void main(){vec3 p=a.xyz;float r=b.x,k=b.y,s0=a.w;float d=max(0.,min(p.y,32.))/31.*2.2+r*.5;float e=clamp((t-d)/.9,0.,1.);e=1.-pow(1.-e,3.);
     p+=(1.-e)*vec3(sin(r*91.)*9.,10.+r*14.,cos(r*57.)*9.);o=smoothstep(0.,.25,e);if(a.x>cut||a.y>alto+.01)o=0.;if(dot(n,n)>.1&&dot(n,ojo-a.xyz)<0.)o=0.;
     if(k==2.||k==4.)o*=inv*(k==4.?step(90.,cut)*step(90.,alto):1.);
@@ -107,7 +107,7 @@ const start = () => {
       float som=k==3.?mix(1.75,.5,min(1.,li*1.5)):mix(k<.5?1.75:1.5,k<.5?.45:.75,min(1.,li*1.25));float luna=.45+.75*max(0.,dot(n,normalize(vec3(-.4,.8,.45))));
       if(k==8.){float bor=1.-abs(dot(n,normalize(ojo-a.xyz)));bor*=bor*bor*bor;som=mix(.78,.06,min(1.,li*1.4+(.3+.45*n.y)*dia))+bor*.8;luna=.3+.85*max(0.,dot(n,normalize(vec3(-.4,.8,.45))));}s0*=mix(som,k==3.?.6:luna*1.15,inv);}
     else if(k==7.)s0*=mix(1.,.55,inv);
-    if(reb>0.&&!(k==6.)&&(reb>=1.||a.y<0.0+reb*32.20-1.6))o=0.;vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5;vec2 dd=s-mo.xy;float l=length(dd)+.01;float f=max(0.,1.-l/mo.z)*hot;s+=dd/l*f*f*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;
+    if(reb>0.&&!(k==6.)&&(reb>=1.||a.y<0.0+reb*32.20-1.6))o=0.;if(sola.z>0.&&k==6.&&length(a.xz-sola.xy)<.75)o=0.;vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5;vec2 dd=s-mo.xy;float l=length(dd)+.01;float f=max(0.,1.-l/mo.z)*hot;s+=dd/l*f*f*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;
     q.z=q.w*(fo.y-pz/(q.w-(k==3.?min(.06*q.w+.03,.5):.005*q.w+.03)));gl_Position=q;float px=min(15.,s0*fo.x/q.w);if(k==8.||k==0.)o*=min(1.,px*1.1);gl_PointSize=px*v.z+.7;}`,
     `precision highp float;uniform float inv;varying float o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=o*(1.-smoothstep(.7,1.,r));if(a<.01)discard;gl_FragColor=vec4(vec3(inv),a);}`);
 
@@ -120,17 +120,17 @@ const start = () => {
     const mo = W < 700, fov = mo ? 30 : 26, ver = (mo ? Math.max(48, 60 * H / W) : 60) * (1 - pl) + (mo ? Math.max(74, 62 * H / W) : 100) * pl, dist = ver / 2 / Math.tan(fov * Math.PI / 360) / zoom, mira = (5 + 4 * sc) * (1 - pl), lat = 8 * pl;
     let P0 = [Math.sin(yaw) * Math.cos(pit) * dist, mira + Math.sin(pit) * dist, Math.cos(yaw) * Math.cos(pit) * dist + lat], Y0 = yaw, I0 = -pit, F = fov;
     const c = pie || (sale > 0 ? desde : en > 0 ? INI : null), e = pie ? 1 : sale > 0 ? ss(sale) : ss(en);
-    if (c) { const D = vuelta(c.y - Y0); P0 = P0.map((v, i) => v + ([c.x, c.h, c.z][i] - v) * e); Y0 += D * e; I0 += (c.i - I0) * e; F += ((mo ? 80 : 68) - F) * e; }
+    if (c) { const D = vuelta(c.y - Y0); P0 = P0.map((v, i) => v + (MP.ojo(c)[i] - v) * e); Y0 += D * e; I0 += (c.i - I0) * e; F += ((mo ? 70 : 58) - F) * e; }
     const cy = Math.cos(Y0), sy = Math.sin(Y0), cp = Math.cos(I0), sp = Math.sin(I0), r = [cy, 0, -sy], f = [-sy * cp, sp, -cy * cp], u = [sy * sp, cp, cy * sp], tr = v => -(v[0] * P0[0] + v[1] * P0[1] + v[2] * P0[2]);
-    const fy = 1 / Math.tan(F * Math.PI / 360), n = c ? .12 : 12, fa = 420, V4 = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, tr(r), tr(u), -tr(f), 1], Pj = [fy * H / W, 0, 0, 0, 0, fy, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0];
+    const fy = 1 / Math.tan(F * Math.PI / 360), n = c ? .12 : 12, fa = 420, V4 = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, tr(r), tr(u), -tr(f), 1], Pj = [fy * H / W, 0, 0, 0, 0, fy, 0, 0, 0, -MP.sube, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0];
     return { M: mul(Pj, V4), foc: fy * H / 2, a: -Pj[10], b: -Pj[14], P0 };
   };
   const ok = (x, z, y) => { if (Math.abs(x) > AX - .8 || Math.abs(z) > AZ - .8) return false; for (const [a, b, c, d] of PED) if (Math.abs(x - a) < c + .75 && Math.abs(z - b) < d + .75) return false; for (let i = 0; i < 8; i++) if (Math.abs(piso(x + .28 * Math.cos(i * .7854), z + .28 * Math.sin(i * .7854)) - y) > .62) return false; return true; };
   const caminar = dt => { // se sube y se baja por las escaleras; los bordes altos y los pedestales frenan
-    pie.vy = (pie.vy || 0) + (andar - (pie.vy || 0)) * Math.min(1, dt * 7); pie.y -= gira * dt * 1.5; if (andar || lado) { pie.i += (.12 - pie.i) * Math.min(1, dt * 1.2); sec.classList.add("anda"); }
+    pie.vy = (pie.vy || 0) + (andar - (pie.vy || 0)) * Math.min(1, dt * 7); pie.y -= gira * dt * 1.5; 
     const v = 3.4 * dt, dx = (-Math.sin(pie.y) * pie.vy + Math.cos(pie.y) * lado) * v, dz = (-Math.cos(pie.y) * pie.vy - Math.sin(pie.y) * lado) * v, l = Math.hypot(dx, dz);
     if (l > 1e-5) { const g = Math.atan2(dz, dx), y = piso(pie.x, pie.z); for (let h = 0; h < 17; h++) { const w = Math.ceil(h / 2) * (h % 2 ? 1 : -1) * .18, c = l * Math.cos(w), x = pie.x + Math.cos(g + w) * c, z = pie.z + Math.sin(g + w) * c; if (ok(x, z, y)) { pie.x = x; pie.z = z; if (w && pie.vy > 0 && !lado) pie.y -= Math.sign(w) * Math.min(Math.abs(w), 1.1 * dt); break; } } }
-    const p2 = Math.abs(pie.vy) + Math.abs(lado); pie.b = pie.b === undefined ? 0 : pie.b + (piso(pie.x, pie.z) - pie.b) * Math.min(1, dt * 7); pie.f = (pie.f || 0) + dt * 7 * p2; pie.h = pie.b + 1.6 + (calm ? 0 : Math.sin(pie.f) * .02 * Math.min(1, p2));
+    const p2 = Math.abs(pie.vy) + Math.abs(lado); pie.b = pie.b === undefined ? 0 : pie.b + (piso(pie.x, pie.z) - pie.b) * Math.min(1, dt * 7); pie.f = (pie.f || 0) + dt * 7 * p2; pie.base = pie.b; pie.h = pie.b + 1.6 + (calm ? 0 : Math.sin(pie.f) * .02 * Math.min(1, p2));
   };
   // ---------- tarjetas: al acercarse a una estatua, Mae la presenta (textos en estatuas.js) ----------
   const ficha = sec.querySelector(".ficha"), fq = q => ficha.querySelector(q), pines = sec.querySelector(".pines"), EST = ESTATUAS.map(e => { const p = PED[e.p], b = document.createElement("button"); b.type = "button"; b.hidden = true; b.addEventListener("click", () => muestra(e, true)); pines.append(b); return { ...e, x: p[0], z: p[1], r: Math.max(p[2], p[3]), base: p[4], alto: p[4] + p[5], b }; });
@@ -149,7 +149,9 @@ const start = () => {
     if (ficha.classList.contains("abierta") && (andar || lado)) ficha.classList.remove("abierta");
   };
   // ---------- el edificio real (live/salon/pagina.js): nace en puntos y se vuelve real capa por capa; si no carga, se queda en puntos ----------
-  const R3 = window.MAE3D ? MAE3D(gl, "louvre", 56) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
+  // ---------- Mae camina y la camara lo sigue (live/salon/pasea.js) ----------
+  const MP = MAEPIE({ gl, cv, sec, calm, pie: () => pie, activo: () => !!pie && vis, tapa: (x, y, z) => Math.abs(x) > AX - .4 || Math.abs(z) > AZ - .4 || y < piso(x, z) + .15 || PED.some(([a, b, c, d, e, h]) => Math.abs(x - a) < c + .1 && Math.abs(z - b) < d + .1 && y < e + h + 1.5), lejos: () => W < 700 ? 4.4 : 4 });
+  const R3 = window.MAE3D ? MAE3D(gl, "louvre", 57) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
   const aReal = dt => { if (!R3) return; const q = R3.listo() && modo !== "fire" && t > 2.7; re = calm || (q && document.documentElement.classList.contains("noche")) ? (q ? 1 : 0) : Math.max(0, Math.min(1, re + (q ? dt / 2.8 : -dt / .7))); sec.classList.toggle("real", re > .5); const d = 0; dn += (d - dn) * Math.min(1, dt * 2.6); if (Math.abs(d - dn) < .004) dn = d; };
   const draw = () => {
     const { M, foc, a: za, b: zb, P0 } = camara(); cerca(M); const grow = t > 3.2 ? LEJOS : (t - .75) / 2.2 * 31, an = Math.PI * Math.min(1, .06 + hora * 1.04), Ls = [Math.cos(an) * .92, Math.max(.05, Math.sin(an)), .42], ll = Math.hypot(...Ls);
@@ -157,7 +159,7 @@ const start = () => {
     gl.viewport(0, 0, cv.width, cv.height); const fo = negro() ? (pie ? 1 - invV : 0) : 1 - (negro() ? 1 : invV); gl.clearColor(fo, fo, fo, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     un(A); gl.enableVertexAttribArray(0); gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (re < 1) gl.drawArrays(gl.TRIANGLES, 0, nM); const o3 = { M, ojo: P0, cut: cut > 23.9 ? 99 : cut, eje: 0, alto: alto > 31.9 ? 99 : alto, re, tope: 31, base: 0, hora: hora, noche: invV, dentro: dn, seccion: Math.max(sc, pl), t: calm ? 0 : t, toque: null, vista: [cv.width, cv.height], foc, alt2: H, negro: negro() }; if (R3 && re > 0) { R3.pinta(o3); gl.enableVertexAttribArray(0); un(A); }
     gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (cut < 23.9) gl.drawArrays(gl.TRIANGLES, 0, 6); if (alto < 31.9) gl.drawArrays(gl.TRIANGLES, 6, 6);
-    un(B); gl.uniform3f(B.u.v, W, H, dpr); gl.uniform3f(B.u.mo, mxp, myp, 70); gl.uniform2f(B.u.fo, foc, za); gl.uniform1f(B.u.pz, zb); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
+    MP.pinta({ M, P0, foc: foc * dpr, t, p: pie || (sale > 0 ? desde : null) }); un(B); gl.uniform3f(B.u.sola, 1.1, 8.6, pie ? 1 : 0); gl.uniform3f(B.u.v, W, H, dpr); gl.uniform3f(B.u.mo, mxp, myp, 70); gl.uniform2f(B.u.fo, foc, za); gl.uniform1f(B.u.pz, zb); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 36, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 16); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 36, 24); gl.drawArrays(gl.POINTS, 0, nP); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.depthMask(true);
   };
   const esSol = () => modo === "out" || modo === "in";
@@ -168,7 +170,7 @@ const start = () => {
     zoom = va(zoom, zoomTo, 6, .001); cut = va(cut, cutTo, 3, .01); alto = va(alto, altoTo, 3, .01); pl = va(pl, modo === "plan" ? 1 : 0, 3, .001); sc = va(sc, modo === "cut" ? 1 : 0, 3, .001);
     en += Math.max(-dt / 1.6, Math.min(dt / 3.6, enTo - en)); hot += ((mxp > -8e3 && en === 0 ? 1 : 0) - hot) * .15;
     if (solo && t > 3) { hora += horaV * dt * .022; if (hora > .72) horaV = -1; if (hora < .14) horaV = 1; } // el sol anda solo hasta que alguien lo toca
-    if (en >= 1 && !pie && modo === "in") pie = { ...INI }; if (pie) caminar(dt); if (sale > 0) sale = Math.max(0, sale - dt / 1.5);
+    if (en >= 1 && !pie && modo === "in") pie = { ...INI }; if (pie) { [andar, lado] = MP.manda(pie, dt); caminar(dt); MP.sigue(pie, dt); } else { MP.baja(dt); if (enTo) MP.traer(); } if (sale > 0) sale = Math.max(0, sale - dt / 1.5);
     const noche = Math.max(0, Math.min(1, (hora - .86) / .07)); invV = va(invV, noche, 6, .004);
     if (!tocaBarra) bar.value = Math.round((esSol() ? hora : modo === "plan" ? (31 - alto) / 30.5 : (22.5 - cut) / 44) * 100); sec.classList.toggle("dark", invV > .5); sec.classList.toggle("pie", !!pie);
   };
@@ -176,7 +178,7 @@ const start = () => {
   const wake = () => { if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); } };
 
   // ---------- botones, barra, dedos y teclas ----------
-  const ir = k => { modo = k; for (const b of btn) b.setAttribute("aria-pressed", b.dataset.m === k); sec.dataset.modo = k; t = Math.max(t, 1); if (k !== "in") { if (pie || en > .1) { desde = pie || INI; sale = calm ? 0 : pie ? 1 : en; } pie = null; en = 0; } else sale = 0; andar = gira = lado = 0; enTo = k === "in" ? 1 : 0; altoTo = k === "plan" ? 7.6 : 32; zoomTo = 1; cutTo = k === "cut" ? 0 : 24; yawTo = k === "cut" ? 1.3 : k === "in" || k === "plan" ? 0 : .5; pitTo = k === "plan" ? 1.42 : k === "cut" ? .12 : k === "in" ? .15 : .4; if (calm) { en = enTo; cut = cutTo; alto = altoTo; pit = pitTo; yaw = yawTo; } wake(); };
+  const ir = k => { modo = k; for (const b of btn) b.setAttribute("aria-pressed", b.dataset.m === k); sec.dataset.modo = k; t = Math.max(t, 1); if (k !== "in") { if (pie || en > .1) { desde = pie || INI; sale = calm ? 0 : pie ? 1 : en; } pie = null; en = 0; } else sale = 0; andar = gira = lado = 0; MP.suelta(); enTo = k === "in" ? 1 : 0; altoTo = k === "plan" ? 7.6 : 32; zoomTo = 1; cutTo = k === "cut" ? 0 : 24; yawTo = k === "cut" ? 1.3 : k === "in" || k === "plan" ? 0 : .5; pitTo = k === "plan" ? 1.42 : k === "cut" ? .12 : k === "in" ? .15 : .4; if (calm) { en = enTo; cut = cutTo; alto = altoTo; pit = pitTo; yaw = yawTo; } wake(); };
   for (const b of btn) b.addEventListener("click", () => ir(b.dataset.m));
   let tocaBarra = false; bar.addEventListener("input", () => { tocaBarra = true; const v = bar.value / 100; if (modo === "plan") altoTo = alto = 31 - v * 30.5; else if (modo === "cut") cutTo = cut = 22.5 - v * 44; else { hora = v; solo = false; } }); bar.addEventListener("change", () => { tocaBarra = false; });
   const acercar = f => { zoomTo = Math.max(.75, Math.min(3, zoomTo * f)); wake(); }; document.getElementById("cap-mas").onclick = () => acercar(1.3); document.getElementById("cap-menos").onclick = () => acercar(1 / 1.3);
@@ -185,10 +187,6 @@ const start = () => {
   cv.addEventListener("pointermove", e => { if (dedos.has(e.pointerId)) dedos.set(e.pointerId, [e.clientX, e.clientY]); if (dedos.size === 2) { const [a, b] = [...dedos.values()], l = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinza && !pie) acercar(l / pinza); pinza = l; drag = [e.clientX, e.clientY]; return; } if (e.pointerType === "mouse" && !drag) at(e); else if (e.pointerType === "mouse") mxp = -9e3; if (!drag) return; const dx = e.clientX - drag[0], dy = e.clientY - drag[1]; drag = [e.clientX, e.clientY]; if (pie) { pie.y += dx * .004; pie.i = Math.max(-1.2, Math.min(1.5, pie.i + dy * .004)); } else if (en === 0) { yaw -= dx * .008; vy = -dx * .008; if (e.pointerType === "mouse") pit = Math.max(.02, Math.min(1.45, pit + dy * .005)); } });
   const fin = e => { dedos.delete(e.pointerId); pinza = 0; drag = null; }; for (const n of ["pointerup", "pointercancel"]) cv.addEventListener(n, fin); cv.addEventListener("pointerleave", () => { mxp = -9e3; });
   cv.addEventListener("webglcontextlost", () => { sec.hidden = true; });
-  const TE = { ArrowUp: ["a", 1], w: ["a", 1], ArrowDown: ["a", -1], s: ["a", -1], ArrowLeft: ["g", -1], ArrowRight: ["g", 1], a: ["l", -1], d: ["l", 1] }, pone = (k, v) => { if (k === "a") andar = v; else if (k === "g") gira = v; else lado = v; };
-  addEventListener("keydown", e => { const c = TE[e.key]; if (!c || !pie || !vis || e.metaKey || e.ctrlKey || e.altKey || e.target === bar) return; e.preventDefault(); pone(...c); });
-  addEventListener("keyup", e => { const c = TE[e.key]; if (c) pone(c[0], 0); }); addEventListener("blur", () => { andar = gira = lado = 0; });
-  for (const b of sec.querySelectorAll("[data-p]")) { const [k, v] = b.dataset.p.split(" "); b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); pone(k, +v); }); for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(n, () => pone(k, 0)); b.addEventListener("contextmenu", e => e.preventDefault()); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pone(k, +v); } }); b.addEventListener("keyup", () => pone(k, 0)); }
   sec.hidden = false; size(); draw(); addEventListener("resize", () => { size(); draw(); });
   new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { if (R3) R3.traer(); wake(); } }, { threshold: .15 }).observe(cv);
 };
