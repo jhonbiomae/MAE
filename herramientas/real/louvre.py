@@ -111,5 +111,6 @@ for x,z,y in jar:
     t,n=follaje(rng,(x,y+3.0,z),(1.15,1.2,1.15),1100,.17);O.tri('finos',13,t,n);O.caja('finos',26,x-.05,y+.7,z-.05,x+.05,y+2.4,z+.05,'ab')
 print({k:sum(len(x[0]) for x in v) for k,v in O.T.items()},len(G),'estatuas')
 if __name__=='__main__':
+    if sys.argv[1:]==['sol']:an=lambda h:math.pi*min(1,.06+h*1.04);SO=[(math.cos(an(h))*.92,max(.05,math.sin(an(h))),.42) for h in(.10,.40,.70)];hornea(O,{'patio':(2048,40),'muros':(2048,40),'vidrio':(512,40)},{'patio':110,'muros':90,'vidrio':48},emite=10,finos=80,soles=SO);sys.exit()
     if sys.argv[1:]==['v']:hornea(O,{},emite=10,vista=[((0,1.7,25),(0,8,-10),15,.0),((-9,1.7,12),(7,4,-6),20,.0),((-5,1.7,11),(-6,3.4,5.8),32,.0),((40,22,60),(0,9,0),24,.2)])
     else:hornea(O,{'patio':(2048,40),'muros':(2048,40),'vidrio':(512,40)},{'patio':120,'muros':100,'vidrio':32},piso=(64,512),emite=10,finos=80)

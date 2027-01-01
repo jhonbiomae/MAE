@@ -178,7 +178,7 @@ dialog.film{overflow:visible}
 /* modo noche (js/noche.js) y sala secreta (js/sala.js) */
 .noche{--paper:#000;--ink:#fff;--graphite:#a3a3a3;--rule:#3a3a3a;--velo:rgb(0 0 0/.995);color-scheme:dark;background:#000}
 .noche .plan,.noche .dots,.noche .next img,.noche .next canvas,.noche .drawings img{filter:invert(1)}
-.noche .cap:not(.dark) canvas,.noche #g{filter:invert(1) hue-rotate(180deg)}
+.noche .cap:not(.dark):not(.real) canvas,.noche #g{filter:invert(1) hue-rotate(180deg)}
 .noche .cap:not(.dark) .cap-pad button{border-color:#fff;background:#000;color:#fff}
 .noche .cap input[type=range]{accent-color:#fff}
 .ojos{position:fixed;left:var(--pad);bottom:22px;z-index:30;display:flex;gap:9px;padding:14px;margin:-14px;border:0;background:none;cursor:pointer}

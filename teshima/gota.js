@@ -19,7 +19,7 @@ const start = async () => {
 
   // ---------- superficies w: 0 cascara por fuera, 1 por dentro, 2 suelo, 3 tierra, 5 fijas | puntos: x y z tamano, azar, tipo + luz, normal ----------
   // tipo: 0 cascara, 1 techo, 3 suelo, 5 linea, 6 gente, 8 pasto y arboles, 10 agua quieta, 12 gotas que corren, 13 gotas que nacen al tocar, 20 tierra, 21 tierra que sale, 22 concreto fresco
-  const V = [], P = [], NO = [0, 0, 0], pt = (x, y, z, s, t = 0, n = NO, r = rnd()) => P.push(x, y, z, s, r, t, n[0], n[1], n[2]), q = (a, b, c, d, w = 5) => { for (const p of [a, b, c, a, c, d]) V.push(...p, w); };
+  const GO = [], V = [], P = [], NO = [0, 0, 0], pt = (x, y, z, s, t = 0, n = NO, r = rnd()) => P.push(x, y, z, s, r, t, n[0], n[1], n[2]), q = (a, b, c, d, w = 5) => { for (const p of [a, b, c, a, c, d]) V.push(...p, w); };
   const malla = (m, w) => { const v = bin(m.v, Int16Array), i = bin(m.i, Uint16Array); for (const k of i) V.push(v[k * 3] / 500, v[k * 3 + 1] / 500, v[k * 3 + 2] / 500, w); };
   malla(G.fuera, 0); malla(G.dentro, 1); malla(G.dentro, 3); q([-90, -.03, -90], [90, -.03, -90], [90, -.03, 90], [-90, -.03, 90], 2);
   let TP = 0, M0 = null; // [x, y, z, giro, escala]
@@ -51,7 +51,7 @@ const start = async () => {
   // agua: dos espejos quietos y las gotas que corren hacia ellos
   const CH = [[E1[0] + 1.1, E1[1] + .6, 3.3, 2.1, .4], [E2[0] - .5, E2[1] - .7, 1.7, 1.05, -1]];
   for (const [cx, cz, a, b, g] of CH) for (let u = -a; u < a; u += .115) for (let w = -b; w < b; w += .115) { const an = Math.atan2(w / b, u / a), r = Math.hypot(u / a, w / b); if (r > .84 + .1 * Math.sin(an * 3 + 1) + .06 * Math.sin(an * 5)) continue; pt(cx + u * Math.cos(g) - w * Math.sin(g) + (rnd() - .5) * .04, .02, cz + u * Math.sin(g) + w * Math.cos(g) + (rnd() - .5) * .04, .13, 10); }
-  for (let i = 0; i < 110;) { const k = rnd() < .68 ? 0 : 1, C = CH[k], a = rnd() * 6.2832, d = C[2] + 1.2 + rnd() * (k ? 6 : 11), x = C[0] + Math.cos(a) * d, z = C[1] + Math.sin(a) * d; if (Fq(x, z) < 2.4 || tras(x, z)) continue; i++; const ph = rnd(), R = .5 + rnd() * .9, r = C[2] * .55, X = C[0] + Math.cos(a) * r, Z = C[1] + Math.sin(a) * r; for (let m = 0; m < 30; m++) pt(x, .03, z, .085 * (.7 + .5 * R), 12 + m / 31, [X, R, Z], ph); }
+  for (let i = 0; i < 110;) { const k = rnd() < .68 ? 0 : 1, C = CH[k], a = rnd() * 6.2832, d = C[2] + 1.2 + rnd() * (k ? 6 : 11), x = C[0] + Math.cos(a) * d, z = C[1] + Math.sin(a) * d; if (Fq(x, z) < 2.4 || tras(x, z)) continue; i++; const ph = rnd(), R = .5 + rnd() * .9, r = C[2] * .55, X = C[0] + Math.cos(a) * r, Z = C[1] + Math.sin(a) * r; GO.push([x, z, X, Z, R, ph]); for (let m = 0; m < 30; m++) pt(x, .03, z, .085 * (.7 + .5 * R), 12 + m / 31, [X, R, Z], ph); }
   for (let k = 0; k < NT; k++) for (let m = 0; m < NTP; m++) pt(k, 0, 0, .1, 13 + m / (NTP + 1));
   // la tierra que sale por los huecos
   for (let i = 0; i < 1500; i++) { const E = i % 5 < 3 ? E1 : E2, a = rnd() * 6.2832, r = Math.sqrt(rnd()) * .8; pt(E[0] + Math.cos(a) * r * E[3], 2.5, E[1] + Math.sin(a) * r * E[3], .12 + rnd() * .2, 21 + rnd() * .9, [(rnd() - .5) * 2, 1, (rnd() - .5) * 2]); }
@@ -81,16 +81,16 @@ const start = async () => {
     COMUN + `uniform sampler2D ca;varying vec3 p;varying float w;varying float ti;float tx(vec2 i){vec4 c=texture2D(ca,(i+.5)/vec2(${NX}.,${NZ}.));return (floor(c.r*255.+.5)*256.+floor(c.g*255.+.5))/1000.-30.;}
     float F(vec2 q){vec2 u=(q-vec2(${f1(G.x0)},${f1(G.z0)}))/${f1(G.g)};if(u.x<0.||u.y<0.||u.x>${NX - 1}.||u.y>${NZ - 1}.)return -9.;vec2 i=floor(u),f=u-i;return mix(mix(tx(i),tx(i+vec2(1.,0.)),f.x),mix(tx(i+vec2(0.,1.)),tx(i+vec2(1.,1.)),f.x),f.y);}
     float h2(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}
-    void main(){vec3 bl=vec3(1.);float k=floor(w+.5);vec2 q=p.xz;
-    if(k>8.5){if(p.y>grow+.02)discard;if(p.y<0.){if(p.y<-1.15||length(q+vec2(2.,3.))>47.)discard;gl_FragColor=vec4(0.,0.,0.,1.);return;}
+    uniform float corte,cn;void main(){if(w<8.&&p.y<corte)discard;vec3 bl=vec3(1.);float k=floor(w+.5);vec2 q=p.xz;
+    if(k>8.5){if(p.y>grow+.02)discard;if(p.y<0.){if(p.y<-1.15||length(q+vec2(2.,3.))>47.)discard;gl_FragColor=vec4(vec3(cn),1.);return;}
       vec2 r=q-vec2(${f1(bx)},${f1(bz)});float bd=dot(r,vec2(${f1(dx0)},${f1(dz0)}));if(bd<0.&&length(r)<9.)discard;float f=F(q);if(f<=0.)discard;vec2 g=vec2(F(q+vec2(.3,0.))-F(q-vec2(.3,0.)),F(q+vec2(0.,.3))-F(q-vec2(0.,.3)))/.6;float d=(f-p.y*p.y)/sqrt(4.*p.y*p.y+dot(g,g)+.0001);if(d<0.)discard;
-      if(d<.27&&!hue(q)){if(length(q-vec2(${f1(CI[0])},${f1(CI[1])}))>rad)discard;gl_FragColor=vec4(0.,0.,0.,1.);return;}
+      if(d<.27&&!hue(q)){if(length(q-vec2(${f1(CI[0])},${f1(CI[1])}))>rad)discard;gl_FragColor=vec4(vec3(cn),1.);return;}
       float t=tie(q);if(t>.01&&p.y<(sqrt(f)-.25)*t){vec2 c=vec2(p.x+p.z,p.y)*3.4,i=floor(c);float m=h2(i),e=length(fract(c)-vec2(.3+.4*h2(i+7.),.3+.4*h2(i+3.)));gl_FragColor=vec4(mix(vec3(.55,.34,.19),m>.5?vec3(.74,.52,.33):vec3(.36,.21,.11),1.-smoothstep(.12+.2*m,.17+.2*m,e)),1.);return;}discard;}
     if(p.z>cut||p.y>alto)discard;if(k==2.){gl_FragColor=vec4(bl,1.);return;}
     if(k==3.){if(ti<.01)discard;gl_FragColor=vec4(.93,.86,.78,1.);return;}
     if(k<1.5){if(p.y>grow||length(q-vec2(${f1(CI[0])},${f1(CI[1])}))>rad||hue(q))discard;}else if(p.y>grow)discard;gl_FragColor=vec4(bl,1.);}`);
   const B = prog(`attribute vec4 a;attribute vec2 b;attribute vec3 n;uniform mat4 M;uniform vec3 v,mo,ojo,L;uniform vec4 T[${NT}];uniform vec2 fo;uniform float pz,t,hot,kal,sec;varying float o;varying vec3 co;${COMUN}
-    void main(){vec3 p=a.xyz;float r=b.x,k=floor(b.y+.001),gw=b.y-k,s0=a.w*kal,dist=length(ojo-p);bool nm=fu>1.5;co=vec3(0.);
+    uniform float reb;void main(){vec3 p=a.xyz;float r=b.x,k=floor(b.y+.001),gw=b.y-k,s0=a.w*kal,dist=length(ojo-p);bool nm=fu>1.5;co=vec3(0.);
     float d=clamp(p.y,0.,5.)/5.*1.3+r*.6,e=clamp((t-d)/.9,0.,1.);e=1.-pow(1.-e,3.);o=smoothstep(0.,.25,e);vec3 cae=(1.-e)*vec3(sin(r*91.)*9.,9.+r*13.,cos(r*57.)*9.);
     if(a.z>cut||a.y>alto+.01)o=0.;float R=length(a.xz-vec2(${f1(CI[0])},${f1(CI[1])}));vec3 ta=vec3(0.);
     if(k<1.5||k==5.||k==3.){if(dot(n,n)>.1&&dot(n,ojo-a.xyz)<0.)o=0.;}
@@ -107,7 +107,7 @@ const start = async () => {
       bo=ss(f/.2);float g=clamp((f-.24)/.62-m*.035*Q,0.,1.);g=g*g*(1.6-.6*g);vec2 di=A1-A0,pe=vec2(-di.y,di.x)/max(length(di),.1);p.xz=A0+di*g+pe*sin(g*9.+r*40.)*.42*g*(1.-g)*2.;float an=m*61.,ra=sqrt(fract(m*17.3))*.17*Q*(1.-.75*m*step(.001,g));p.xz+=vec2(cos(an),sin(an))*ra*bo*(1.+.09*sin(t*9.+an)*(1.-step(.24,f)));p.y=.03;s0*=bo*(1.-.45*m*step(.001,g))*(1.-smoothstep(.9,1.,f));s0*=mix(.55,1.,smoothstep(1.,6.,length(ojo-p)));co=mix(vec3(0.,.24,.86),vec3(.16,.62,1.),fract(m*7.));if(p.z>cut)o=0.;if(t<2.5)o=0.;}
     else if(k==20.){float ti=tie(a.xz),su=ss((fu/.27-r*.75)/.22);o=nm?0.:step(.015,ti)*su;p.y=a.y*ti+.03+(1.-su)*(7.+r*4.);p.xz+=(1.-su)*vec2(sin(r*70.),cos(r*50.));if(p.z>cut)o=0.;co=mix(vec3(.55,.34,.19),gw>.5?vec3(.78,.57,.38):vec3(.3,.17,.09),.75);if(R<rad&&rad<100.&&fu<.63&&!hue(a.xz))o=0.;}
     else if(k==21.){float en=smoothstep(.68,.71,fu)*(1.-smoothstep(.86,.91,fu)),f=fract(r*9.7+t*.42);p.y=2.6+f*(5.+4.*r)-f*f*2.;p.x+=n.x*f*(1.+3.*f);p.z+=n.z*f*(1.+3.*f);o=nm?0.:en*smoothstep(0.,.08,f)*(1.-smoothstep(.6,1.,f));if(p.z>cut)o=0.;co=mix(vec3(.55,.34,.19),gw>.5?vec3(.74,.52,.33):vec3(.32,.18,.1),.7);}
-    vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5,dd=s-mo.xy;float l=length(dd)+.01,ff=max(0.,1.-l/mo.z)*hot;s+=dd/l*ff*ff*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;q.z=q.w*(fo.y-pz/(q.w*.998-.03));gl_Position=q;float ppm=fo.x/q.w*v.z;if((k<1.5||k==3.||k==20.)&&r>pow(clamp(.24*ppm/2.7,.25,1.),1.6))o=0.;gl_PointSize=min(12.,s0*fo.x/q.w)*v.z+.7;if(o<.01)gl_Position=vec4(2.,2.,2.,1.);}`,
+    if(reb>0.&&!(k==6.)&&(reb>=1.||a.y<0.0+reb*6.20-1.6))o=0.;vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5,dd=s-mo.xy;float l=length(dd)+.01,ff=max(0.,1.-l/mo.z)*hot;s+=dd/l*ff*ff*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;q.z=q.w*(fo.y-pz/(q.w*.998-.03));gl_Position=q;float ppm=fo.x/q.w*v.z;if((k<1.5||k==3.||k==20.)&&r>pow(clamp(.24*ppm/2.7,.25,1.),1.6))o=0.;gl_PointSize=min(12.,s0*fo.x/q.w)*v.z+.7;if(o<.01)gl_Position=vec4(2.,2.,2.,1.);}`,
     `precision highp float;varying float o;varying vec3 co;void main(){float r=length(gl_PointCoord-.5)*2.;float a=o*(1.-smoothstep(.7,1.,r));if(a<.01)discard;gl_FragColor=vec4(co,a);}`);
 
   // ---------- camino para entrar: por el sendero, por la boca y hasta ver el hueco grande ----------
@@ -116,7 +116,7 @@ const start = async () => {
   const FIN = suave(1), YFIN = Math.atan2(FIN[0] - E1[0], FIN[1] - E1[1]), IFIN = .07;
   const libre = (x, z) => { const [d, l] = boca(x, z); if (d > -3 && d < 5 && Math.abs(l) < .85) return true; const f = Fq(x, z); if (f > 0 && !tras(x, z)) return f > 4 || hue(x, z, -.3); return (f < -1.1 || tras(x, z)) && Math.hypot(x + 2, z + 3) < 46 && !enCafe(x, z, 1.08); };
 
-  let W = 1, H = 1, dpr = 1, modo = "out", t = calm ? 99 : 0, cut = CF, cutTo = CF, alto = YF, altoTo = YF, pie = null, sale = 0, desde = null, andar = 0, gira = 0, lado = 0, pl = 0, sc = 0, yaw = .5, yawTo = null, pit = .5, pitTo = null, vy = .0014, en = 0, enTo = 0, mxp = -9e3, myp = -9e3, hot = 0, zoom = 1, zoomTo = 1, vis = false, run = false, last = 0, fu = 2, fuSolo = false, hora = .3, horaV = 1, solo = !calm, cal = 1, len = 0, cua = 0, drag = null, tn = 0; const TQ = Array.from({ length: NT }, () => [0, 0, -99, 1]);
+  let W = 1, H = 1, dpr = 1, modo = "out", t = calm ? 99 : 0, cut = CF, cutTo = CF, alto = YF, altoTo = YF, pie = null, sale = 0, desde = null, andar = 0, gira = 0, lado = 0, pl = 0, sc = 0, yaw = .5, yawTo = null, pit = .5, pitTo = null, vy = .0014, en = 0, enTo = 0, mxp = -9e3, myp = -9e3, hot = 0, zoom = 1, zoomTo = 1, vis = false, run = false, last = 0, re = 0, dn = 0, fu = 2, fuSolo = false, hora = .3, horaV = 1, solo = !calm, cal = 1, len = 0, cua = 0, drag = null, tn = 0; const TQ = Array.from({ length: NT }, () => [0, 0, -99, 1]);
   const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
   const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; }, ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, vuelta = d => ((d + Math.PI) % 6.28319 + 6.28319) % 6.28319 - Math.PI;
   const camara = () => {
@@ -139,19 +139,24 @@ const start = async () => {
   const mano = (mx, my) => { // tocar el piso: ahi nace una gota
     const c = camara(), d = [0, 1, 2].map(i => c.f[i] + c.r[i] * mx / c.foc + c.u[i] * my / c.foc); if (d[1] > -.01) return; const s = -c.P0[1] / d[1], x = c.P0[0] + d[0] * s, z = c.P0[2] + d[2] * s; if (den(x, z) && (pie || hue(x, z) || cut < CF - 1 || alto < 3)) { nace(x, z); wake(); }
   };
+  // ---------- el edificio real (live/salon/pagina.js): nace en puntos y se vuelve real capa por capa; si no carga, se queda en puntos ----------
+  const R3 = window.MAE3D ? MAE3D(gl, "teshima", 56) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
+  const aReal = dt => { if (!R3) return; const q = R3.listo() && modo !== "fire" && t > 2.7; re = calm || (q && document.documentElement.classList.contains("noche")) ? (q ? 1 : 0) : Math.max(0, Math.min(1, re + (q ? dt / 2.8 : -dt / .7))); sec.classList.toggle("real", re > .5); const d = pie ? (den(pie.x, pie.z) ? 1 : 0) : en > 0 && den(...suave(ss((en - .2) / .8))) ? 1 : 0; dn += (d - dn) * Math.min(1, dt * 2.6); if (Math.abs(d - dn) < .004) dn = d; };
+  // las mismas gotas que en los puntos, pero de agua: nacen, esperan y corren hacia el charco
+  const corren = () => { const L = [], una = (A, B, Q, f, r) => { if (f <= 0 || f >= 1) return; const bo = ss(f / .2); let g = Math.max(0, Math.min(1, (f - .24) / .62)); g = g * g * (1.6 - .6 * g); const dx = B[0] - A[0], dz = B[1] - A[1], l = Math.hypot(dx, dz) || 1, on = s => Math.sin(s * 9 + r * 40) * .84 * s * (1 - s), W = s => [A[0] + dx * s - dz / l * on(s), A[1] + dz * s + dx / l * on(s)], a = W(g), b = W(Math.min(1, g + .02)), R = .13 * Q * bo * (1 - ss((f - .9) / .1)), v = Math.min(1, Math.max(0, f - .24) * 3) * (g < .999 ? 1 : 0); if (R > .004) L.push([a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0] || 1e-6), R * (1 - .2 * v), R * (1 + 1.1 * v)]); }; if (t > 2.5) for (const [x, z, X, Z, R, r] of GO) { const f = t * (.034 + .03 * r) + r * 7; una([x, z], [X, Z], R, f - Math.floor(f), r); } for (const q of TQ) { const k = q[0] > 50 ? 1 : 0; una([q[0] - 100 * k, q[1]], CH[k], 2.3, (t - q[2]) / q[3] * .8, .3); } return L; };
   const draw = () => {
     const { M, foc, a: za, b: zb, P0 } = camara(), nm = modo !== "fire", grow = t > 3 ? LEJOS : -1 + (t - .3) / 2 * 7, an = Math.PI * (.13 + .74 * hora), Ls = [-Math.cos(an) * .95, Math.sin(an), .38], ll = Math.hypot(...Ls), rad = nm || fu > 1.5 ? 1e4 : fu < .31 ? 0 : Math.max(0, (fu - .31) / .3) ** 1.15 * 40;
-    const un = o => { const u = o.u; gl.useProgram(o.p); gl.uniformMatrix4fv(u.M, false, M); for (const [n, v] of [["cut", cut > CF - .1 ? LEJOS : cut], ["grow", grow], ["alto", alto > YF - .1 ? LEJOS : alto], ["t", t], ["hot", hot], ["fu", fu], ["rad", rad], ["sec", sc]]) if (u[n]) gl.uniform1f(u[n], v); if (u.kal) gl.uniform1f(u.kal, 1 / Math.sqrt(cal)); if (u.ojo) gl.uniform3f(u.ojo, ...P0); if (u.L) gl.uniform3f(u.L, ...Ls.map(v => v / ll)); if (u.T) gl.uniform4fv(u.T, new Float32Array(TQ.flat())); };
-    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(1, 1, 1, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-    un(A); gl.enableVertexAttribArray(0); gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, nM);
+    const un = o => { const u = o.u; gl.useProgram(o.p); gl.uniformMatrix4fv(u.M, false, M); for (const [n, v] of [["cut", cut > CF - .1 ? LEJOS : cut], ["grow", grow], ["alto", alto > YF - .1 ? LEJOS : alto], ["t", t], ["reb", re], ["corte", re > 0 ? 0 + re * 6.20 - 1.6 : -99], ["cn", negro() ? 1 : 0], ["hot", hot], ["fu", fu], ["rad", rad], ["sec", sc]]) if (u[n]) gl.uniform1f(u[n], v); if (u.kal) gl.uniform1f(u.kal, 1 / Math.sqrt(cal)); if (u.ojo) gl.uniform3f(u.ojo, ...P0); if (u.L) gl.uniform3f(u.L, ...Ls.map(v => v / ll)); if (u.T) gl.uniform4fv(u.T, new Float32Array(TQ.flat())); };
+    gl.viewport(0, 0, cv.width, cv.height); const fo = negro() && !pie ? 0 : 1; gl.clearColor(fo, fo, fo, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    un(A); gl.enableVertexAttribArray(0); gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (re < 1) gl.drawArrays(gl.TRIANGLES, 0, nM); const o3 = { M, ojo: P0, cut: cut > CF - .1 ? 99 : cut, eje: 2, alto: alto > YF - .1 ? 99 : alto, re, tope: 5, base: 0, hora: hora, noche: 0, dentro: dn, seccion: Math.max(sc, pl), t: calm ? 0 : t, toque: null, vista: [cv.width, cv.height], foc, alt2: H, negro: negro() }; if (R3 && re > 0) { R3.pinta(o3); gl.enableVertexAttribArray(0); un(A); }
     gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (cut < CF - .1) gl.drawArrays(gl.TRIANGLES, 0, 6); if (alto < YF - .1) gl.drawArrays(gl.TRIANGLES, 6, 6);
     un(B); gl.uniform3f(B.u.v, W, H, dpr); gl.uniform3f(B.u.mo, mxp, myp, 70); gl.uniform2f(B.u.fo, foc, za); gl.uniform1f(B.u.pz, zb); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
-    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 36, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 16); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 36, 24); gl.drawArrays(gl.POINTS, 0, Math.round(nP * cal)); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.depthMask(true);
+    gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 36, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 36, 16); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 36, 24); gl.drawArrays(gl.POINTS, 0, Math.round(nP * cal)); gl.disableVertexAttribArray(1); gl.disableVertexAttribArray(2); gl.depthMask(true); if (R3 && re >= 1) R3.gotas(o3, corren());
   };
   const esSol = () => modo === "out" || modo === "in", cL = v => CF + (-21.5 - CF) * v, aL = v => 4.45 - 4.2 * v; let tocaBarra = false;
   const paso = dt => {
     const va = (a, b, k, e) => { a += (b - a) * Math.min(1, dt * k); return Math.abs(b - a) < e ? b : a; };
-    t += dt; if (!drag && pitTo !== null) { pit = va(pit, pitTo, 3, .004); if (pit === pitTo) pitTo = null; }
+    t += dt; aReal(dt); if (!drag && pitTo !== null) { pit = va(pit, pitTo, 3, .004); if (pit === pitTo) pitTo = null; }
     if (!drag) { if (yawTo !== null) { const D = vuelta(yawTo - yaw); yaw += D * Math.min(1, dt * 3.4); if (Math.abs(D) < .004) yawTo = null; } else if (modo === "out") { yaw += vy; vy += ((calm ? 0 : .0011) - vy) * .03; } else if (modo !== "in") { yaw += vy; vy *= .92; } }
     zoom = va(zoom, zoomTo, 6, .001); cut = va(cut, cutTo, 3, .01); alto = va(alto, altoTo, 3, .01); pl = va(pl, modo === "plan" ? 1 : 0, 3, .001); sc = va(sc, modo === "cut" || modo === "fire" ? 1 : 0, 3, .001);
     if (modo === "fire") { if (fuSolo) { fu = Math.min(1, fu + dt / 21); if (fu >= 1) fuSolo = false; } cutTo = CF + (0 - CF) * ss((fu - .6) / .07); if (calm) cut = cutTo; sec.dataset.fase = fu < .3 ? 1 : fu < .64 ? 2 : fu < .92 ? 3 : 4; }
@@ -177,7 +182,7 @@ const start = async () => {
   addEventListener("keyup", e => { const c = TE[e.key]; if (c) pone(c[0], 0); }); addEventListener("blur", () => { andar = gira = lado = 0; });
   for (const b of sec.querySelectorAll("[data-p]")) { const [k, v] = b.dataset.p.split(" "); b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); pone(k, +v); }); for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(n, () => pone(k, 0)); b.addEventListener("contextmenu", e => e.preventDefault()); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pone(k, +v); } }); b.addEventListener("keyup", () => pone(k, 0)); }
   sec.hidden = false; size(); draw(); addEventListener("resize", () => { size(); draw(); });
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) wake(); }, { threshold: .15 }).observe(cv);
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { if (R3) R3.traer(); wake(); } }, { threshold: .15 }).observe(cv);
 };
 start().catch(e => { sec.hidden = true; if (e) console.error(e); });
 }

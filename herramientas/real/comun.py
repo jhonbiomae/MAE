@@ -76,7 +76,7 @@ def follaje(rng,c,r,n,s):
     d=rng.normal(size=(n,3));d/=np.linalg.norm(d,axis=1)[:,None];p=np.array(c)+d*(np.array(r)*rng.random((n,1))**.33);a=rng.normal(size=(n,3));a/=np.linalg.norm(a,axis=1)[:,None];b=np.cross(a,d+.3*rng.normal(size=(n,3)));b/=np.linalg.norm(b,axis=1)[:,None]+1e-9;l=s*(.7+.6*rng.random((n,1)))
     t=np.concatenate([np.stack([p-a*l,p+b*l*.5,p+a*l],1),np.stack([p-a*l,p+a*l,p-b*l*.5],1)]);return t,np.concatenate([d,d])
 PINV=lambda b:(b.x,b.z,-b.y)
-def hornea(O,mapas,muestras=96,piso=None,sol=3.4,cielo=.75,ang=1.6,emite=6,agua=(),color=(1,.93,.82),vista=None,finos=64):
+def hornea(O,mapas,muestras=96,piso=None,sol=3.4,cielo=.75,ang=1.6,emite=6,agua=(),color=(1,.93,.82),vista=None,finos=64,soles=None,lamparas=True):
     """mapas: {grupo:(tamano, angulo)}; piso: (medio lado, px) para la sombra sobre el blanco"""
     for o in list(bpy.data.objects):bpy.data.objects.remove(o)
     S=bpy.context.scene;C=bpy.context;S.render.engine='CYCLES';S.cycles.device='CPU';S.cycles.use_denoising=False;S.cycles.max_bounces=8;S.cycles.diffuse_bounces=6
@@ -120,6 +120,27 @@ def hornea(O,mapas,muestras=96,piso=None,sol=3.4,cielo=.75,ang=1.6,emite=6,agua=
             nt=m.node_tree;x=nt.nodes.new('ShaderNodeTexImage');x.image=im;nt.nodes.active=x
         return im
     info={}
+    if soles:
+        # luz por partes, para las paginas donde el sol se mueve: cielo, lamparas y el rebote del sol en tres horas (sin la luz directa, que va en vivo)
+        bg=W.node_tree.nodes['Background'];em=bm[11].node_tree.nodes['Principled BSDF'].inputs['Emission Strength']
+        for g,(w,an) in mapas.items():
+            activa(obj[g]);bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(an),island_margin=3.2/w,area_weight=0,scale_to_bounds=False);bpy.ops.object.mode_set(mode='OBJECT')
+        def rumbo(L):so.rotation_euler=Vector((L[0],-L[2],L[1])).to_track_quat('Z','Y').to_euler()
+        PA=[('cielo',cielo,0,0,True,.75)]+([('lamp',0,0,emite,True,.5)] if lamparas else [])+[(f'ind{i}',0,sol,0,False,.375) for i in range(3)]
+        for n,ci,su_,e_,di,f in PA:
+            bg.inputs[1].default_value=ci;l.energy=su_;em.default_value=e_;b.use_pass_direct=di
+            if n[:3]=='ind':rumbo(soles[int(n[3])])
+            for g,(w,an) in mapas.items():
+                if g in('piso','finos'):continue
+                fn=f'{O.k}_{g}_{n}.npy'
+                if os.path.exists(fn):continue
+                o=obj[g];a=time.time();activa(o);w2=max(192,int(w*f));im=imagen(o,g+n,w2);b.margin=max(3,int(8*f));S.cycles.samples=max(24,int(muestras.get(g,96)*(.5 if n[:3]=='ind' else 1)));bpy.ops.object.bake(type='DIFFUSE');q=np.empty(w2*w2*4,np.float32);im.pixels.foreach_get(q);np.save(fn,q.reshape(w2,w2,4)[::-1,:,:3].astype(np.float16));bpy.data.images.remove(im);print(O.k,g,n,w2,round(time.time()-a),'s',flush=True)
+                for m in o.data.materials:
+                    for x in [x for x in m.node_tree.nodes if x.type=='TEX_IMAGE']:m.node_tree.nodes.remove(x)
+            if 'finos' in obj and n in('cielo','lamp'):
+                o=obj['finos'];activa(o);ca=o.data.color_attributes.new('l'+n,'FLOAT_COLOR','POINT');o.data.color_attributes.active_color=ca;S.cycles.samples=finos;b.target='VERTEX_COLORS';bpy.ops.object.bake(type='DIFFUSE');q=np.empty(len(o.data.vertices)*4,np.float32);ca.data.foreach_get('color',q);b.target='IMAGE_TEXTURES';lf=q.reshape(-1,4)[:,:3].max(1)
+                me=o.data;me.calc_loop_triangles();nn=len(me.loop_triangles);li=np.empty(nn*3,np.int32);me.loop_triangles.foreach_get('loops',li);vi=np.empty(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',vi);np.save(f'{O.k}_finos_{n}.npy',lf[vi[li]]);print(O.k,'finos',n,flush=True)
+        print(O.k,'SOL listo',flush=True);return
     for g,(w,an) in mapas.items():
         o=obj[g];a=time.time();activa(o)
         if g!='piso':
@@ -133,7 +154,7 @@ def hornea(O,mapas,muestras=96,piso=None,sol=3.4,cielo=.75,ang=1.6,emite=6,agua=
     # se guarda: 16 bytes por vertice
     B=b'';G=[];mx=max(np.abs(np.concatenate([np.concatenate([x[0].reshape(-1,3) for x in L]) for L in O.T.values()])-O.c).max(),1);k=mx/32700
     for g,o in obj.items():
-        if g=='piso':continue
+        if g=='piso' or g!='finos' and g not in mapas:continue
         me=o.data;me.calc_loop_triangles();n=len(me.loop_triangles);li=np.empty(n*3,np.int32);me.loop_triangles.foreach_get('loops',li);vi=np.empty(len(me.loops),np.int32);me.loops.foreach_get('vertex_index',vi);co=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',co);co=co.reshape(-1,3)[vi[li]];co=np.stack([co[:,0],co[:,2],-co[:,1]],1)-O.c
         no=np.empty(len(me.loops)*3,np.float32);me.corner_normals.foreach_get('vector',no);no=no.reshape(-1,3)[li];no=np.stack([no[:,0],no[:,2],-no[:,1]],1);pi=np.empty(n,np.int32);me.loop_triangles.foreach_get('polygon_index',pi);mi=np.empty(len(me.polygons),np.int32);me.polygons.foreach_get('material_index',mi);ids=np.array(o['ids']);mt=ids[mi[pi]]
         a=np.zeros(n*3,np.dtype([('p','<i2',3),('m','u1'),('l','u1'),('u','<u2',2),('n','i1',3),('r','u1')]));a['p']=np.round(co/k);a['m']=np.repeat(mt,3);a['n']=np.round(no*127);a['r']=np.repeat(np.random.default_rng(3).integers(0,256,n),3)

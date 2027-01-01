@@ -1,12 +1,19 @@
-// Los edificios del salon blanco en version real. La luz viene ya calculada (Blender, trazado de rayos) en una imagen por grupo o en cada vertice;
-// el material (ladrillo, piedra, hierro, pasto, agua...) se dibuja aqui mismo, asi se ve nitido de cerca y pesa poco. Se hace con herramientas/real/.
-// real/real.json dice que hay en cada .malla. 16 bytes por vertice: posicion (3 int16), material, luz, sitio en la imagen (2 uint16), normal (3 int8) y azar.
-window.REAL = (gl, prog, buf, bajar, v) => {
-  const nada = () => {}; if (!gl.getExtension("OES_element_index_uint")) return { traer: nada, soltar: nada, pinta: nada, listo: () => false, ojo: () => 0 }; // sin esto se quedan en dibujo
-  const fina = !!gl.getExtension("OES_standard_derivatives");
-  const VS = `attribute vec3 a;attribute vec2 b,c;attribute vec4 d;uniform mat4 M;uniform vec4 mo;uniform float k;varying vec3 w,l,n;varying vec2 t;varying vec3 ex;
-void main(){l=a*k;float co=cos(mo.w),si=sin(mo.w);w=vec3(l.x*co+l.z*si,l.y,-l.x*si+l.z*co)+mo.xyz;n=d.xyz;t=c;ex=vec3(b.x,b.y/255.,d.w);gl_Position=M*vec4(w,1.);}`;
-  const FS = (fina ? "#extension GL_OES_standard_derivatives:enable\n" : "") + `precision highp float;varying vec3 w,l,n,ex;varying vec2 t;
+// El material de los edificios reales, compartido: lo usan el salon blanco (REAL, aqui abajo) y las paginas de cada proyecto (pagina.js, con PAG: corte, planta y sol en vivo).
+window.REAL_SH = (fina, pag) => {
+  const VS = (pag ? "#define PAG\n" : "") + `attribute vec3 a;attribute vec2 b,c;attribute vec4 d;uniform mat4 M;uniform vec4 mo;uniform float k;varying vec3 w,l,n;varying vec2 t;varying vec3 ex;
+#ifdef PAG
+attribute vec2 e;varying vec2 ve;varying vec4 so;uniform mat4 Ms;
+#endif
+void main(){l=a*k;float co=cos(mo.w),si=sin(mo.w);w=vec3(l.x*co+l.z*si,l.y,-l.x*si+l.z*co)+mo.xyz;n=d.xyz;t=c;ex=vec3(b.x,b.y/255.,d.w);gl_Position=M*vec4(w,1.);
+#ifdef PAG
+ve=e;so=Ms*vec4(l+normalize(d.xyz)*.05,1.);
+#endif
+}`;
+  const FS = (fina ? "#extension GL_OES_standard_derivatives:enable\n" : "") + (pag ? "#define PAG\n" : "") + `precision highp float;varying vec3 w,l,n,ex;varying vec2 t;
+#ifdef PAG
+varying vec2 ve;varying vec4 so;uniform vec4 cor,toq;uniform vec3 cT,lT,iT,sT,sL,wi,lms;uniform sampler2D tl,ti,ts;uniform float vivo,bas,niebla,px;
+float som(){vec3 c=so.xyz*.5+.5;if(c.x<.002||c.y<.002||c.x>.998||c.y>.998||c.z>1.)return 1.;vec2 g=c.xy*px-.5,f=fract(g);g=floor(g);float s=0.;for(int j=-1;j<3;j++)for(int i=-1;i<3;i++){float z=dot(texture2D(ts,(g+vec2(i,j)+.5)/px),vec4(1.,1./255.,1./65025.,1./16581375.));float a=step(c.z-.0006,z),u=i==-1?1.-f.x:i==2?f.x:1.,v=j==-1?1.-f.y:j==2?f.y:1.;s+=a*u*v;}return s/9.;}
+#endif
 uniform sampler2D tx;uniform vec3 ojoL,tin;uniform vec4 borde,e1,e2;uniform float cu,mapa,lm,ee,re,al,mez,redon,tt;
 float az(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
 float ru(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(az(i),az(i+vec3(1,0,0)),f.x),mix(az(i+vec3(0,1,0)),az(i+vec3(1,1,0)),f.x),f.y),mix(mix(az(i+vec3(0,0,1)),az(i+vec3(1,0,1)),f.x),mix(az(i+vec3(0,1,1)),az(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -17,10 +24,19 @@ vec3 cie(vec3 r){return mix(vec3(.20,.20,.19),vec3(1.,1.02,1.05),smoothstep(-.15
 float hue(vec4 e,float g,vec2 p){vec2 q=p-e.xy;float c=cos(g),s=sin(g);return length(vec2(q.x*c+q.y*s,-q.x*s+q.y*c)/e.zw);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 void main(){float m=floor(ex.x+.5);if(cu>.5&&(abs(l.x)>19.6&&l.x*ojoL.x>0.&&abs(ojoL.x)>20.5||abs(l.z)>27.6&&l.z*ojoL.z>0.&&abs(ojoL.z)>28.5))discard;
+#ifdef PAG
+if((cor.y<1.?w.x:w.z)>cor.x||w.y>cor.z)discard;if(re<1.){float ca=floor((w.y-bas)*2.+.02);if(ca*.5+((w.y-bas)*2.-ca)*.12+az(floor(vec3(w.x,ca*.11,w.z)*9.))*.32>re*(al-bas+1.2)-.6)discard;}
+#else
+
  if(re<1.){float ca=floor(w.y*2.+.02);if(ca*.5+(w.y*2.-ca)*.12+az(floor(vec3(w.x,ca*.11,w.z)*9.))*.32>re*(al+1.2)-.6)discard;}
+#endif
  vec3 p=l,N=normalize(n),V=ojoL-l;float d=length(V);V/=d;bool h=abs(N.y)>.7;vec2 q=h?p.xz:vec2(dot(p.xz,normalize(vec2(-N.z,N.x))),p.y);
  F=${fina ? "max(max(length(dFdx(q)),length(dFdy(q))),1e-5)" : "d*.0016"};
  vec3 L;if(mapa>.5){vec3 c=texture2D(tx,t).rgb;L=pow(c,vec3(2.2))*lm;}else L=tin*(pow(ex.y,2.2)*4.);
+#ifdef PAG
+if(vivo>.5){vec3 K;if(mapa>.5)K=cT*pow(texture2D(tx,t).rgb,vec3(2.2))*lms.x+lT*pow(texture2D(tl,t).r,2.2)*lms.y+iT*dot(pow(texture2D(ti,t).rgb,vec3(2.2)),wi)*lms.z;else K=cT*(pow(ve.x,2.2)*2.)+lT*(pow(ve.y,2.2)*2.)+iT*.45*ve.x*(wi.x+wi.y+wi.z);float nl=dot(normalize(n),sL);if(m==13.&&mapa<.5)nl=.25+.6*abs(nl);if(nl>0.&&sT.x>.001)K+=sT*nl*som();L=K;}
+#endif
+
  float lu=dot(L,vec3(.3,.55,.15)),nv=abs(dot(N,V)),fr=pow(1.-nv,5.),bri=0.,alfa=1.;vec3 c=vec3(.5),R=reflect(-V,N),em=vec3(0.);
  if(m==25.)c=vec3(.80,.795,.78)*(1.+.05*gr(p,.4)+.05*gr(p,2.3)+.05*gr(p,17.)+.05*gr(p,70.));
  else if(m==2.){c=vec3(.66,.655,.64)*(1.+.06*gr(p,.5)+.05*gr(p,3.)+.07*gr(p,60.));bri=.015+.26*fr;}
@@ -52,9 +68,31 @@ void main(){float m=floor(ex.x+.5);if(cu>.5&&(abs(l.x)>19.6&&l.x*ojoL.x>0.&&abs(
   if(m==24.){c=vec3(.085,.245,.265);alfa=.42+.5*fr;bri=.08+.75*fr;float ca=pow(1.-abs(ru(vec3(p.xz*2.2+o.xz*.4,tt*.35))-.5)*2.,9.);c+=vec3(.10,.16,.15)*ca;}else{c=vec3(.40,.42,.42);bri=.16+.84*fr;}}
  vec3 E=cie(R)*lu*1.05;
  if(redon>0.&&(m==3.||m==2.)&&R.y>.01&&p.y<.2){vec2 g=p.xz+R.xz*(4.1/R.y);float s=min(hue(e1,borde.w,g),hue(e2,redon,g));float b=m==3.?.03:.20;E=mix(vec3(1.6/max(1.,ee*.6)),L*.6+.01,smoothstep(1.-b,1.+b,s));}
+
+#ifdef PAG
+ if(toq.w>0.){float dt=length(l-toq.xyz),an=exp(-pow((dt-toq.w*2.6)*2.4,2.))*exp(-dt*.3)*smoothstep(3.6,2.4,toq.w)+exp(-dt*dt*9.)*smoothstep(3.6,1.,toq.w);if(m!=24.)em+=vec3(.95,.02,.5)*an*.9;}
+#endif
+ if(m==28.){vec2 g=vec2(q.y/2.4,q.x/.14);g.x+=az(vec3(floor(g.y),1.,4.))*3.;c=mix(vec3(.30,.19,.115),vec3(.43,.29,.18),az(vec3(floor(g),2.))*.8*ver(4.)+.1)*(1.+.2*gr(vec3(q.x*6.,q.y*.5,1.),3.));c*=1.-.4*max(lin(g.y,.02,7.),lin(g.x,.002,.4));bri=.03+.25*fr;}
+ else if(m==29.)c=vec3(.045,.042,.042);
+ else if(m==30.){vec3 k=floor(p*vec3(.27,.19,.27));float a=az(k+3.),b=az(k+9.);c=mix(vec3(.03),vec3(.78,.76,.72),step(.5,a));c=mix(c,vec3(.45,.43,.40),step(.55,fract(dot(p,vec3(.9+b,1.6*a,.8))))*.8);}
  vec3 s=c*L*.8*ee*(1.-min(.9,bri)*.6)+E*bri*.8*ee+em;s=aces(s);s=pow(s,vec3(1./2.2));
- if(borde.z>0.&&(m==1.||m==2.||m==9.)&&h){vec2 g=abs(redon>0.?(p.xz-vec2(-6.,-4.))/58.:p.xz/borde.xy);float e=redon>0.?length(g):pow(pow(g.x,4.)+pow(g.y,4.),.25);float z=redon>0.?smoothstep(.80,.985,e+(ru(p*.5)-.5)*.13+(ru(p*3.)-.5)*.07):smoothstep(.80,.97,e);s=mix(s,vec3(min(1.,pow(lu/borde.z,.45))),z);}
- gl_FragColor=vec4(mix(s,vec3(1.),1.-exp(-d*.0014)),alfa);}`;
+ if(borde.z>0.&&(m==1.||m==2.||m==9.)&&h){vec2 g=abs(redon>0.?(p.xz-vec2(-6.,-4.))/58.:p.xz/borde.xy);float e=redon>0.?length(g):pow(pow(g.x,4.)+pow(g.y,4.),.25);float z=redon>0.?smoothstep(.80,.985,e+(ru(p*.5)-.5)*.13+(ru(p*3.)-.5)*.07):smoothstep(.80,.97,e);
+#ifdef PAG
+  float kb=redon>0.?.45:.75;
+#else
+  float kb=.45;
+#endif
+  s=mix(s,vec3(min(1.,pow(lu/borde.z,kb)))*(kb>.5?vec3(.99,.985,.98):vec3(1.)),z);}
+ gl_FragColor=vec4(mix(s,vec3(1.),(1.-exp(-d*.0014))${pag ? "*niebla" : ""}),alfa);}`;
+  return [VS, FS];
+};
+// Los edificios del salon blanco en version real. La luz viene ya calculada (Blender, trazado de rayos) en una imagen por grupo o en cada vertice;
+// el material (ladrillo, piedra, hierro, pasto, agua...) se dibuja aqui mismo, asi se ve nitido de cerca y pesa poco. Se hace con herramientas/real/.
+// real/real.json dice que hay en cada .malla. 16 bytes por vertice: posicion (3 int16), material, luz, sitio en la imagen (2 uint16), normal (3 int8) y azar.
+window.REAL = (gl, prog, buf, bajar, v) => {
+  const nada = () => {}; if (!gl.getExtension("OES_element_index_uint")) return { traer: nada, soltar: nada, pinta: nada, listo: () => false, ojo: () => 0 }; // sin esto se quedan en dibujo
+  const fina = !!gl.getExtension("OES_standard_derivatives");
+  const [VS, FS] = window.REAL_SH(fina);
   const P = prog(VS, FS, ["a", "b", "c", "d"]), S = prog(`attribute vec2 a;uniform mat4 M;uniform vec4 mo;uniform float R;varying vec2 t,q;void main(){q=a*R;t=vec2(a.x,-a.y)*.5+.5;vec2 l=a*R;float c=cos(mo.w),s=sin(mo.w);gl_Position=M*vec4(vec3(l.x*c+l.y*s,.022,-l.x*s+l.y*c)+mo.xyz,1.);}`, `precision highp float;varying vec2 t,q;uniform sampler2D tx;uniform float re;uniform vec3 hu;void main(){vec2 g=abs(q)/hu.xy;if((hu.z>8.?max(g.x,g.y):pow(pow(g.x,hu.z)+pow(g.y,hu.z),1./hu.z))<1.)discard;vec2 q=abs(t-.5)*2.;float e=smoothstep(.75,1.,max(q.x,q.y));gl_FragColor=vec4(mix(texture2D(tx,t).rgb,vec3(1.),max(e,1.-re)),1.);}`, ["a"]);
   const cua = buf(new Float32Array([-1, -1, 1, -1, 1, 1, -1, -1, 1, 1, -1, 1])), foto = u => new Promise((ok, no) => { const i = new Image(); i.onload = () => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); for (const [a, b] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, a, b); ok(t); }; i.onerror = no; i.src = u; });
   // ee: apertura del ojo afuera y adentro; tin: color de la luz en lo que la guarda por vertice

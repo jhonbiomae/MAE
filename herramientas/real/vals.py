@@ -137,5 +137,6 @@ for x in np.arange(-28,33,3.7):
         b=2.35+max(0,NI[c]);O.caja('banos',26,x-.012,b+.2,z-.012,x+.012,YT,z+.012,'ab');O.caja('banos',26,x-.035,b+.1,z-.035,x+.035,b+.22,z+.035);O.caja('banos',11,x-.045,b,z-.045,x+.045,b+.1,z+.045);i+=1
 print('lamparas',i,'vidrios',len(vidrios),{k:sum(len(x[0]) for x in v) for k,v in O.T.items()})
 if __name__=='__main__':
+    if sys.argv[1:]==['sol']:an=lambda h:math.pi*min(1,.06+h*1.04);SO=[(math.cos(an(h))*.92,max(.05,math.sin(an(h))),.42) for h in(.10,.40,.70)];hornea(O,{'fuera':(1536,40),'banos':(2048,40),'ladera':(1024,60),'agua':(512,40),'vidrio':(256,40)},{'fuera':64,'banos':200,'ladera':40,'agua':160,'vidrio':8},emite=60,agua=('agua','vidrio'),soles=SO);sys.exit()
     if sys.argv[1:]==['v']:hornea(O,{},emite=60,vista=[((48,22,62),(0,-2,4),26,.3),((0,1.0,34),(2,1.5,16),20,.3),((0,1.7,8.7),(-4,1.6,-8),16,3.2),((-20,1.4,3),(6,2,3),17,.5)])
     else:hornea(O,{'fuera':(1536,40),'banos':(2048,40),'ladera':(1024,60),'agua':(512,40),'vidrio':(256,40)},{'fuera':40,'banos':260,'ladera':32,'agua':160,'vidrio':8},piso=(90,512),emite=60,agua=('agua','vidrio'))

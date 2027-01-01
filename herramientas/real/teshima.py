@@ -73,5 +73,6 @@ def domo(P,h): # la gota se abomba en el borde
     return T
 for P in AG:O.tri('finos',3,domo(P,.02 if P.area>1 else .03),(0,1,0),3)
 if __name__=='__main__':
+    if sys.argv[1:]==['sol']:an=lambda h:math.pi*(.13+.74*h);SO=[(-math.cos(an(h))*.95,math.sin(an(h)),.38) for h in(.15,.5,.85)];hornea(O,{'fuera':(1024,60),'dentro':(1536,60),'pasto':(1024,60)},{'fuera':64,'dentro':190,'pasto':48},agua=('finos',),soles=SO,lamparas=False);sys.exit()
     if sys.argv[1:]==['v']:hornea(O,{},vista=[((48,14,-46),(0,1,-3),28,.3),((30,1.7,-32),(18,1.5,-10),24,.3),((12,1.7,-8),(-14,1.6,0),17,.6),((-2,1.7,6),(22,2,-2),17,.6)])
     else:hornea(O,{'fuera':(1024,60),'dentro':(1536,60),'pasto':(1024,60)},{'fuera':64,'dentro':170,'pasto':48},agua=('finos',))

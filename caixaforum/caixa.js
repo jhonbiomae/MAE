@@ -49,7 +49,7 @@ vec2 uvp(vec3 p){return (p.xz-vec2(${n2(BX)},${n2(BZ)}))/vec2(${n2(TW / K)},${n2
 float H(vec3 p){float u=clamp((p.x+18.5)/37.,0.,1.);float h=u<.316?22.1+5.2*u/.316:27.3-2.1*(u-.316)/.684;float d=${n2(ZF)}-p.z;if(u>.8){if(d>8.9&&d<11.8)h=21.6;else if(d>=11.8&&d<15.)h=21.6+(h-21.6)*(d-11.8)/3.2;}return h;}
 float G(float x){return 1.9*ceil(clamp((-15.-x)/3.3,0.,1.)*6.)/6.;}
 bool sol(vec3 p){vec4 a=texture2D(m1,uvp(p)),b=texture2D(m2,uvp(p));float y=p.y,x=p.x;bool pel=b.a>.03&&y<b.a*6.-.3&&y>b.a*6.-1.1;
-if(y<G(x)){if(b.g<.5||y>-1.3||y<-8.)return true;if(a.b>.5)return true;if(x<1.5)return (y<-5.2&&(y>-5.8||x>1.))||(abs(x+6.1)<.2&&y>-5.2);float f=x<7.?-5.2-2.8*floor((x-1.5)/5.5*16.)/16.:-8.;return y<f;}
+if(y<G(x)){if(b.g<.5||y>-1.3||y<-8.)return true;if(a.b>.5)return true;if(x<1.5)return y<-5.2||(abs(x+6.1)<.2&&y>-5.2);float f=x<7.?-5.2-2.8*floor((x-1.5)/5.5*16.)/16.:-8.;return y<f;}
 if(${LADO})return y<24.;if(a.r<.5)return false;float h=H(p);if(y>h)return false;if(y>h-.5||a.b>.5)return true;if(y<${n2(YB)})return pel;if(y<${n2(YL)})return b.r>.5?pel:(a.g>.5||y>b.b*6.);
 return a.g>.5||${PISO.map(([a, b]) => `(y>${n2(a)}&&y<${n2(b)})`).join("||")};}`;
 
@@ -104,7 +104,7 @@ const puntos = () => {
   // jardin vertical
   MED.forEach((a, i) => { const b = MED[(i + 1) % 4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / L, nz = -(b[0] - a[0]) / L, j = i === 2; for (let k = 0; k < (j ? 7600 : L * 24 * .55); k++) { const f = rnd() * L, y = .2 + rnd() * 23.7, n = Math.sin(f * .9 + Math.sin(y * .5) * 2) * Math.sin(y * .62 + Math.sin(f * .6) * 1.7), o = j ? rnd() * .5 * (1 + n) : .02; pt(a[0] + (b[0] - a[0]) * f / L + nx * o, y, a[1] + (b[1] - a[1]) * f / L + nz * o, j ? .1 + .17 * (1 + n) * rnd() + .05 : .08); } linea([a[0], 24, a[1]], [b[0], 24, b[1]], .3, .13); });
   // gente a escala, y Mae
-  const gente = (x, y, z, mae) => { const h = mae ? 1.78 : 1.6 + rnd() * .2, a = rnd() * 6.28; for (let k = 0; k < 46; k++) { const v = k / 46, w = v > .86 ? .1 : v > .78 ? .05 : v > .45 ? .2 - (v - .45) * .1 : .14, q = a + k * 2.4; pt(x + Math.cos(q) * w, y + .05 + v * h, z + Math.sin(q) * w, .1); } if (mae) for (const o of [-.08, .08]) linea([x + o, y + h, z], [x + o * 1.7, y + h + .5, z], .05, .09); };
+  const gente = (x, y, z, mae) => { const h = mae ? 1.78 : 1.6 + rnd() * .2, a = rnd() * 6.28; for (let k = 0; k < 46; k++) { const v = k / 46, w = v > .86 ? .1 : v > .78 ? .05 : v > .45 ? .2 - (v - .45) * .1 : .14, q = a + k * 2.4; pt(x + Math.cos(q) * w, y + .05 + v * h, z + Math.sin(q) * w, .1, 1); } if (mae) for (const o of [-.08, .08]) linea([x + o, y + h, z], [x + o * 1.7, y + h + .5, z], .05, .09, 1); };
   for (const [x, y, z, k] of [[13, 0, 14], [14, 0, 14.6], [22, 0, 24], [23, 0, 23], [30, 0, 29], [-4, 0, 9], [10, 0, -14], [3, 0, 24, 1], [-11, YL, 8], [12, YL, 5], [9, YL, -16], [-12, 8.9, 3], [-11.3, 8.9, 3.3], [4, 8.9, 5], [11, 8.9, -2], [-9, 15.1, 4], [6, 15.1, 6, 1], [7, 15.1, 2], [13, 15.1, -8], [-13, 21.4, 5], [1, 21.4, 3], [8, 21.4, 5.5], [-1, -5.2, 5], [-.3, -5.2, 5.2], [11, -8, 5], [17, -8, 3]]) gente(x, y, z, k);
   for (let x = -16; x < -8; x += 1) for (let z = -20; z < 16; z += .75) for (let k = 0; k < 5; k++) pt(x - (k > 2 ? .22 : 0), -5.15 + .2 * k, z, .1); // butacas
   for (let i = 0; i < 16; i++) linea([1.5 + 5.5 * i / 16, -5.2 - 2.8 * i / 16, -20], [1.5 + 5.5 * i / 16, -5.2 - 2.8 * i / 16, 18], .35, .06);
@@ -123,12 +123,12 @@ const start = () => {
   const [X0, X1, Y0c, Z0, Z1] = [-27, 46, -10.5, -37, 36], bC = buf(new Float32Array([X0, Y0c, 0, 9, X1, Y0c, 0, 9, X1, 28, 0, 9, X0, Y0c, 0, 9, X1, 28, 0, 9, X0, 28, 0, 9, X0, 0, Z0, 10, X1, 0, Z0, 10, X1, 0, Z1, 10, X0, 0, Z0, 10, X1, 0, Z1, 10, X0, 0, Z1, 10]));
 
   const A = prog(`attribute vec4 a;uniform mat4 M;uniform float cut,alto;varying vec3 p;varying float w;void main(){p=a.xyz;w=a.w;if(w>9.5)p.y=alto;else if(w>8.5)p.z=cut;gl_Position=M*vec4(p,1.);}`,
-    COMUN + `varying vec3 p;varying float w;void main(){float k=floor(w+.5);if(w>8.5){if(p.y>max(grow,.1)||(w<9.5&&p.y>alto)||(w>9.5&&p.z>cut)||!sol(p))discard;gl_FragColor=vec4(vec3(inv),1.);return;}
+    COMUN + `varying vec3 p;varying float w;uniform float corte;void main(){if(w<8.&&p.y<corte)discard;float k=floor(w+.5);if(w>8.5){if(p.y>max(grow,.1)||(w<9.5&&p.y>alto)||(w>9.5&&p.z>cut)||!sol(p))discard;gl_FragColor=vec4(vec3(inv),1.);return;}
     if(p.z>cut||p.y>alto||(p.y>grow&&k!=4.))discard;vec4 a=texture2D(m1,uvp(p)),b=texture2D(m2,uvp(p));if(k==1.&&p.y>H(p))discard;if((k==2.||k==7.)&&b.r>.5)discard;if((k==3.||k==5.||k==7.)&&a.r<.5)discard;if(k==8.&&b.g<.5)discard;if(k==3.&&p.y>H(p))discard;gl_FragColor=vec4(vec3(1.-inv),1.);}`);
   const B = prog(`attribute vec4 a;attribute vec2 b;uniform mat4 M;uniform vec3 v,mo;uniform vec2 fo;uniform float pz,cut,alto,t,inv,hot;varying float o;
-    void main(){vec3 p=a.xyz;float r=b.x,k=b.y;float d=k>2.5?r*.5:max(0.,p.y)/28.*2.2+r*.5;float e=clamp((t-d)/.9,0.,1.);e=1.-pow(1.-e,3.);
+    uniform float reb;void main(){vec3 p=a.xyz;float r=b.x,k=b.y;float d=k>2.5?r*.5:max(0.,p.y)/28.*2.2+r*.5;float e=clamp((t-d)/.9,0.,1.);e=1.-pow(1.-e,3.);
     p+=(1.-e)*vec3(sin(r*91.)*9.,10.+r*14.,cos(r*57.)*9.);o=smoothstep(0.,.25,e);if(a.z>cut||a.y>alto+.01)o=0.;if(k>1.5&&k<2.5)o*=.35+.65*inv;if(k>3.5)o*=(1.-inv)*step(90.,cut)*step(90.,alto);
-    vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5;vec2 dd=s-mo.xy;float l=length(dd)+.01;float f=max(0.,1.-l/mo.z)*hot;s+=dd/l*f*f*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;
+    if(reb>0.&&!(k>.5&&k<1.5)&&(reb>=1.||a.y<-9.0+reb*38.70-1.6))o=0.;vec4 q=M*vec4(p,1.);vec2 s=q.xy/q.w*v.xy*.5;vec2 dd=s-mo.xy;float l=length(dd)+.01;float f=max(0.,1.-l/mo.z)*hot;s+=dd/l*f*f*mo.z*(.35+r*.5);q.xy=s/v.xy*2.*q.w;
     q.z=q.w*(fo.y-pz/(q.w*.993-.04));gl_Position=q;gl_PointSize=min(15.,a.w*fo.x/q.w)*v.z+.7;}`,
     `precision highp float;uniform float inv;varying float o;void main(){float r=length(gl_PointCoord-.5)*2.;float a=o*(1.-smoothstep(.7,1.,r));if(a<.01)discard;gl_FragColor=vec4(vec3(inv),a);}`);
 
@@ -136,7 +136,7 @@ const start = () => {
   const via = R([[1180, 1010], [860, 850], [690, 700], [590, 575], [520, 549], [462, 547]]), largo = [0]; for (let i = 1; i < via.length; i++) largo.push(largo[i - 1] + Math.hypot(via[i][0] - via[i - 1][0], via[i][1] - via[i - 1][1]));
   const enVia = f => { const L = f * largo[largo.length - 1]; let i = 1; while (i < via.length - 1 && largo[i] < L) i++; const g = (L - largo[i - 1]) / (largo[i] - largo[i - 1]); return [via[i - 1][0] + (via[i][0] - via[i - 1][0]) * g, via[i - 1][1] + (via[i][1] - via[i - 1][1]) * g]; };
   const LEJOS = 99, CORTE = 6.7;
-  let W = 1, H = 1, dpr = 1, modo = "out", t = calm ? 99 : 0, cut = 31, cutTo = 31, alto = 28.5, altoTo = 28.5, pie = null, sale = 0, desde = null, invV = 0, andar = 0, gira = 0, lado = 0, pl = 0, sc = 0, yaw = .3, yawTo = null, pit = .13, pitTo = null, vy = .0022, en = 0, enTo = 0, mxp = -9e3, myp = -9e3, hot = 0, zoom = 1, zoomTo = 1, vis = false, run = false, last = 0;
+  let W = 1, H = 1, dpr = 1, modo = "out", t = calm ? 99 : 0, cut = 31, cutTo = 31, alto = 28.5, altoTo = 28.5, pie = null, sale = 0, desde = null, invV = 0, andar = 0, gira = 0, lado = 0, pl = 0, sc = 0, yaw = .3, yawTo = null, pit = .13, pitTo = null, vy = .0022, en = 0, enTo = 0, mxp = -9e3, myp = -9e3, hot = 0, zoom = 1, zoomTo = 1, vis = false, run = false, last = 0, re = 0, dn = 0;
   const size = () => { const r = cv.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
   const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) for (let k = 0; k < 4; k++) o[i * 4 + j] += a[k * 4 + j] * b[i * 4 + k]; return o; };
   const ss = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }, vuelta = a => ((a + Math.PI) % 6.28319 + 6.28319) % 6.28319 - Math.PI;
@@ -148,7 +148,7 @@ const start = () => {
     if (c) { const D = vuelta(c.y - Y0); P0 = P0.map((v, i) => v + ([c.x, c.h, c.z][i] - v) * e); Y0 += D * e; I0 += (c.i - I0) * e; F += ((mo ? 78 : 64) - F) * e; }
     const cy = Math.cos(Y0), sy = Math.sin(Y0), cp = Math.cos(I0), sp = Math.sin(I0), r = [cy, 0, -sy], f = [-sy * cp, sp, -cy * cp], u = [sy * sp, cp, cy * sp], tr = v => -(v[0] * P0[0] + v[1] * P0[1] + v[2] * P0[2]);
     const fy = 1 / Math.tan(F * Math.PI / 360), n = c ? .12 : 12, fa = 420, V4 = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, tr(r), tr(u), -tr(f), 1], Pj = [fy * H / W, 0, 0, 0, 0, fy, 0, 0, 0, 0, (fa + n) / (n - fa), -1, 0, 0, 2 * fa * n / (n - fa), 0];
-    return { M: mul(Pj, V4), foc: fy * H / 2, a: -Pj[10], b: -Pj[14] };
+    return { M: mul(Pj, V4), foc: fy * H / 2, a: -Pj[10], b: -Pj[14], P0 };
   };
 
   // ---------- caminar: plaza (p), escalera (s) y vestibulo (l) ----------
@@ -173,17 +173,20 @@ const start = () => {
     const p2 = Math.abs(pie.vy) + Math.abs(lado), base = pie.n === "p" ? 0 : pie.n === "l" ? YL : hE(pie.s); pie.f = (pie.f || 0) + dt * 7 * p2; pie.h = base + 1.6 + (calm ? 0 : Math.sin(pie.f) * .02 * Math.min(1, p2));
   };
 
+  // ---------- el edificio real (live/salon/pagina.js): nace en puntos y se vuelve real capa por capa; si no carga, se queda en puntos ----------
+  const R3 = window.MAE3D ? MAE3D(gl, "caixaforum", 56) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
+  const aReal = dt => { if (!R3) return; const q = R3.listo() && modo !== "fire" && t > 2.7; re = calm || (q && document.documentElement.classList.contains("noche")) ? (q ? 1 : 0) : Math.max(0, Math.min(1, re + (q ? dt / 2.8 : -dt / .7))); sec.classList.toggle("real", re > .5); const d = invV; dn += (d - dn) * Math.min(1, dt * 2.6); if (Math.abs(d - dn) < .004) dn = d; };
   const draw = () => {
-    const { M, foc, a: za, b: zb } = camara(), grow = t > 3.2 ? LEJOS : (t - .75) / 2.2 * 28, un = o => { const u = o.u; gl.useProgram(o.p); gl.uniformMatrix4fv(u.M, false, M); if (u.m1) { gl.uniform1i(u.m1, 0); gl.uniform1i(u.m2, 1); } for (const [n, v] of [["cut", cut > 30.9 ? LEJOS : cut], ["grow", grow], ["alto", alto > 28.4 ? LEJOS : alto], ["inv", invV], ["t", t], ["hot", hot]]) if (u[n]) gl.uniform1f(u[n], v); };
-    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(1 - invV, 1 - invV, 1 - invV, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
-    un(A); gl.enableVertexAttribArray(0); gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, nM);
+    const { M, foc, a: za, b: zb, P0 } = camara(), grow = t > 3.2 ? LEJOS : (t - .75) / 2.2 * 28, un = o => { const u = o.u; gl.useProgram(o.p); gl.uniformMatrix4fv(u.M, false, M); if (u.m1) { gl.uniform1i(u.m1, 0); gl.uniform1i(u.m2, 1); } for (const [n, v] of [["cut", cut > 30.9 ? LEJOS : cut], ["grow", grow], ["alto", alto > 28.4 ? LEJOS : alto], ["inv", (negro() ? 1 : invV * (1 - re))], ["t", t], ["reb", re], ["corte", re > 0 ? -9 + re * 38.70 - 1.6 : -99], ["hot", hot]]) if (u[n]) gl.uniform1f(u[n], v); };
+    gl.viewport(0, 0, cv.width, cv.height); const fo = negro() ? (pie ? 1 - 0 : 0) : 1 - (negro() ? 1 : invV * (1 - re)); gl.clearColor(fo, fo, fo, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    un(A); gl.enableVertexAttribArray(0); gl.bindBuffer(gl.ARRAY_BUFFER, bM); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (re < 1) gl.drawArrays(gl.TRIANGLES, 0, nM); const o3 = { M, ojo: P0, cut: cut > 30.9 ? 99 : cut, eje: 2, alto: alto > 28.4 ? 99 : alto, re, tope: 28.5, base: -9, hora: .4, noche: 0, dentro: dn, seccion: Math.max(sc, pl), t: calm ? 0 : t, toque: null, vista: [cv.width, cv.height], foc, alt2: H, negro: negro() }; if (R3 && re > 0) { R3.pinta(o3); gl.enableVertexAttribArray(0); un(A); }
     gl.bindBuffer(gl.ARRAY_BUFFER, bC); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); if (cut < 30.9) gl.drawArrays(gl.TRIANGLES, 0, 6); if (alto < 28.4) gl.drawArrays(gl.TRIANGLES, 6, 6);
     un(B); gl.uniform3f(B.u.v, W, H, dpr); gl.uniform3f(B.u.mo, mxp, myp, 70); gl.uniform2f(B.u.fo, foc, za); gl.uniform1f(B.u.pz, zb); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
     const lb = gl.getAttribLocation(B.p, "b"); gl.bindBuffer(gl.ARRAY_BUFFER, bP); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(lb); gl.vertexAttribPointer(lb, 2, gl.FLOAT, false, 24, 16); gl.drawArrays(gl.POINTS, 0, nP); gl.disableVertexAttribArray(lb); gl.depthMask(true);
   };
   const paso = dt => {
     const va = (a, b, k, e) => { a += (b - a) * Math.min(1, dt * k); return Math.abs(b - a) < e ? b : a; };
-    t += dt; if (!drag && pitTo !== null) { pit = va(pit, pitTo, 3, .004); if (pit === pitTo) pitTo = null; }
+    t += dt; aReal(dt); if (!drag && pitTo !== null) { pit = va(pit, pitTo, 3, .004); if (pit === pitTo) pitTo = null; }
     if (!drag) { if (yawTo !== null) { const D = vuelta(yawTo - yaw); yaw += D * Math.min(1, dt * 3.4); if (Math.abs(D) < .004) yawTo = null; } else if (modo === "out") { yaw += vy; vy += ((calm ? 0 : .0022) - vy) * .03; } else if (modo !== "in") { yaw += vy; vy *= .92; } }
     zoom = va(zoom, zoomTo, 6, .001); cut = va(cut, cutTo, 3, .01); alto = va(alto, altoTo, 3, .01); pl = va(pl, modo === "plan" ? 1 : 0, 3, .001); sc = va(sc, modo === "cut" ? 1 : 0, 3, .001);
     en += Math.max(-dt / 1.6, Math.min(dt / 7, enTo - en)); hot += ((mxp > -8e3 && en === 0 ? 1 : 0) - hot) * .15;
@@ -209,7 +212,7 @@ const start = () => {
   addEventListener("keyup", e => { const c = TE[e.key]; if (c) pone(c[0], 0); }); addEventListener("blur", () => { andar = gira = lado = 0; });
   for (const b of sec.querySelectorAll("[data-p]")) { const [q, v] = b.dataset.p.split(" "); b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture(e.pointerId); pone(q, +v); }); for (const n of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(n, () => pone(q, 0)); b.addEventListener("contextmenu", e => e.preventDefault()); b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pone(q, +v); } }); b.addEventListener("keyup", () => pone(q, 0)); }
   sec.hidden = false; size(); draw(); addEventListener("resize", () => { size(); draw(); });
-  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) wake(); }, { threshold: .15 }).observe(cv);
+  new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) { if (R3) R3.traer(); wake(); } }, { threshold: .15 }).observe(cv);
 };
 try { start(); } catch (e) { sec.hidden = true; if (e) console.error(e); }
 }
