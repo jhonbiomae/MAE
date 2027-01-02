@@ -147,6 +147,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v59 | 2027-01-02 | Trabaja conmigo: el segundo lugar en los AI Design Awards, debajo de la presentación; el 3D ya no se describe como hecho de puntos |
 | v58 | 2027-01-02 | Sobre mí: se quitan las cifras y entran tres enlaces (Camina, Explora, Escucha) al salón blanco, a la ciudad y a la música |
 | v57 | 2027-01-01 | En los cinco edificios se camina con Mae, de cuerpo entero y visto desde atrás, como en su mundo. Se quitan las flechas de la pantalla: en celular sale un círculo para el pulgar y en computador se usan las flechas del teclado |
 | v56 | 2027-01-01 | Las cinco páginas de arquitectura muestran el edificio real: nace en puntos y se vuelve real, con sol y sombras, noche, corte, planta y recorrido por dentro. CaixaForum estrena interior: vestíbulo, salas, café y auditorio |

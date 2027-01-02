@@ -151,7 +151,7 @@ const start = () => {
   // ---------- el edificio real (live/salon/pagina.js): nace en puntos y se vuelve real capa por capa; si no carga, se queda en puntos ----------
   // ---------- Mae camina y la camara lo sigue (live/salon/pasea.js) ----------
   const MP = MAEPIE({ gl, cv, sec, calm, pie: () => pie, activo: () => !!pie && vis, tapa: (x, y, z) => Math.abs(x) > AX - .4 || Math.abs(z) > AZ - .4 || y < piso(x, z) + .15 || PED.some(([a, b, c, d, e, h]) => Math.abs(x - a) < c + .1 && Math.abs(z - b) < d + .1 && y < e + h + 1.5), lejos: () => W < 700 ? 4.4 : 4 });
-  const R3 = window.MAE3D ? MAE3D(gl, "louvre", 58) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
+  const R3 = window.MAE3D ? MAE3D(gl, "louvre", 59) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
   const aReal = dt => { if (!R3) return; const q = R3.listo() && modo !== "fire" && t > 2.7; re = calm || (q && document.documentElement.classList.contains("noche")) ? (q ? 1 : 0) : Math.max(0, Math.min(1, re + (q ? dt / 2.8 : -dt / .7))); sec.classList.toggle("real", re > .5); const d = 0; dn += (d - dn) * Math.min(1, dt * 2.6); if (Math.abs(d - dn) < .004) dn = d; };
   const draw = () => {
     const { M, foc, a: za, b: zb, P0 } = camara(); cerca(M); const grow = t > 3.2 ? LEJOS : (t - .75) / 2.2 * 31, an = Math.PI * Math.min(1, .06 + hora * 1.04), Ls = [Math.cos(an) * .92, Math.max(.05, Math.sin(an)), .42], ll = Math.hypot(...Ls);
