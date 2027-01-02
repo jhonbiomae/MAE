@@ -195,7 +195,7 @@ const start = () => {
   // ---------- el edificio real (live/salon/pagina.js): nace en puntos y se vuelve real capa por capa; si no carga, se queda en puntos ----------
   // ---------- Mae camina y la camara lo sigue (live/salon/pasea.js) ----------
   const MP = MAEPIE({ gl, cv, sec, calm, pie: () => pie, activo: () => !!pie && vis, tapa: (x, y, z) => { const d = den(x, z); if (!d) return z < Z(455); return muro(x, z) && y < YT || d === 2 && y > YT - .2 || y < (agua(x, z) ? YW : piso(x, z)) + .14; }, lejos: () => W < 700 ? 3.5 : 3.1, toca: (x, y) => mano(x, y), nivel: YW, moja: p => agua(p.x, p.z), pen: p => den(p.x, p.z) === 2 ? .3 : 0 });
-  const R3 = window.MAE3D ? MAE3D(gl, "vals", 57) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
+  const R3 = window.MAE3D ? MAE3D(gl, "vals", 58) : null, negro = () => re > .5 && document.documentElement.classList.contains("noche");
   const aReal = dt => { if (!R3) return; const q = R3.listo() && modo !== "fire" && t > 2.7; re = calm || (q && document.documentElement.classList.contains("noche")) ? (q ? 1 : 0) : Math.max(0, Math.min(1, re + (q ? dt / 2.8 : -dt / .7))); sec.classList.toggle("real", re > .5); const d = pie ? (den(pie.x, pie.z) === 2 ? 1 : 0) : en > .5 ? 1 : 0; dn += (d - dn) * Math.min(1, dt * 2.6); if (Math.abs(d - dn) < .004) dn = d; };
   const draw = () => {
     const { M, foc, a: za, b: zb, P0, den: dn } = camara(); cerca(M); const grow = t > 3 ? LEJOS : -16 + (t - .3) / 2.4 * 30, an = Math.PI * Math.min(1, .06 + hora * 1.04), Ls = [Math.cos(an) * .92, Math.max(.05, Math.sin(an)), .42], ll = Math.hypot(...Ls);

@@ -19,7 +19,7 @@ ${LEO}void main(){mat4 m=B[int(b.w+.5)];vec3 p=(m*vec4(a.xyz,1.)).xyz,n=normaliz
   let PM = null, PS = null, bB = null, bS = null, nB = 0, pide = false;
   const traer = async () => { // el cuerpo se pide la primera vez que alguien entra
     if (pide) return; pide = true;
-    try { const r = await fetch("../live/salon/cabeza.bin?v=57"); if (!r.ok) throw Error(r.status); const D = new DataView(await r.arrayBuffer()), cab = []; for (let i = 0; i < D.byteLength; i += 10) cab.push([0, 2, 4].map(k => D.getInt16(i + k, true) / 32767).concat([6, 7, 8].map(k => D.getInt8(i + k) / 127), D.getUint8(i + 9)));
+    try { const r = await fetch("../live/salon/cabeza.bin?v=58"); if (!r.ok) throw Error(r.status); const D = new DataView(await r.arrayBuffer()), cab = []; for (let i = 0; i < D.byteLength; i += 10) cab.push([0, 2, 4].map(k => D.getInt16(i + k, true) / 32767).concat([6, 7, 8].map(k => D.getInt8(i + k) / 127), D.getUint8(i + 9)));
       const B = new Float32Array([...cuerpo(cab), ...audifonos()]); PM = prog(VS, FS); PS = prog(VSom, FSom); bB = buf(B); bS = buf(new Float32Array([-1, -1, 0, 1, 1, -1, 0, 1, 1, 1, 0, 1, -1, -1, 0, 1, 1, 1, 0, 1, -1, 1, 0, 1])); nB = B.length / 8; } catch (e) { console.warn(e); pide = false; } };
 
   // ---------- el cuerpo ----------

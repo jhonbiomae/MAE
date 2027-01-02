@@ -103,6 +103,7 @@ HTML, CSS y JS sin compilación ni dependencias. Lo que se sube a `main` queda p
 7. Enlazarlo en la cadena de "siguiente": el `<a class="next">` del proyecto anterior y el del nuevo.
 8. Ponerlo en `world/`, en las pantallas de Mae Square (`live/artistas.js`) y, si tiene 3D, en el salón blanco (`live/salon/`).
 9. Subir `?v=` y revisar en escritorio, móvil y los tres idiomas.
+- Si el proyecto es un edificio, cambiar también el número donde está escrito: `pu1` en `js/i18n.js` y `about/index.html` (Sobre mí, "Camina conmigo por cinco edificios", que lleva al salón blanco: el edificio tiene que estar ya en el salón) y los textos de `live/salon/salon.js` y `live/salon/index.html`.
 
 ## Agregar un lugar en world/
 
@@ -146,6 +147,7 @@ Solo música propia o con permiso.
 
 | Versión | Fecha | Qué cambió |
 |---|---|---|
+| v58 | 2027-01-02 | Sobre mí: se quitan las cifras y entran tres enlaces (Camina, Explora, Escucha) al salón blanco, a la ciudad y a la música |
 | v57 | 2027-01-01 | En los cinco edificios se camina con Mae, de cuerpo entero y visto desde atrás, como en su mundo. Se quitan las flechas de la pantalla: en celular sale un círculo para el pulgar y en computador se usan las flechas del teclado |
 | v56 | 2027-01-01 | Las cinco páginas de arquitectura muestran el edificio real: nace en puntos y se vuelve real, con sol y sombras, noche, corte, planta y recorrido por dentro. CaixaForum estrena interior: vestíbulo, salas, café y auditorio |
 | v55 | 2026-12-31 | Salón blanco: los cinco edificios pasan de dibujo a real cuando Mae se acerca. CaixaForum con ladrillo, hierro oxidado y jardín vertical; Cour Marly con piedra, estatuas y cielo de vidrio; Vals con piedra, agua y lámparas; Teshima con concreto blanco, pasto y gotas |
